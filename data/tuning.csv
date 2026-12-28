@@ -208,7 +208,7 @@ ui.caption_max_chars,24,chars,v1,Subject caption budget: 2 rows in the Darkroom 
 ui.journal_pins_max,20,pins,v1,Player map pins,09 §9
 ui.text_expansion_room,0.3,fraction,v1,Leave ~30% extra space in text boxes,10 §7
 ui.text_sizes,2,sizes,v1,Text size options,10 §6
-audio.layer_crossfade,1.5,s,v1,Music layer crossfade,14 §6
+audio.layer_crossfade,0.35,s,v1,Music layer crossfade,14 §6
 audio.chase_in_max,0.5,s,v1,Chase layer comes in within this,14 §6
 audio.chase_out_delay,4.0,s,v1,Chase layer leaves this long after the chase ends (via Tension),14 §6
 audio.explore_guard_range,12,tiles,v1,Explore layer only when no guard is within this range,14 §6

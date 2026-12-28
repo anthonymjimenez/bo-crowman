@@ -26,6 +26,13 @@ async function test() {
       () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.1")).y
     );
     if (y >= 23) throw Error("Real keyboard or save did not work");
+    // Simulate a player who had pinned the sneak record in v0.1.1.
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "bo-crowman.prefs.1",
+        JSON.stringify({ score: "Bojack Crowman", music: 50, effects: 25 })
+      )
+    );
     // Instrument a second copy only. No test commands are exposed by the distributed file.
     const tests = ["playthrough.js", "music.js"]
       .map((file) => fs.readFileSync(path.join(__dirname, file), "utf8"))
@@ -41,6 +48,9 @@ async function test() {
     await page.route("**/*.html", (a) => a.fulfill({ body: src, contentType: "text/html" }));
     await page.reload();
     await page.waitForFunction(() => document.querySelector("#loading").hidden);
+    const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem("bo-crowman.prefs.1")));
+    if ("score" in prefs || !prefs.sneakMusic || prefs.effects !== 25)
+      throw Error("Old music settings");
     console.log(await page.evaluate(() => window.playtest()));
     await page.evaluate(() => window.preview());
     await page.waitForTimeout(150);

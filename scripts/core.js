@@ -36,7 +36,7 @@ function write(key, value) {
 }
 let prefs = {
   music: 50,
-  score: "auto",
+  sneakMusic: true,
   effects: 75,
   assistance: false,
   flashSafe: false,
@@ -44,6 +44,12 @@ let prefs = {
   trail: true,
   ...read(prefKey)
 };
+// v0.1.1 could pin the sneak track everywhere. Keep the quiet option and volume.
+if ("score" in prefs) {
+  prefs.sneakMusic = prefs.score !== "Marrowgate";
+  delete prefs.score;
+  write(prefKey, prefs);
+}
 let saved = read(saveKey),
   p,
   m,

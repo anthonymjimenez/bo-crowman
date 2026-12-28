@@ -1,5 +1,12 @@
 // The score and effects share one clock, unlocked by a key or pointer press.
-const sound = { ctx: null, buffers: new Map(), wanted: null, current: null, level: 0 };
+const sound = {
+  ctx: null,
+  buffers: new Map(),
+  offsets: new Map(),
+  wanted: null,
+  current: null,
+  level: 0
+};
 function startSound() {
   if (!sound.ctx) {
     const Audio = window.AudioContext || window.webkitAudioContext;
@@ -12,8 +19,9 @@ function startSound() {
   if (sound.ctx.state !== "running" && !document.hidden) sound.ctx.resume().catch(() => {});
 }
 function scoreName() {
-  if (Object.hasOwn(DB.music, prefs.score)) return prefs.score;
-  return m?.spot === "hubs" ? "Marrowgate" : "Bojack Crowman";
+  // C stays toggled between rooms, even when there is nobody to sneak past.
+  const sneaking = prefs.sneakMusic && p?.sneak && !p.sprint && !p.hidden && !menu && !aim && !go;
+  return sneaking && guards.some((guard) => !guard.dismissed) ? "Bojack Crowman" : "Marrowgate";
 }
 async function decodeRecord(name) {
   // The data URL is inside the offline file. Decode each record only on first use.
@@ -36,6 +44,7 @@ async function cueRecord(name) {
   const { ctx, current } = sound,
     now = ctx.currentTime,
     end = now + (current ? TUNE("audio.layer_crossfade") : 0.12),
+    offset = sound.offsets.get(name) || 0,
     source = ctx.createBufferSource(),
     fader = ctx.createGain();
   source.buffer = buffer;
@@ -43,20 +52,22 @@ async function cueRecord(name) {
   source.connect(fader).connect(sound.music);
   fader.gain.setValueAtTime(0, now);
   fader.gain.linearRampToValueAtTime(1, end);
-  source.start(now);
+  source.start(now, offset);
   if (current) {
+    // Resume each record in place when the player switches in and out of sneak.
+    sound.offsets.set(current.name, (end - current.started) % current.source.buffer.duration);
     const value = current.gain.value;
     current.gain.cancelScheduledValues(now);
     current.gain.setValueAtTime(value, now);
     current.gain.linearRampToValueAtTime(0, end);
     current.source.stop(end);
   }
-  sound.current = { name, source, gain: fader.gain };
+  sound.current = { name, source, gain: fader.gain, started: now - offset };
 }
 function updateMusic() {
   if (!sound.ctx) return;
   const name = scoreName();
-  if (prefs.music && name !== sound.wanted) cueRecord(name);
+  if ((prefs.music || sound.wanted) && name !== sound.wanted) cueRecord(name);
   const quiet = aim || (menu && menu.kind !== "title" && !menu.listening);
   const level = (prefs.music / 230) * (quiet ? 10 ** (TUNE("audio.duck_db") / 20) : 1);
   if (level !== sound.level) {

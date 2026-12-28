@@ -205,37 +205,23 @@ function settings(i = 0) {
   options.push(["Record player  ▸", () => recordPlayer(() => settings(records))], ["Back", leave]);
   show({ kind: "options", title: "Settings", options, index: i, back: leave });
 }
-function recordPlayer(leave = () => {}, index) {
-  const names = ["auto", ...Object.keys(DB.music)];
-  const select = (i) => {
-    if (i < names.length) prefs.score = names[i];
-    if (i === names.length && prefs.music) {
+function recordPlayer(leave = () => {}, index = 0) {
+  const select = (i) => () => {
+    if (i === 0) prefs.sneakMusic = !prefs.sneakMusic;
+    else if (prefs.music) {
       prefs.lastMusic = prefs.music;
       prefs.music = 0;
-    } else if (!prefs.music) prefs.music = prefs.lastMusic || 50;
+    } else prefs.music = prefs.lastMusic || 50;
     write(prefKey, prefs);
     recordPlayer(leave, i);
   };
-  const active = Math.max(0, names.indexOf(prefs.score));
   const status = prefs.music ? "Now playing • " + scoreName() : "Needle lifted";
-  const options = names.map((name, i) => [
-    (i === 0 ? "Follow location" : name) + (i === active ? "   •" : ""),
-    () => select(i),
-    false,
-    status
-  ]);
-  options.push(
-    [prefs.music ? "Lift needle" : "Drop needle", () => select(names.length), false, status],
+  const options = [
+    ["Sneak music   " + (prefs.sneakMusic ? "On" : "Off"), select(0), false, status],
+    [prefs.music ? "Lift needle" : "Drop needle", select(1), false, status],
     ["Back", leave, false, status]
-  );
-  show({
-    kind: "options",
-    title: "Record player",
-    listening: true,
-    options,
-    index: index ?? active,
-    back: leave
-  });
+  ];
+  show({ kind: "options", title: "Record player", listening: true, options, index, back: leave });
 }
 const tabs = ["Map", "Rumours", "Faces", "Photos", "Notes", "Gear"];
 function journal(index = 0) {

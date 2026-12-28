@@ -2,7 +2,7 @@
 
 # Bo Crowman
 
-**[Play in your browser](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.1.1](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.1.1) · [Report a bug](https://github.com/anthonymjimenez/bo-crowman/issues/new)
+**[Play in your browser](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.1.2](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.1.2) · [Report a bug](https://github.com/anthonymjimenez/bo-crowman/issues/new)
 
 The Gilded Perch Hotel comes down at dawn. Tonight, Bo and Mags are sneaking in for one last roll of film. Somewhere below the ballroom, they find a door older than the hotel.
 
@@ -10,7 +10,7 @@ You play Bo, a crow who photographs the places Marrowgate is about to lose. Get 
 
 ## Your first night
 
-Open the game on a desktop or laptop in Chrome or Firefox. Select **New game** and press **Enter**. To play offline, download [Bo-Crowman-v0.1.1.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.1.1/Bo-Crowman-v0.1.1.html) and open it in your browser.
+Open the game on a desktop or laptop in Chrome or Firefox. Select **New game** and press **Enter**. To play offline, download [Bo-Crowman-v0.1.2.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.1.2/Bo-Crowman-v0.1.2.html) and open it in your browser.
 
 Follow the gold trail through the gate. At the broken floor, line up with the three yellow arrows, face up and tap **Space**. Inside the ballroom, press **P** to raise your camera. Story photographs always work, even on an empty roll.
 
@@ -33,13 +33,11 @@ Follow the gold trail through the gate. At the broken floor, line up with the th
 
 ## Soundtrack
 
-Press **M** on the title screen to listen. You can also use **Settings → Record player** or walk up to the turntable at the Nest and press **E**.
+*Marrowgate* plays on the title screen and during regular exploration. Press **C** to sneak past the ballroom dog or the tannery patrols and *Bojack Crowman* fades in. Stop sneaking or leave the guarded room and *Marrowgate* returns.
 
-With **Follow location** on, *Bojack Crowman* plays on the title screen and through the hotel and tannery. The beat keeps going as you change rooms. *Marrowgate* fades in at the Nest and around the neighborhood. Music softens during dialogue and while framing a shot.
+To switch off the sneak track, open **Settings → Record player** and turn **Sneak music** off. You can also press **M** on the title screen or use the turntable at the Nest. **Lift needle** mutes all music and **Drop needle** restores your previous volume.
 
-Choose a record to keep it playing everywhere. **Lift needle** mutes the music and **Drop needle** restores your volume. Choose **Follow location** to go back to the automatic soundtrack. Your browser remembers the selection.
-
-## What's in v0.1.1
+## What's in v0.1.2
 
 The prologue and Chapter 1, *Rust and Salvage*, span 13 maps. You can enter the hotel two ways and the tannery four ways. Photograph a guard to learn their patrol, or use evidence to talk your way out of a Standoff.
 
@@ -76,7 +74,7 @@ Open `Play Bo Crowman.html` locally. The build also produces `Bo Crowman - web.z
 
 ## Test a build
 
-Run `node tests/offline.cjs` with Node 20 or newer after building. The simulation checks the story route, all entrances, save recovery, both issues, Standoffs, record selection and ending conditions.
+Run `node tests/offline.cjs` with Node 20 or newer after building. The simulation checks the story route, all entrances, save recovery, both issues, Standoffs, sneak music and ending conditions.
 
 For the browser checks, run `node tests/browser.cjs` with Playwright and Google Chrome installed. Run `node tests/firefox.cjs` with Firefox installed. Both tests check playback, transitions and muting. Set `FIREFOX` to the executable path if it differs from the default macOS location.
 
