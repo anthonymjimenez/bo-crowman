@@ -60,6 +60,12 @@ function line(x, y, X, Y, c, w = 1) {
 function tile(set, col, row, x, y, w = 1, h = 1) {
   part("tiles_" + set, x, y, col * T, row * T, w * T, h * T);
 }
+function drawRecordPlayer(x, y) {
+  if (sound.current && prefs.music && !prefs.flashSafe) {
+    const frame = Math.floor(sound.ctx.currentTime * 6) % 4;
+    part("prop_nest_record_player_spin", x, y, frame * 32, 0, 32, 20);
+  } else sprite("prop_nest_record_player_idle", x, y);
+}
 function anchored(key, x, y) {
   let im = images[key];
   sprite(key, x - im.width / 2, y - im.height);
@@ -555,6 +561,7 @@ function drawWorld(hud = true) {
   }
   if (m.id === "tannery.catwalks") actor("critter_bat_hang", 392, 34, undefined, 5);
   if (isHome()) {
+    drawRecordPlayer(190, 77);
     actor("pecks_peck", 393, 68, undefined, 4);
     if (flag("gift") && !p.items["shiny.08"]) anchored("icon_foil_star", 385, 68);
     if (flag("water")) anchored("prop_nest_plant_flower", 406, 108);
@@ -778,7 +785,7 @@ function worldLabels() {
   for (let o of interactive()) {
     if (o.kind === "lamp" || o.kind === "locker" || o.kind === "sprop" || o.kind === "cp") continue;
     if (o.kind === "npc" && !signs[o.id]) continue;
-    if (o.kind === "interact" && isHome() && ![1, 3, 5].includes(+o.id.slice(-2))) continue;
+    if (o.kind === "interact" && isHome() && ![1, 3, 5, 11].includes(+o.id.slice(-2))) continue;
     let x = o.x * 16 + 8,
       y = o.y * 16 - (o.kind === "npc" ? 34 : 0);
     let c = o.kind === "exit" ? gold : o.kind === "npc" ? mint : pink;

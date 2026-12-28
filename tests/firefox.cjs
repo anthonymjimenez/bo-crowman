@@ -5,17 +5,27 @@ const os = require("node:os"),
   http = require("node:http"),
   path = require("node:path");
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "bo-test-"));
-const check = fs.readFileSync(path.join(__dirname, "playthrough.js"), "utf8");
+const check = ["playthrough.js", "music.js"]
+  .map((file) => fs.readFileSync(path.join(__dirname, file), "utf8"))
+  .join("\n");
 const page = fs.readFileSync(path.join(__dirname, "../Play Bo Crowman.html"), "utf8").replace(
   /boot\(\)\.catch[\s\S]*?(?=\n\}\)\(\);)/,
   () =>
     check +
     `
- boot().then(()=>{
+ boot().then(async ()=>{
    const report=playtest()
+   title()
+   startSound()
+   report.push(await testMusic())
    return fetch("/pass",{method:"POST",body:JSON.stringify(report)})
  }).catch(e=>fetch("/fail",{method:"POST",body:String(e)+" "+e.stack}))
  `
+);
+// Allow audio in the temporary headless profile, which receives no physical keypress.
+fs.writeFileSync(
+  path.join(folder, "user.js"),
+  'user_pref("media.autoplay.default", 0);\nuser_pref("media.autoplay.blocking_policy", 0);\n'
 );
 let ff;
 const timeout = setTimeout(() => finish(false, "Timeout"), 30000);

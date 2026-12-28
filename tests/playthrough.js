@@ -83,8 +83,14 @@ function playtest() {
     results.push("Issue " + (n - 1) + " paid " + p.issues.at(-1).pay);
   }
   title();
+  check(scoreName() === "Bojack Crowman", "Title music");
+  press("m");
+  check(menu?.listening, "Title record player");
+  back();
+  check(menu?.kind === "title", "Back to title");
   newGame();
   skip();
+  check(scoreName() === "Bojack Crowman", "Hotel music");
   visit(point(18, 17));
   visit(point(15, 12));
   visit(point(15, 8));
@@ -104,6 +110,20 @@ function playtest() {
   for (let i = 0; i < 100; i++) update(1 / 60);
   skip();
   check(m.id === "nest_loft" && p.photos.length === 3 && seen(van), "Missing van frame");
+  check(scoreName() === "Marrowgate", "Nest music");
+  visit("nest.obj.11");
+  check(menu?.listening, "Cannot open record player");
+  activate(1);
+  check(scoreName() === "Bojack Crowman", "Record selection");
+  const volume = prefs.music;
+  activate(3);
+  check(!prefs.music, "Needle lifted");
+  activate(3);
+  check(prefs.music === volume, "Record volume restored");
+  activate(0);
+  back();
+  check(scoreName() === "Marrowgate", "Return to automatic music");
+  results.push("Record player");
   issue(1);
   save();
   resume();
@@ -123,6 +143,7 @@ function playtest() {
   skip();
   check(flag("staff"), "Staff not open");
   pass("t.wicket", "tannery.yard");
+  check(scoreName() === "Bojack Crowman", "Tannery music");
   p.sneak = true;
   pass("y.staff", "tannery.vathall");
   shootAt(5, 21);

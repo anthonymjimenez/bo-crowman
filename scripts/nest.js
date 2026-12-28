@@ -123,10 +123,7 @@ function station(index) {
         3
       );
     case 11:
-      prefs.music = prefs.music ? 0 : 50;
-      write(prefKey, prefs);
-      startSound();
-      return message(prefs.music ? "Now playing • Marrowgate" : "Needle lifted");
+      return recordPlayer();
     case 12: {
       const count = Math.min(p.tin, TUNE("inventory.snack_cap") - p.snacks);
       p.snacks += count;

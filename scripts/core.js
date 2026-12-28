@@ -36,6 +36,7 @@ function write(key, value) {
 }
 let prefs = {
   music: 50,
+  score: "auto",
   effects: 75,
   assistance: false,
   flashSafe: false,
@@ -279,20 +280,6 @@ function enter(id, x, y, loading = false) {
   }
   p.flags[id] = true;
   save();
-}
-const sound = { music: new Audio(DB.music) };
-sound.music.loop = true;
-function startSound() {
-  if (!sound.ctx) {
-    let C = window.AudioContext || window.webkitAudioContext;
-    if (!C) return;
-    sound.ctx = new C();
-  }
-  if (sound.ctx.state === "suspended") sound.ctx.resume().catch(() => {});
-  if (prefs.music > 0 && sound.music.paused) {
-    sound.music.volume = prefs.music / 240;
-    sound.music.play().catch(() => {});
-  }
 }
 function fx(tag) {
   const a = sound.ctx;

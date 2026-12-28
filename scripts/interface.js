@@ -201,8 +201,41 @@ function settings(i = 0) {
     adjust(k, a)
   ]);
   const leave = p ? pause : title;
-  options.push(["Back", leave]);
+  const records = options.length;
+  options.push(["Record player  ▸", () => recordPlayer(() => settings(records))], ["Back", leave]);
   show({ kind: "options", title: "Settings", options, index: i, back: leave });
+}
+function recordPlayer(leave = () => {}, index) {
+  const names = ["auto", ...Object.keys(DB.music)];
+  const select = (i) => {
+    if (i < names.length) prefs.score = names[i];
+    if (i === names.length && prefs.music) {
+      prefs.lastMusic = prefs.music;
+      prefs.music = 0;
+    } else if (!prefs.music) prefs.music = prefs.lastMusic || 50;
+    write(prefKey, prefs);
+    recordPlayer(leave, i);
+  };
+  const active = Math.max(0, names.indexOf(prefs.score));
+  const status = prefs.music ? "Now playing • " + scoreName() : "Needle lifted";
+  const options = names.map((name, i) => [
+    (i === 0 ? "Follow location" : name) + (i === active ? "   •" : ""),
+    () => select(i),
+    false,
+    status
+  ]);
+  options.push(
+    [prefs.music ? "Lift needle" : "Drop needle", () => select(names.length), false, status],
+    ["Back", leave, false, status]
+  );
+  show({
+    kind: "options",
+    title: "Record player",
+    listening: true,
+    options,
+    index: index ?? active,
+    back: leave
+  });
 }
 const tabs = ["Map", "Rumours", "Faces", "Photos", "Notes", "Gear"];
 function journal(index = 0) {
@@ -223,6 +256,11 @@ function menuTitle() {
   sprite("social_320x180", 0, 0);
   drizzle(72);
   textAt("v@@VERSION@@", 312, 167, paper, 0, "right", true);
+  drawRecordPlayer(158, 156);
+  block(194, 164, 11, 11, gold);
+  textAt("M", 199, 166, ink, 0, "center");
+  textAt("Record player", 209, 166, paper, 0, "left", true);
+  hit(157, 155, 115, 24, () => recordPlayer(title));
   let x = 29,
     y = 85,
     w = 121,
@@ -257,12 +295,16 @@ function talkScreen() {
 function optionScreen() {
   const w = menu,
     hint = w.options[w.index]?.[3],
-    count = Math.min(7, w.options.length);
+    count = Math.min(hint ? 7 : 8, w.options.length);
   const h = 35 + count * 15 + (hint ? 17 : 0),
     y = r((180 - h) / 2);
   block(0, 0, 320, 180, "#08061dab");
   sheet(56, y, 208, h);
   textAt(w.title, 160, y + 9, ink, 1, "center");
+  if (w.listening) {
+    drawRecordPlayer(71, y + 1);
+    sprite("prop_nest_record_crate", 221, y + 1);
+  }
   let off = clamp(w.index - 3, 0, w.options.length - count);
   for (let i = 0; i < count; i++) option(62, y + i * 15 + 22, 196, 14, i + off, true);
   if (hint) textAt(hint, 160, y + h - 24, ink, 0, "center");
@@ -289,11 +331,12 @@ function drawInfo() {
   block(0, 0, W, H, black);
   if (w.kind === "credits") {
     sprite("social_320x180", 0, 0);
-    sheet(12, 85, 199, 81);
+    sheet(12, 85, 210, 89);
     textAt("CROWBAR QUARTERLY", 23, 94, ink, 1);
     wrap("A game about taking pictures and leaving things where you found them.", 23, 110, 179);
-    textAt("Bo Crowman • v@@VERSION@@", 23, 135, ink);
-    textAt("AI-assisted art, writing, code & score", 23, 146, ink);
+    textAt("Music • Bojack Crowman / Marrowgate", 23, 134, ink);
+    textAt("AI-assisted art, writing, code & Marrowgate", 23, 145, ink);
+    textAt("Bo Crowman • v@@VERSION@@", 23, 157, ink);
   } else {
     textAt("FIELD GUIDE", 15, 10, gold, 1);
     tips.forEach(([key, s], i) => {

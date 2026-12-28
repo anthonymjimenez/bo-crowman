@@ -257,11 +257,7 @@ function advanceBo(dt) {
 function update(dt) {
   t += dt;
   shake = Math.max(0, shake - dt);
-  sound.music.volume = mix(
-    sound.music.volume,
-    (prefs.music / 230) * (aim || (menu && menu.kind !== "title") ? 0.45 : 1),
-    Math.min(1, dt * 4)
-  );
+  updateMusic();
   if (!p || menu) return;
   if (go) {
     go.time += dt;

@@ -19,6 +19,7 @@ node_modules/
 /docs/
 /audio/*
 !/audio/Marrowgate.mp3
+!/audio/Bojack Crowman.mp3
 /art/_generator/
 /art/mockups/
 /art/**/_previews/

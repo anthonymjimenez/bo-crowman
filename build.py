@@ -5,7 +5,7 @@ import csv
 import base64
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERSION = "0.1"
+VERSION = "0.1.1"
 root = Path(__file__).resolve().parent
 art = root / "art"
 def uri(path, mime="image/png"):
@@ -41,9 +41,10 @@ def pack():
     tables["fonts"] = [json.loads((art / f"ui/font/bo_font_{f}.json").read_text()) for f in ("regular","headline")]
     tables["maps"] = maps
     tables["png"] = images
-    tables["music"] = uri(root / "audio/Marrowgate.mp3", "audio/mpeg")
+    tables["music"] = {track:uri(root / "audio" / (track + ".mp3"), "audio/mpeg")
+                       for track in ("Bojack Crowman", "Marrowgate")}
     data = json.dumps(tables, separators=(",",":")).replace("<", r"\u003c")
-    modules = ["content","core","world","stealth","photo","story","nest","encounter","paint","interface","main"]
+    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","interface","main"]
     src = "\n".join((root / "scripts" / (name+".js")).read_text() for name in modules)
     html = (root / "shell.html").read_text().replace("@@ICON@@",images["icon_32"])
     html = html.replace("@@SRC@@",src).replace("@@DATA@@",data)

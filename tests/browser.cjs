@@ -27,14 +27,16 @@ async function test() {
     );
     if (y >= 23) throw Error("Real keyboard or save did not work");
     // Instrument a second copy only. No test commands are exposed by the distributed file.
-    const tests = fs.readFileSync(path.join(__dirname, "playthrough.js"), "utf8");
+    const tests = ["playthrough.js", "music.js"]
+      .map((file) => fs.readFileSync(path.join(__dirname, file), "utf8"))
+      .join("\n");
     const src = fs
       .readFileSync(file, "utf8")
       .replace(
         "boot().catch",
         () =>
           tests +
-          '\nwindow.playtest=playtest;window.preview=()=>show({kind:"spread",number:0,back:()=>{}});boot().catch'
+          '\nwindow.playtest=playtest;window.testMusic=testMusic;window.preview=()=>show({kind:"spread",number:0,back:()=>{}});boot().catch'
       );
     await page.route("**/*.html", (a) => a.fulfill({ body: src, contentType: "text/html" }));
     await page.reload();
@@ -48,6 +50,10 @@ async function test() {
     if (!png.suggestedFilename().endsWith(".png") || fs.statSync(await png.path()).size < 1000)
       throw Error("PNG export failed");
     if (process.env.PREVIEW) await png.saveAs(process.env.PREVIEW);
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("#loading").hidden);
+    await page.keyboard.press("ArrowDown");
+    console.log(await page.evaluate(() => window.testMusic()));
     if (errors.length) throw Error(errors.join("; "));
   } finally {
     await browser.close();

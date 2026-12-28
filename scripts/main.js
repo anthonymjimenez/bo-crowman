@@ -31,6 +31,7 @@ function cycleZoom(dir = 1) {
 }
 function press(k) {
   if (menu) {
+    if (menu.kind === "title" && k === "m") return recordPlayer(title);
     const f = menu.kind === "encounter";
     if (k === "escape" || (k === "tab" && menu.kind === "journal")) back();
     else if (k === "p" && menu.kind === "spread") downloadIssue();
@@ -117,8 +118,9 @@ function bind() {
     if (p && !go && !menu) save();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) sound.music.pause();
-    else startSound();
+    if (!sound.ctx) return;
+    if (document.hidden) sound.ctx.suspend().catch(() => {});
+    else sound.ctx.resume().catch(() => {});
   });
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
   canvas.addEventListener("pointermove", (e) => {
