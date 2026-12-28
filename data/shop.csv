@@ -1,0 +1,8 @@
+vendor,vendor_name,location,direction,item_id,price,stock,requires,notes
+pip,Pip,lint_trap,sells,upg.padded_sneakers,60,1,,Affordable from c1.04 with Issue #0 money (one upgrade before the Tannery); a 2nd after Issue #1 carries into Ch2
+pip,Pip,lint_trap,sells,upg.wide_lens,60,1,,Affordable from c1.04 with Issue #0 money (one upgrade before the Tannery); a 2nd after Issue #1 carries into Ch2
+pip,Pip,lint_trap,sells,upg.big_satchel,40,1,,Affordable from c1.04 with Issue #0 money (one upgrade before the Tannery); a 2nd after Issue #1 carries into Ch2
+pip,Pip,lint_trap,sells,con.film_roll,10,unlimited,,DESIGN DECISION price. Carry max 1
+ma,Ma Crowman,rookery_row,sells,con.snack,5,unlimited,,06 §4. Limited by inventory.snack_cap. First visit (c1.03): 2 free (economy.ma_gift_snacks; overflow to the Nest snack tin)
+dee,Dee Marchetti,tannery_lane,buys,tannery.item.01,25,,,"06 §4; 07 §4.2. 40 -> 25 (R12, lock pass)"
+dee,Dee Marchetti,tannery_lane,buys,tannery.item.03,10,,,DESIGN DECISION price; 'sell back to Dee'

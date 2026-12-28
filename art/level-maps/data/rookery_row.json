@@ -1,0 +1,554 @@
+{
+ "id": "rookery_row",
+ "spot": "hubs",
+ "title": "ROOKERY ROW  (HUB)",
+ "kind": "hub",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  44,
+  18
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "rrrrrrrrXXXXXXr,,rrrrrrrrrrrrrrrrrr,,rrrrrrr",
+  "rrrrrrrrXXXXXXrXXrrrrrrrrrorrXXXrrr,,rrrrrrr",
+  "rrrrrrrrXXXXXXrXXrrrrrrrrrorrXXXrrr,,rrrrrrr",
+  "rrrrrrrrrrrrrrr,,rrrrrrrrrorrXXXrrr,,rrrrrrr",
+  "rrrrrrrrrrrrrrH,,rrrrrrrrrorrrrrrrr,,rrrrrrr",
+  "rrrrrrrrrrrrrrr,,rrrrrrrrrorrrrrrrr,,rrrrrrr",
+  "###L#######d###,,####d########L####,,###L#H#",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,",
+  "____________________________________________",
+  "____________________________________________",
+  "____________________________________________",
+  "____________________________________________",
+  "____________________________________________",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,H,X,,,,XX,,,,,,,XX,,,,,,H,,,,,,,,,X,,,,,",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "                                            "
+ ],
+ "elevation": [
+  "22222222222222200222222222222222222002222222",
+  "22222222222222200222222222222222222002222222",
+  "22222222222222200222222222222222222002222222",
+  "22222222222222200222222222222222222002222222",
+  "22222222222222100222222222222222222002222222",
+  "22222222222222200222222222222222222002222222",
+  "00000000000000000000000000000000000000000010",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 8.0,
+   "y": 14.2,
+   "r": 4.0,
+   "kind": "warm",
+   "name": "sodium streetlamp"
+  },
+  {
+   "x": 31.0,
+   "y": 8.0,
+   "r": 4.0,
+   "kind": "warm",
+   "name": "sodium streetlamp"
+  },
+  {
+   "x": 21.0,
+   "y": 7.8,
+   "r": 3.4,
+   "kind": "neon",
+   "name": "Lint Trap neon"
+  },
+  {
+   "x": 11.0,
+   "y": 7.8,
+   "r": 3.0,
+   "kind": "warm",
+   "name": "tea shop window"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    8,
+    0,
+    13,
+    2
+   ],
+   "name": "The Nest loft (exterior; rooftop perch per docs/22)",
+   "kind": "building",
+   "label": "NEST LOFT",
+   "show": true
+  },
+  {
+   "rect": [
+    29,
+    1,
+    31,
+    3
+   ],
+   "name": "Water tank",
+   "kind": "tank",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    15,
+    1,
+    16,
+    2
+   ],
+   "name": "Dumpster",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    11,
+    15,
+    12,
+    15
+   ],
+   "name": "Bench (Officer Biscuit)",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    6,
+    15,
+    6,
+    15
+   ],
+   "name": "El pillar",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    38,
+    15,
+    38,
+    15
+   ],
+   "name": "El pillar",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    15,
+    21,
+    15
+   ],
+   "name": "Wanted board",
+   "kind": "stack",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    2,
+    8,
+    2,
+    8
+   ],
+   "name": "Bin",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    33,
+    8,
+    33,
+    8
+   ],
+   "name": "Hydrant",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "r.nest",
+   "x": 11,
+   "y": 6,
+   "to": "nest",
+   "kind": "tea-shop door -> stairs up to the Nest (per docs/22)",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    -1.0
+   ],
+   "oneway": false
+  },
+  {
+   "id": "r.lint",
+   "x": 21,
+   "y": 7,
+   "to": "lint_trap",
+   "kind": "door + cat-flap",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.8
+   ],
+   "oneway": false
+  },
+  {
+   "id": "r.east",
+   "x": 43,
+   "y": 11,
+   "to": "tannery_lane",
+   "kind": "street east",
+   "who": "all",
+   "dir": "right",
+   "note": "",
+   "lab": [
+    -0.8,
+    -1.2
+   ],
+   "oneway": false
+  },
+  {
+   "id": "r.west",
+   "x": 0,
+   "y": 11,
+   "to": "hotel.lobby",
+   "kind": "street west to the Gilded Perch gate (Prologue only; police tape after the demolition)",
+   "who": "all",
+   "dir": "left",
+   "note": "",
+   "lab": [
+    0.8,
+    -1.2
+   ],
+   "oneway": false
+  },
+  {
+   "id": "r.glide_in",
+   "x": 1,
+   "y": 3,
+   "to": "hotel.upper",
+   "kind": "Prologue glide lands here (one-time)",
+   "who": "bo",
+   "dir": "in",
+   "note": "",
+   "lab": [
+    0.8,
+    1.0
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "npc",
+   "id": "npc.ma",
+   "x": 10,
+   "y": 7,
+   "name": "Ma Crowman (snacks at the shop window)",
+   "short": "Ma",
+   "ini": "Ma"
+  },
+  {
+   "kind": "npc",
+   "id": "npc.biscuit",
+   "x": 11,
+   "y": 14,
+   "name": "Officer Biscuit dozing on the bench",
+   "short": "Biscuit",
+   "ini": "B"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.crow_wire",
+   "x": 16,
+   "y": 15,
+   "name": "Crows on the wires (ambient barks)",
+   "short": "crows",
+   "ini": "c"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.jay_courier",
+   "x": 34,
+   "y": 11,
+   "name": "Jay courier (ambient, walks the street)",
+   "short": "jay",
+   "ini": "j"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.pigeon_pair",
+   "x": 24,
+   "y": 14,
+   "name": "Pigeon pair gossiping (ambient)",
+   "short": "pigeons",
+   "ini": "p"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.rat_kid",
+   "x": 5,
+   "y": 8,
+   "name": "Rat kid with a zine (ambient)",
+   "short": "rat kid",
+   "ini": "r"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.raccoon_vendor",
+   "x": 39,
+   "y": 8,
+   "name": "Raccoon selling umbrellas (ambient)",
+   "short": "vendor",
+   "ini": "v"
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.05",
+   "x": 8,
+   "y": 5,
+   "name": "Blue bottle cap in the gutter above Ma's tea shop",
+   "short": "SH05"
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.06",
+   "x": 28,
+   "y": 14,
+   "name": "Gold bottle cap on the power-pole crossarm (climb the staples)",
+   "short": "SH06"
+  },
+  {
+   "kind": "subject",
+   "id": "rookery_row.sub.01",
+   "x": 21,
+   "y": 7,
+   "name": "Lint Trap neon (hub Subject)",
+   "short": "S01",
+   "tier": "Common",
+   "frm": [
+    21,
+    11
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "rookery_row.sub.02",
+   "x": 16,
+   "y": 16,
+   "name": "Crows on the wires (hub Subject, +critter)",
+   "short": "S02",
+   "tier": "Notable",
+   "frm": [
+    16,
+    12
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "rookery_row.sub.03",
+   "x": 9,
+   "y": 7,
+   "name": "Ma's tea sign (hub Subject)",
+   "short": "S03",
+   "tier": "Common",
+   "frm": [
+    8,
+    11
+   ]
+  },
+  {
+   "kind": "interact",
+   "id": "int.snacks",
+   "x": 12,
+   "y": 7,
+   "name": "Ma's snack window",
+   "short": "snacks",
+   "nolabel": true
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "RS",
+   "note": "rooftop shortcut (glide)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 15,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 14,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 13,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 13,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 4,
+      "mode": "glide",
+      "hold_s": 0
+     },
+     {
+      "x": 25,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 4,
+      "mode": "hop",
+      "hold_s": 0
+     },
+     {
+      "x": 34,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 37,
+      "y": 4,
+      "mode": "glide",
+      "hold_s": 0
+     },
+     {
+      "x": 42,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 42,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 42,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Landmark (hub rule 1): the demolition crane over the Gilded Perch rubble, silhouetted SW beyond the railing, plus the El pillars.",
+  "2 hidden Shinies (SH05 gutter, SH06 crossarm, both crow-logic); SH07 is on Tannery Lane and SH08 is Pecks's gift at the Nest (R21).",
+  "3 hub Subjects (S01 neon, S02 crows on the wires, S03 Ma's sign): they can go in an Issue but do not count as a Spot (R23).",
+  "Rooftop shortcut: tea-shop ladder -> glide the alley -> hop the light well -> glide the El gap -> drainpipe down by the east exit. ~12 s vs ~14 s on the street, but the point is the feel.",
+  "Ambient NPCs (5 + Ma + Biscuit) bark about recent events (zine Issue, the hotel demolition)."
+ ]
+}

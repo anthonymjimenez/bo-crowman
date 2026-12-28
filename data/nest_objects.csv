@@ -1,0 +1,26 @@
+id,name,zone,interaction,scope,states,reads,sets,bo_anim,sound_events,ui_screen,art_assets
+nest.obj.01,Darkroom,darkroom,station_develop,v1,idle;active,var.film_exposed,flag.roll_developed.<n>;prints,nest_darkroom,SFX_nest_tray_slosh;SFX_nest_print_reveal;MUS_06_darkroom,ui.darkroom,prop_nest_darkroom_table;prop_nest_safelight_on|off;prop_nest_curtain_open|closed
+nest.obj.02,Drying line,darkroom,inspect_prints,v1,prints_0..8,prints_undisplayed,print.destination,nest_hang,SFX_nest_print_drip,ui.print_card,prop_nest_drying_line;prop_nest_print_hanging
+nest.obj.03,Zine desk,work_wall,station_zine,v1,idle;in_progress,prints,flag.issue_published.<n>;var.marks;var.cred,nest_desk,SFX_nest_scissors;SFX_nest_stapler;SFX_nest_stamp,ui.zine_desk,prop_nest_zine_desk_idle|wip
+nest.obj.04,Pinboard,work_wall,station_pinboard,v1,threads_0..3,flag.evidence.*,var.marker,nest_pin,SFX_nest_pin_tap;SFX_nest_string_twang,ui.pinboard,prop_nest_pinboard_s0|s1|s2|s3
+nest.obj.05,Bed,bed_nook,rest,v1,made;slept_in,var.time_of_day,save;var.time_of_day;var.weather;film_refill;nerve_refill;overnight_queue,nest_sleep;nest_wake,SFX_nest_blanket;AMB_nest_<preset>,ui.rest_card,prop_nest_bed_made|slept
+nest.obj.06,Door,entrance,exit,v1,closed;knock,flag.*,—,walk,SFX_nest_door_creak;SFX_nest_stairs;SFX_teashop_bell,—,prop_nest_door
+nest.obj.07,Gallery wall,work_wall,station_gallery,v1,frames_0..6,prints,gallery.slot.<n>,nest_hang,SFX_nest_hammer_tap;SFX_nest_frame_straighten,ui.gallery,prop_nest_frame_empty|filled
+nest.obj.08,Hoard cabinet,living,inspect_hoard,v1 (display) / Full (bonuses),cubbies_0..24;set_glow,var.item.*;shiny.*,—,nest_interact,SFX_nest_glint;SFX_bo_caw_happy,ui.hoard_cabinet,prop_nest_hoard_cabinet;item icons
+nest.obj.09,Mail slot,entrance,read_mail,v1,empty;letter;package;sh_letter,nest_events,var.mail_read.*,nest_read,SFX_nest_mail_clack;SFX_nest_paper,ui.letter,prop_nest_mail_letter|package|sh_letter
+nest.obj.10,Answering machine,bed_nook,play_messages,v1,idle;blinking;playing,nest_events,var.msg_heard.*,nest_interact,SFX_nest_machine_beep;SFX_nest_tape_hiss;VOX_*,ui.answering_machine,prop_nest_answering_machine_idle|blink|play
+nest.obj.11,Record player,living,choose_record,v1,idle;spinning,var.records_owned,var.record_playing,nest_record,SFX_nest_needle_drop;SFX_nest_crackle;MUS_record_*,ui.record_player,prop_nest_record_player_idle|spin(4f);prop_nest_record_crate
+nest.obj.12,Kettle & snack tin,kitchenette,make_tea,v1,idle;steaming,var.tea_used_this_rest,buff.nerve_plus10,nest_tea,SFX_nest_kettle_whistle;SFX_nest_mug_clink;SFX_nest_sip,—,prop_nest_kettle_idle|steam(3f);prop_nest_snack_tin
+nest.obj.13,Window feeder,bed_nook,place_offering,v1 (1 scripted) / Full (system),empty;offering;gift,var.feeder_offering,overnight.feeder_gift,nest_interact,SFX_pecks_caw;SFX_pecks_flutter;SFX_pecks_gift_tink,ui.feeder,prop_nest_feeder_empty|offering|gift;pecks_*
+nest.obj.14,Plant (Ma's cutting),living,water,v1,stage_1..3;flower,var.rest_count,var.plant_watered,nest_water,SFX_nest_pour;SFX_nest_leaf_rustle,—,prop_nest_plant_s1|s2|s3|flower;prop_nest_watering_can
+nest.obj.15,City map,work_wall,open_journal_map,v1,pins_by_spot_state,spot states,—,nest_interact,SFX_nest_paper,ui.journal_map,prop_nest_city_map
+nest.obj.16,Coat hook & gear shelf,entrance,view_gear,v1 (view) / Full (bench + disguise),—,gear;upgrades,—,nest_interact,SFX_nest_jacket,ui.gear (Full),prop_nest_coat_hook;prop_nest_gear_shelf
+nest.obj.17,Plush crow,bed_nook,hug,v1,—,—,stat.hugs,nest_hug,SFX_nest_plush_squeak,—,prop_nest_plush
+nest.obj.18,Big window,bed_nook,look_out,v1,dawn;evening;night_rain;clear,spot documented flags,—,idle,AMB_city_swell,—,tiles_nest window;skyline states
+nest.obj.19,Skylight ladder,work_wall,go_perch,v1,—,—,—,climb,SFX_nest_hatch;AMB_roof_wind,—,prop_nest_skylight_ladder
+nest.obj.20,Perch deck chair,perch,sit_view,v1,—,—,—,nest_sit,AMB_roof_wind;SFX_el_distant,—,prop_perch_deck_chair
+nest.obj.21,Rooftop garden,perch,water,v1 (cosmetic),stage_1..3,var.rest_count,—,nest_water,SFX_nest_pour,—,prop_perch_planter_s1|s2|s3
+nest.obj.22,Zine archive shelf,work_wall,read_issue,v1,issues_0..4,flag.issue_published.*,—,nest_read,SFX_nest_page_turn,ui.zine_reader,prop_nest_zine_archive_0..4
+nest.obj.23,Shoebox of letters,bed_nook,read_letters,v1,empty;some;full,var.mail_read.*,—,nest_read,SFX_nest_paper,ui.letter,prop_nest_shoebox
+nest.obj.24,Decorate mode,all,arrange,Stretch,—,—,—,—,—,—,—
+nest.obj.25,Code/Hoard flavour set,all,passive,v1,code;neutral;hoard,var.cred;var.hoard,—,—,—,—,prop_nest_code_poster;prop_nest_thankyou_notes;prop_nest_salvage_pile;prop_nest_picker_card

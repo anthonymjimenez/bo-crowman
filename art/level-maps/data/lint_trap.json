@@ -1,0 +1,286 @@
+{
+ "id": "lint_trap",
+ "spot": "hubs",
+ "title": "THE LINT TRAP  (LAUNDROMAT + BACK ROOM)",
+ "kind": "hub",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  20,
+  12
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "####################",
+  "#XXXXXXXXXX.#XXXXXX#",
+  "#XXXXXXXXXX.#XXXXXX#",
+  "#...........#......#",
+  "#...........#......#",
+  "#ccccc.XXX..#.....X#",
+  "#ccccc......d.....X#",
+  "#...........#.....X#",
+  "#...........#......#",
+  "#.......XXX.#.XXXX.#",
+  "#...........#.XXXX.#",
+  "#####d##############"
+ ],
+ "elevation": [
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000"
+ ],
+ "dark": [
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 3.5,
+   "y": 3.5,
+   "r": 4.0,
+   "kind": "cool",
+   "name": "fluorescent"
+  },
+  {
+   "x": 9.5,
+   "y": 3.5,
+   "r": 3.4,
+   "kind": "cool",
+   "name": "fluorescent (flickering)"
+  },
+  {
+   "x": 15.5,
+   "y": 4.0,
+   "r": 4.0,
+   "kind": "warm",
+   "name": "magnifier lamp"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    1,
+    1,
+    10,
+    2
+   ],
+   "name": "Washers + stacked dryers",
+   "kind": "machine",
+   "label": "WASHERS / DRYERS",
+   "show": true
+  },
+  {
+   "rect": [
+    1,
+    5,
+    5,
+    6
+   ],
+   "name": "Service counter",
+   "kind": "counter",
+   "label": "COUNTER",
+   "show": true
+  },
+  {
+   "rect": [
+    7,
+    5,
+    9,
+    5
+   ],
+   "name": "Folding table",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    8,
+    9,
+    10,
+    9
+   ],
+   "name": "Waiting chairs",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    13,
+    1,
+    18,
+    2
+   ],
+   "name": "Pip's workbench",
+   "kind": "desk",
+   "label": "WORKBENCH",
+   "show": true
+  },
+  {
+   "rect": [
+    14,
+    9,
+    17,
+    10
+   ],
+   "name": "Couch",
+   "kind": "furn",
+   "label": "COUCH",
+   "show": true
+  },
+  {
+   "rect": [
+    18,
+    5,
+    18,
+    7
+   ],
+   "name": "Zine rack",
+   "kind": "stack",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "lt.door",
+   "x": 5,
+   "y": 11,
+   "to": "rookery_row",
+   "kind": "front door + cat-flap",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.6
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "npc",
+   "id": "npc.pip",
+   "x": 16,
+   "y": 3,
+   "name": "Pip Threadneedle (upgrades shop)",
+   "short": "Pip",
+   "ini": "Pi"
+  },
+  {
+   "kind": "npc",
+   "id": "npc.counter",
+   "x": 3,
+   "y": 4,
+   "name": "Counter attendant (ambient)",
+   "short": "counter",
+   "ini": "c"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.urbexer",
+   "x": 15,
+   "y": 8,
+   "name": "Urbexer on the couch (barks, rumours)",
+   "short": "urbexer",
+   "ini": "u"
+  },
+  {
+   "kind": "npc",
+   "id": "amb.customer",
+   "x": 7,
+   "y": 8,
+   "name": "Customer waiting on a wash",
+   "short": "customer",
+   "ini": "c"
+  },
+  {
+   "kind": "interact",
+   "id": "int.code_poster",
+   "x": 13,
+   "y": 3,
+   "name": "THE CODE poster",
+   "short": "CODE"
+  },
+  {
+   "kind": "interact",
+   "id": "int.zine_rack",
+   "x": 17,
+   "y": 6,
+   "name": "Zine rack (Vesper's letter in v1)",
+   "short": "zines"
+  },
+  {
+   "kind": "interact",
+   "id": "int.shop",
+   "x": 17,
+   "y": 3,
+   "name": "Upgrade shop",
+   "short": "shop",
+   "nolabel": true
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [],
+ "notes": [
+  "Bead curtain (12,6) splits the public laundromat from the urbex back room.",
+  "Pip is XS: she stands on the bench; the shop prompt is on the bench front (17,3)."
+ ]
+}

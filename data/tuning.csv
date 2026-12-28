@@ -1,0 +1,218 @@
+key,value,unit,scope,description,doc_ref
+world.tile_px,16,px,v1,One tile = 16 px at base resolution,05 intro; 10 §2
+world.base_width_px,320,px,v1,Base canvas width (integer scaled),10 §2
+world.base_height_px,180,px,v1,Base canvas height,10 §2
+world.target_fps,60,fps,v1,Frame-rate target,10 §2
+camera.lookahead_tiles,2,tiles,v1,Camera look-ahead in the move direction,05 §1
+camera.peek_max_tiles,6,tiles,v1,Max view shift while holding Peek,05 §1
+move.sneak.speed,2.0,tiles/s,v1,Sneak speed,05 §4.1
+move.sneak.noise_radius,1,tiles,v1,Sneak noise radius,05 §4.1
+move.walk.speed,3.5,tiles/s,v1,Walk speed,05 §4.1
+move.walk.noise_radius,3,tiles,v1,Walk noise radius (Padded Sneakers set this to 2),05 §4.1; 06 §3
+move.scurry.speed,6.0,tiles/s,v1,Scurry (sprint) speed,05 §4.1
+move.scurry.noise_radius,7,tiles,v1,Scurry noise radius,05 §4.1
+move.squeeze.speed,1.5,tiles/s,v1,Squeeze speed in vents / S-size gaps,05 §4.1
+move.squeeze.noise_radius,2,tiles,v1,Squeeze noise radius (non-metal),05 §4.1
+move.squeeze.noise_radius_metal,4,tiles,v1,Squeeze noise radius in metal vents,05 §4.1
+move.hop.gap_tiles,1,tiles,v1,Gap a Hop can cross,05 §4.2
+move.hop.layers_up,1,layers,v1,Elevation layers a Hop can climb onto,05 §4.2
+move.hop.stamina_cost,0,stamina,v1,Hop is free,05 §4.2
+move.glide.speed,5.0,tiles/s,v1,Glide speed,05 §4.2
+move.glide.tiles_per_layer_drop,3,tiles,v1,Glide drops 1 layer every N tiles travelled,05 §4.2
+move.glide.stamina_start_cost,10,stamina,v1,Stamina to start a glide (glide cancels fall damage),05 §4.2
+move.climb.speed,2.0,tiles/s,v1,Climb speed,05 §4.4
+move.flight.max_range_tiles,8,tiles,Full,Max Perch-to-Perch flight distance,05 §4.3
+move.flight.stamina_cost,35,stamina,Full,Stamina per flight,05 §4.3
+heat.flight_gain.default,10,heat,Full,Heat per flight in most hubs,05 §4.3
+heat.flight_gain.canopy,25,heat,Full,Heat per flight in The Canopy,05 §4.3
+heat.flight_gain.rookery_row,0,heat,Full,Heat per flight in Rookery Row,05 §4.3
+stamina.max,100,stamina,v1,Max stamina,05 §4.5
+stamina.regen_rate,20,stamina/s,v1,Regeneration rate,05 §4.5
+stamina.regen_delay,1.0,s,v1,Time without spending before regen starts,05 §4.5
+stamina.scurry_drain,15,stamina/s,v1,Scurry drain,05 §4.1
+stamina.climb_drain,5,stamina/s,v1,Climb drain,05 §4.4
+stamina.empty_climb_slide_layers,1,layers,v1,Layers Bo slides down when climbing at 0 stamina,05 §4.5
+nerve.loss.climb_slide,10,nerve,v1,Nerve lost when sliding down at 0 stamina,05 §4.5
+fall.layers_safe,1,layers,v1,A fall of this many layers has no effect,05 §4.6
+fall.medium.layers,2,layers,v1,Medium fall threshold,05 §4.6
+fall.medium.nerve_loss,15,nerve,v1,Nerve lost on a 2-layer fall,05 §4.6; 05 §6
+fall.medium.noise_radius,6,tiles,v1,Noise radius of a 2-layer fall,05 §4.6
+fall.big.layers,3,layers,v1,Big fall threshold (3+),05 §4.6
+fall.big.nerve_loss,35,nerve,v1,Nerve lost on a 3+ layer fall,05 §4.6; 05 §6
+fall.big.noise_radius,6,tiles,v1,DESIGN DECISION: doc gives no noise for 3+ falls; reuse the 2-layer value,05 §4.6 (silent)
+stealth.vision_range,9,tiles,v1,Default guard vision cone length,05 §5.1; 10 §4.3
+stealth.vision_angle,70,deg,v1,Default guard vision cone width,05 §5.1; 10 §4.3
+stealth.suspicion_max,100,suspicion,v1,Suspicion meter max,05 §5.1
+stealth.range.near_max,3,tiles,v1,"In cone, near band upper bound",05 §5.1
+stealth.range.mid_max,6,tiles,v1,"In cone, mid band upper bound",05 §5.1
+stealth.range.far_max,9,tiles,v1,"In cone, far band upper bound",05 §5.1
+stealth.rate.near,80,suspicion/s,v1,"Suspicion gain, near",05 §5.1
+stealth.rate.mid,40,suspicion/s,v1,"Suspicion gain, mid",05 §5.1
+stealth.rate.far,15,suspicion/s,v1,"Suspicion gain, far",05 §5.1
+stealth.mult.sneaking,0.6,x,v1,Gain multiplier while Bo sneaks,05 §5.1
+stealth.mult.darkness,0.3,x,v1,Gain multiplier when Bo is in darkness,05 §5.1
+stealth.mult.light_pool,1.5,x,v1,Gain multiplier when Bo is in a pool of light,05 §5.1
+stealth.mult.flashlight_on,2.0,x,v1,Gain multiplier while Bo's flashlight is on,05 §5.3
+stealth.mult.high_perch,0.5,x,v1,Gain multiplier from ground guards while Bo is on a high perch,05 §5.4
+stealth.flashlight_beam_seen_range,12,tiles,v1,Guards notice Bo's flashlight beam from this far,05 §5.3
+stealth.noise_heard_min_suspicion,35,suspicion,v1,"Hearing a noise raises Suspicion to at least this, then the guard investigates",05 §5.1
+stealth.decay_rate,10,suspicion/s,v1,Suspicion fall-off when nothing stimulates it,05 §5.1
+stealth.state.curious_min,30,suspicion,v1,Curious threshold (Unaware is 0-29),05 §5.2
+stealth.state.searching_min,60,suspicion,v1,Searching threshold,05 §5.2
+stealth.state.spotted_at,100,suspicion,v1,Spotted threshold,05 §5.2
+stealth.search.radius,5,tiles,v1,Searching: area searched around last known position,05 §5.2
+stealth.search.duration,15,s,v1,Searching: time spent searching,05 §5.2
+stealth.lost.duration,20,s,v1,Lost: search time after a chase,05 §5.2
+stealth.lost.cone_widen,0.2,fraction,v1,Lost: cone angle +20% for the rest of the visit,05 §5.2
+stealth.reaction_time_max,0.1,s,v1,Guards visibly react within this time,05 §14
+stealth.assist.curious_duration_mult,2.0,x,v1,Accessibility stealth assist: Curious lasts 2x longer,10 §6
+stealth.face_memory.start_suspicion,20,suspicion,Full,Guard who Spotted Bo before starts at this on later visits,05 §5.6
+stealth.contractor.asleep_duration,30,s,v1,DESIGN DECISION: contractor sleep phase ('asleep half the time'),07 §4.2 (silent)
+stealth.contractor.awake_duration,30,s,v1,DESIGN DECISION: contractor awake phase,07 §4.2 (silent)
+stealth.marlo.end_pause,8,s,v1,Marlo pauses at each Vat Hall door,07 §4.2
+stealth.rufus.loop_duration,90,s,v1,Rufus's Yard patrol cycle,07 §4.2
+stealth.shiftchange.cone_widen,0.2,fraction,v1,Fresh shift-change guard's cone is 20% wider,07 §4.2
+stealth.speed.rufus,1.27,tiles/s,v1,Rufus's Yard patrol speed (fitted to the 90 s loop),17 §6 (R35)
+stealth.speed.marlo,1.5,tiles/s,v1,Marlo's Vat Hall patrol speed,17 §6 (R35)
+stealth.speed.shiftchange,1.8,tiles/s,v1,Fresh shift-change guard patrol speed (Vat Hall),17 §6 (R35)
+stealth.speed.marlo_yard,1.4,tiles/s,v1,Marlo re-posted to the second Yard patrol after the shift change,17 §6 (R35)
+stealth.hiding_icon_range,2,tiles,v1,Hiding-spot icon shows within this range,07 §2.2
+stealth.unsafe_floor_creak_range,2,tiles,v1,Weak floor creaks when Bo is this close,07 §2.2; 14 §4
+cred.loss.smash_bulb,2,cred,v1,Smashing a bulb breaks the Code,05 §5.3
+distract.caw.noise_radius,8,tiles,v1,Caw noise radius at Bo's position,05 §5.5
+distract.caw.cooldown,10,s,v1,Caw cooldown,05 §5.5
+distract.pebble.noise_radius,5,tiles,v1,Pebble impact noise radius,05 §5.5
+distract.pebble.throw_range,6,tiles,v1,DESIGN DECISION: max throw distance (doc silent),05 §5.5 (silent)
+distract.mimic.range,6,tiles,Stretch,Mimic max distance,05 §5.5
+distract.murder.duration,8,s,Stretch,Call the Murder mob duration,05 §5.5
+nerve.max,100,nerve,v1,Max Nerve,05 §6
+nerve.start,100,nerve,v1,DESIGN DECISION: Nerve on entering a Spot,05 §6 (silent)
+nerve.loss.spotted,15,nerve,v1,Being Spotted,05 §6
+nerve.loss.scare_min,5,nerve,v1,"Scripted scare, minimum",05 §6
+nerve.loss.scare_max,20,nerve,v1,"Scripted scare, maximum",05 §6
+nerve.dark.delay,10,s,v1,Total darkness with flashlight off: delay before drain,05 §6
+nerve.dark.drain,1,nerve/s,v1,Total darkness drain,05 §6
+nerve.loss.standoff_round,10,nerve,v1,Losing a Standoff round (see standoff_actions.csv for what counts),05 §6
+nerve.rest.hold_time,3,s,v1,Hold Interact at a checkpoint to rest,05 §6
+nerve.rest.restore_to,60,nerve,v1,Checkpoint rest restores Nerve up to this,05 §6
+nerve.gain.snack,20,nerve,v1,Eating a snack,05 §6; 06 §4
+nerve.gain.good_photo,10,nerve,v1,Taking a photo of at least photo.nerve_bonus_min_stars,05 §6
+nerve.gain.good_photo_min_stars,3,stars,v1,Star threshold for the Nerve photo bonus,05 §6
+nerve.low_threshold,30,nerve,v1,Below this: heartbeat layer + edge darkening,05 §6; 09 §3
+nerve.bail_at,0,nerve,v1,Bo Bails at this Nerve,05 §6
+nerve.fail_return_max,5,s,v1,Every failure returns control within this time,05 §14
+standoff.opponent_patience_drop_min,10,patience,v1,"Opponent's per-turn Patience drop, minimum",05 §7.1
+standoff.opponent_patience_drop_max,20,patience,v1,"Opponent's per-turn Patience drop, maximum",05 §7.1
+standoff.rounds_target_min,3,rounds,v1,Acceptance: a Standoff lasts at least this many rounds,05 §7.5
+standoff.rounds_target_max,8,rounds,v1,Acceptance: a Standoff lasts at most this many rounds,05 §7.5
+standoff.lose.heat_gain,20,heat,Full,Heat on losing a Standoff,05 §7.1
+standoff.portrait_scale,2,x,v1,Opponent portrait shown at 2x,15 §3
+standoff.pressure_layer_threshold,0.5,fraction,v1,Pressure music layer when either meter < 50%,14 §6
+photo.zoom_min,1.0,x,v1,Viewfinder zoom min,05 §8.1
+photo.zoom_max,3.0,x,v1,Viewfinder zoom max (Telephoto Full upgrade: 5),05 §8.1
+photo.flash.noise_radius,4,tiles,v1,Flash noise radius; guards with line of sight become Curious instantly,05 §8.1
+photo.slowmo_time_scale,0.5,x,v1,Accessibility: time scale while the viewfinder is raised,05 §8.1
+photo.points.common,10,points,v1,"Base points, Common",05 §8.2
+photo.points.notable,25,points,v1,"Base points, Notable",05 §8.2
+photo.points.rare,60,points,v1,"Base points, Rare",05 §8.2
+photo.points.legendary,150,points,v1,"Base points, Legendary",05 §8.2
+photo.points.story,25,points,v1,DESIGN DECISION: doc says Story = '— (always counts)'; given Notable value so it can score,05 §8.2 (silent)
+photo.framing.min,0.5,x,v1,Framing multiplier minimum,05 §8.3
+photo.framing.max,1.5,x,v1,Framing multiplier maximum,05 §8.3
+photo.framing.coverage_min,0.2,fraction,v1,"Ideal subject coverage, min (Wide-Angle Lens: 0.15)",05 §8.3; 10 §4.2
+photo.framing.coverage_max,0.6,fraction,v1,"Ideal subject coverage, max (Wide-Angle Lens: 0.7)",05 §8.3; 10 §4.2
+photo.light.min,0.5,x,v1,Light multiplier minimum (too dark),05 §8.3
+photo.light.max,1.3,x,v1,Light multiplier maximum (moody natural light),05 §8.3
+photo.light.flash,0.8,x,v1,Light multiplier with flash,05 §8.3
+photo.light.too_dark,0.5,x,v1,Light multiplier when too dark,05 §8.3
+photo.uniqueness.first,1.0,x,v1,First photo of a subject,05 §8.3
+photo.uniqueness.repeat,0.2,x,v1,Repeat photo of a subject,05 §8.3
+photo.bonus.guard_undetected,1.5,x,v1,"Guard in frame, undetected",05 §8.3
+photo.bonus.critter,1.2,x,v1,Critter photobomb,05 §8.3
+photo.bonus.rain,1.1,x,v1,Rain,05 §8.3
+photo.stars.2_min,20,points,v1,2 stars from this score (1 star below),05 §8.3
+photo.stars.3_min,50,points,v1,3 stars from this score,05 §8.3
+photo.stars.4_min,100,points,v1,4 stars from this score,05 §8.3
+photo.stars.5_min,180,points,v1,5 stars from this score,05 §8.3
+photo.print_anim_duration,0.5,s,v1,Print slides out after the shot (non-blocking),09 §4
+photo.save_cap,100,photos,v1,Max photos kept in the save,10 §5
+film.shots_per_outing,24,shots,v1,"Film per outing, refilled free at the Nest (Spare Film Full upgrade: 36)",05 §8.4
+film.low_warning,4,shots,v1,Film counter turns red at or below this,art/ui/MANIFEST
+film.roll_item_shots,12,shots,v1,"DESIGN DECISION: shots added by a film roll item (SQ01 reward, Pip)",04 §4 SQ01 (silent)
+film.story_shot_cost,0,shots,v1,"Story Subjects never use film; at 0 film the shot still works (""last frame on the roll"")",05 §8.4 (R16)
+inventory.pebble_cap,5,pebbles,v1,DESIGN DECISION: base pebble capacity (Bigger Satchel: +3 = 8),06 §3 (silent)
+inventory.snack_cap,2,snacks,v1,DESIGN DECISION: base snack capacity (Bigger Satchel: +1 = 3),06 §3 (silent)
+inventory.start_pebbles,3,pebbles,v1,DESIGN DECISION: pebbles at New Game,06 §4 (silent)
+inventory.start_snacks,1,snacks,v1,DESIGN DECISION: snacks at New Game,06 §4 (silent)
+inventory.start_marks,0,Marks,v1,DESIGN DECISION: Marks at New Game,06 §4 (silent)
+zine.photo_slots,5,photos,v1,Photos per Issue (plus a cover),06 §5; 09 §10
+zine.cover_slots,1,photos,v1,Cover photos per Issue (cover score counts toward value),06 §5
+zine.score_divisor,4,x,v1,"ADJUSTED (doc value 2; 06 §5 updated in the lock pass, R10): Value = total photo score / this. ÷2 paid ~140 for a typical Issue; see economy_checks.md",06 §5
+zine.per_unique_spot,10,Marks,v1,Bonus per unique Spot in the Issue,06 §5
+zine.cover_5star_bonus,0.25,fraction,v1,+25% value if the cover is 5 stars,06 §5
+zine.issue_value_cap,95,Marks,v1,v1 only: cap on one Issue's value before note bonuses (Issue #1; Issue #0 uses zine.issue0.value_cap); see economy_checks.md,06 §5 (R10)
+zine.issue0.photo_slots,3,photos,v1,"Issue #0 (Gilded Perch, after c1.02): photo slots; slot 1 is the cover and counts in the sum",06 §5; 12 (Q1)
+zine.issue0.debut_bonus,25,Marks,v1,"Issue #0 only: flat debut bonus added after the cover multiplier, before the clamp",06 §5; 12 (Q1)
+zine.issue0.value_min,40,Marks,v1,Issue #0 only: minimum payout (guarantees one upgrade before the Tannery),"06 §3, §5; 12 (Q1)"
+zine.issue0.value_cap,60,Marks,v1,Issue #0 only: maximum payout before note bonuses (keeps it to one upgrade),"06 §3, §5; 12 (Q1)"
+zine.note_bonus_marks,2,Marks,v1,Per Left-in-place note (each item / Spot Shiny Left since the last Issue); added after the cap. v1 stand-in for +1 Readership per note,06 §5 (R12)
+zine.cred_per_issue,3,cred,v1,DESIGN DECISION: Cred per published Issue (Issue #0 and Issue #1 each give this),05 §13 (silent)
+zine.readership_min,1.0,x,Full,Readership multiplier at first Issue,06 §5
+zine.readership_max,2.0,x,Full,Readership multiplier cap,06 §5
+zine.caption_variants,3,captions,Full,[Full] Pre-written tone captions per Subject (♥/~/■). v1 uses zine.caption_variants_v1 (Q3),09 §10; 12 (Q3)
+zine.caption_variants_v1,1,captions,v1,One pre-written caption per Subject in v1 (Q3); tone variants are [Full],09 §10; 12 (Q3)
+economy.target.issue_min,60,Marks,v1,"Target: good first Issue, low end",06 §5
+economy.target.issue_max,90,Marks,v1,"Target: good first Issue, high end",06 §5
+economy.target.v1_end_min,100,Marks,v1,"Target: Marks earned by end of v1 (Issue #0 + Issue #1 + sales), low",06 §8 (lock pass)
+economy.target.v1_end_max,190,Marks,v1,"Target: Marks earned by end of v1 (Issue #0 + Issue #1 + sales), high",06 §8 (lock pass)
+economy.target.ch2_end,300,Marks,Full,Target: Marks by end of Ch2,06 §8
+economy.target.ch4_end,800,Marks,Full,Target: Marks by end of Ch4,06 §8
+economy.target.code_vs_hoard_min,0.75,fraction,v1,"Pure Code earnings vs pure Hoard, v1 acceptance floor (R12; measured 0.88-0.91, economy_checks.md §4)",06 §8 (R12)
+economy.target.code_vs_hoard_max,0.95,fraction,v1,"Pure Code earnings vs pure Hoard, high",06 §8
+economy.offer_marks_amount,20,Marks,v1,DESIGN DECISION: Marks spent by a money Offer in a Standoff,05 §7.2 (silent)
+economy.ma_gift_snacks,2,snacks,v1,Ma's free snacks on the first c1.03 visit; over the carry cap they go to the Nest snack tin,18 c1.03 (R17)
+standing.cred_max,100,cred,v1,Cred range 0-100,06 §6.1
+standing.hoard_max,100,hoard,v1,Hoard range 0-100,06 §6.1
+standing.v1.vesper_letter_cred_min,10,cred,v1,"Cred needed for Vesper's fan letter (closing variant), evaluated at the first rest after Issue #1; higher of Cred/Hoard wins, tie -> neutral",06 §6.1 (R11)
+standing.v1.dee_partner_hoard_min,10,hoard,v1,"Hoard needed for Dee's partnership offer (closing variant), evaluated at the first rest after Issue #1; higher wins, tie -> neutral",06 §6.1 (R11)
+standing.broker_ending_hoard_min,60,hoard,Full,Broker ending threshold,06 §6.1
+standing.trust_max,5,trust,Full,"Trust range 0-5 (Dee, Harrow, Slate)",06 §6.2
+standing.trust_ally_min,4,trust,Full,Trust needed for a finale ally,06 §6.2
+standing.ally.dee_patience_bonus,30,patience,Full,Dee's finale intervention,06 §6.2
+standing.ally.harrow_resolve_hit,50,resolve,Full,Harrow's finale intervention,06 §6.2
+standing.ally.slate_skip_turns,1,turns,Full,Slate's finale intervention,06 §6.2
+standing.finale.ally_intervene_1,0.66,fraction,Full,Augustus multi-phase: allies intervene at 66% Resolve,05 §7.4
+standing.finale.ally_intervene_2,0.33,fraction,Full,Augustus multi-phase: allies intervene at 33% Resolve,05 §7.4
+shiny.count_v1,8,shinies,v1,Shinies in v1,06 §7
+shiny.count_full,30,shinies,Full,Shinies in the full game,06 §7
+shiny.set_size_full,5,shinies,Full,Set size in the full game (6 sets),06 §7
+shiny.lost_keys_lockpick_speedup,0.2,fraction,Full,Lost Keys set bonus: lockpicking 20% faster,06 §7
+shiny.spot.hoard_on_take,1,hoard,v1,DESIGN DECISION: Hoard for taking a Shiny inside a Spot (hub Shinies: 0),06 §7 (silent)
+shiny.spot.cred_on_leave,1,cred,v1,DESIGN DECISION: Cred for leaving a Shiny inside a Spot,06 §7 (silent)
+shiny.spot.cred_on_take,0,cred,v1,Taking a Shiny never lowers Cred (Salvage/Keepsakes use items.csv cred_on_take),10 §4.4 (R15)
+gear.rebreather_duration,60,s,Full,Rebreather air time,06 §2
+checkpoint.per_spot_min,1,checkpoints,v1,"Fixed checkpoints per Spot, min",05 §10
+checkpoint.per_spot_max,2,checkpoints,v1,"Fixed checkpoints per Spot, max",05 §10
+cache.max,5,caches,Full,Player-placed Caches,05 §10
+heat.watched.start_suspicion,15,suspicion,Full,Guards start at this Suspicion while Watched,05 §11
+weather.fog.cone_shrink,0.4,fraction,Full,Fog shrinks vision cones by 40%,05 §12
+ui.interact_prompt_range,1.5,tiles,v1,Interaction prompt within this range,09 §3
+ui.subject_shimmer_range,4,tiles,v1,Subject shimmer within this range,09 §3
+ui.film_counter_linger,3,s,v1,Film counter visible after a shot,09 §3
+ui.spotted_zoom_punch,0.15,s,v1,Zoom punch on Spotted '!',09 §12
+ui.saved_toast_duration,2,s,v1,SAVED toast duration,art/ui/MANIFEST
+ui.sparkle_fps,8,fps,v1,Subject shimmer animation rate,art/ui/MANIFEST
+ui.dialogue_choices_max,4,choices,v1,Max dialogue choices,09 §5
+ui.dialogue_backlog_lines,50,lines,v1,Dialogue log length,09 §5
+ui.caption_max_chars,24,chars,v1,Subject caption budget: 2 rows in the Darkroom card / zine slot,09 §10; 18 §0.3 (R26)
+ui.journal_pins_max,20,pins,v1,Player map pins,09 §9
+ui.text_expansion_room,0.3,fraction,v1,Leave ~30% extra space in text boxes,10 §7
+ui.text_sizes,2,sizes,v1,Text size options,10 §6
+audio.layer_crossfade,1.5,s,v1,Music layer crossfade,14 §6
+audio.chase_in_max,0.5,s,v1,Chase layer comes in within this,14 §6
+audio.chase_out_delay,4.0,s,v1,Chase layer leaves this long after the chase ends (via Tension),14 §6
+audio.explore_guard_range,12,tiles,v1,Explore layer only when no guard is within this range,14 §6
+audio.duck_db,-6,dB,v1,Music duck during dialogue and while the viewfinder is raised,14 §6
+audio.music_lufs,-16,LUFS,v1,Music/ambience loudness target,14 §8
+audio.true_peak_max,-1,dBTP,v1,True peak ceiling,14 §8
+audio.web_budget_mb,60,MB,v1,Compressed audio budget for v1,14 §8

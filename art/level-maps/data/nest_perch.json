@@ -1,0 +1,525 @@
+{
+ "id": "nest_perch",
+ "spot": "hubs",
+ "title": "THE NEST  ·  THE PERCH  (rooftop)",
+ "kind": "hub",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  20,
+  11
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "                    ",
+  "                    ",
+  "                    ",
+  "                    ",
+  "                    ",
+  "RRRRRRRRRRRRRRRRRRRR",
+  "rrrrr,,,,,,,,,,,XXX,",
+  "rrrrr,,,,,,,,,,,XXX,",
+  "rrHHr,,,,c,,,,,,,,,,",
+  "rrrrr,ccccc,,,,,,,cc",
+  "RRRRRRRRRRRRRRRRRRRR"
+ ],
+ "elevation": [
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000"
+ ],
+ "dark": [
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 2.5,
+   "y": 8.0,
+   "r": 1.8,
+   "kind": "warm",
+   "name": "open hatch (Loft light)"
+  },
+  {
+   "x": 16.5,
+   "y": 6.0,
+   "r": 2.5,
+   "kind": "warm",
+   "name": "string lights"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    16,
+    6,
+    18,
+    7
+   ],
+   "name": "Water tank (ladder)",
+   "kind": "stack",
+   "label": "TANK",
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    6,
+    14,
+    6
+   ],
+   "name": "Clothesline (overhead)",
+   "kind": "furn",
+   "label": "LINE",
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    8,
+    9,
+    8
+   ],
+   "name": "Deck chair",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    6,
+    9,
+    10,
+    9
+   ],
+   "name": "Planters (grow with the plant)",
+   "kind": "plant",
+   "label": "GARDEN",
+   "show": true
+  },
+  {
+   "rect": [
+    18,
+    9,
+    19,
+    9
+   ],
+   "name": "Planter",
+   "kind": "plant",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "p.loft",
+   "x": 2,
+   "y": 8,
+   "to": "nest_loft",
+   "kind": "hatch -> ladder down",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    0.8
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "interact",
+   "id": "nest.obj.19",
+   "x": 4,
+   "y": 8,
+   "name": "N19 Skylight hatch -> Loft",
+   "short": "N19"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.20",
+   "x": 10,
+   "y": 9,
+   "name": "N20 Deck chair (sit, view)",
+   "short": "N20"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.21",
+   "x": 8,
+   "y": 9,
+   "name": "N21 Rooftop garden planters",
+   "short": "N21"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.18",
+   "x": 12,
+   "y": 7,
+   "name": "N18b Skyline view (landmarks)",
+   "short": "N18b"
+  },
+  {
+   "kind": "subject",
+   "id": "nest.sub.01",
+   "x": 7,
+   "y": 3,
+   "name": "Marrowgate from the Perch (skyline; frame from the deck)",
+   "short": "S01",
+   "tier": "Notable",
+   "frm": [
+    8,
+    7
+   ]
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [],
+ "notes": [
+  "Rows 0-4 are the painted skyline backdrop (not walkable).",
+  "The Perch fits one camera (20x11.25 tiles); no scrolling.",
+  "S01 nest.sub.01: the skyline is a Nest Subject (R23); it can go in an Issue but does not count as a Spot."
+ ],
+ "source": "art/_generator/env_nest2_scenes.py (uses levelmaps.Floor/render_floor/export_json read-only)",
+ "hotspots": [
+  {
+   "id": "N19",
+   "object_id": "nest.obj.19",
+   "name": "Skylight hatch -> Loft",
+   "object_tile": [
+    2.5,
+    8.0
+   ],
+   "stand_tile": [
+    4,
+    8
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N20",
+   "object_id": "nest.obj.20",
+   "name": "Deck chair (sit, view)",
+   "object_tile": [
+    9.4,
+    8.3
+   ],
+   "stand_tile": [
+    10,
+    9
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N21",
+   "object_id": "nest.obj.21",
+   "name": "Rooftop garden planters",
+   "object_tile": [
+    7.9,
+    10.3
+   ],
+   "stand_tile": [
+    8,
+    9
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N18b",
+   "object_id": "nest.obj.18",
+   "name": "Skyline view (landmarks)",
+   "object_tile": [
+    10,
+    2.5
+   ],
+   "stand_tile": [
+    12,
+    7
+   ],
+   "station_push_in": true
+  }
+ ],
+ "camera": [
+  {
+   "name": "fixed camera",
+   "rect_tiles": [
+    0,
+    0,
+    20,
+    11.25
+   ]
+  }
+ ],
+ "push_in": [
+  {
+   "id": "N20",
+   "rect_tiles": [
+    4.4,
+    5.38,
+    14.4,
+    11.0
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N18b",
+   "rect_tiles": [
+    5,
+    0,
+    15,
+    5.62
+   ],
+   "zoom": 2
+  }
+ ],
+ "walk_tiles": [
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   7,
+   6
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   9,
+   6
+  ],
+  [
+   10,
+   6
+  ],
+  [
+   11,
+   6
+  ],
+  [
+   12,
+   6
+  ],
+  [
+   13,
+   6
+  ],
+  [
+   14,
+   6
+  ],
+  [
+   15,
+   6
+  ],
+  [
+   19,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   7
+  ],
+  [
+   8,
+   7
+  ],
+  [
+   9,
+   7
+  ],
+  [
+   10,
+   7
+  ],
+  [
+   11,
+   7
+  ],
+  [
+   12,
+   7
+  ],
+  [
+   13,
+   7
+  ],
+  [
+   14,
+   7
+  ],
+  [
+   15,
+   7
+  ],
+  [
+   19,
+   7
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   10,
+   8
+  ],
+  [
+   11,
+   8
+  ],
+  [
+   12,
+   8
+  ],
+  [
+   13,
+   8
+  ],
+  [
+   14,
+   8
+  ],
+  [
+   15,
+   8
+  ],
+  [
+   16,
+   8
+  ],
+  [
+   17,
+   8
+  ],
+  [
+   18,
+   8
+  ],
+  [
+   19,
+   8
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   11,
+   9
+  ],
+  [
+   12,
+   9
+  ],
+  [
+   13,
+   9
+  ],
+  [
+   14,
+   9
+  ],
+  [
+   15,
+   9
+  ],
+  [
+   16,
+   9
+  ],
+  [
+   17,
+   9
+  ]
+ ],
+ "art_px_per_tile": 16,
+ "art_note": "Tile (x,y) = art pixel (16x, 16y) in the Loft world image (scene_loft_panorama_evening.png)."
+}

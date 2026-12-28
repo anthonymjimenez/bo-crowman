@@ -1,0 +1,7 @@
+action,base_resolve_loss,fail_patience_loss,success_formula,cost,uses_per_standoff,opens_picker,counts_as_lost_round_on_fail,notes
+talk,15,0,always,none,,no,no,Reliable.
+bluff,30,20,"chance = 40 + nerve/2 (percent, shown on card); always fails vs bluff_rule=always_fail",none,,no,yes,Ties Standoffs to how the stealth went.
+evidence,50,10,success if the chosen photo/item evidence_tag is in the opponent's weakness_tags; otherwise Patience -10,none (photo not consumed),,photos_and_items,yes,A win with Evidence always plays the opponent's evidence_win line.
+offer,10,0,accepted if item category is in accepted_offers; trait offer_rule applies (resolve_to_zero > refuse > multiply; refuse wins if both present),"spends the item (snack, Shiny, Salvage or economy.offer_marks_amount Marks)",,offerables,yes (refused),Greedy: Resolve -> 0.
+distract,5,0,always; opponent skips its next turn,none,1,no,no,DESIGN DECISION: base Resolve 5 so the Distract trait multipliers have an effect.
+flee,0,0,"chance = 30 + 15 x exits within 8 tiles of the Standoff position, max 90 (percent, shown on card)",none,,no,yes,DESIGN DECISION formula. Success: Bo is free; the guard goes Lost. Failure: opponent gets its turn.

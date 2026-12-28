@@ -1,0 +1,1263 @@
+{
+ "id": "nest_loft",
+ "spot": "hubs",
+ "title": "THE NEST  ·  THE LOFT  (converted pigeon loft)",
+ "kind": "hub",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  30,
+  11
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "##############################",
+  "#######################WWW####",
+  "#######################WWW####",
+  "#######################WWW####",
+  "#######################WWW####",
+  "############################d#",
+  "XXXXXX#XXXXXcccccH..XXXcc.....",
+  "XXXXXX#XXXXX..................",
+  "......#..XXXXXX....XXXXXX.....",
+  "......d..XXXXXX....XXXXXXccc..",
+  "......d............XXXXXX.cc.."
+ ],
+ "elevation": [
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000"
+ ],
+ "dark": [
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 3.0,
+   "y": 4.5,
+   "r": 3.6,
+   "kind": "red",
+   "name": "safelight (Darkroom-red / Night-rain)"
+  },
+  {
+   "x": 9.5,
+   "y": 6.0,
+   "r": 2.8,
+   "kind": "warm",
+   "name": "gooseneck desk lamp"
+  },
+  {
+   "x": 26.3,
+   "y": 8.5,
+   "r": 2.6,
+   "kind": "warm",
+   "name": "bedside lamp"
+  },
+  {
+   "x": 24.5,
+   "y": 5.5,
+   "r": 3.2,
+   "kind": "moon",
+   "name": "big window"
+  },
+  {
+   "x": 16.5,
+   "y": 1.2,
+   "r": 2.5,
+   "kind": "moon",
+   "name": "skylight"
+  },
+  {
+   "x": 28.7,
+   "y": 6.5,
+   "r": 2.0,
+   "kind": "warm",
+   "name": "hall light under the door (cliffhanger)"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    0,
+    6,
+    5,
+    7
+   ],
+   "name": "Darkroom table (enlarger + trays)",
+   "kind": "desk",
+   "label": "DARKROOM",
+   "show": true
+  },
+  {
+   "rect": [
+    7,
+    6,
+    11,
+    7
+   ],
+   "name": "Zine desk",
+   "kind": "desk",
+   "label": "ZINE DESK",
+   "show": true
+  },
+  {
+   "rect": [
+    12,
+    6,
+    16,
+    6
+   ],
+   "name": "Record player + crates",
+   "kind": "furn",
+   "label": "RECORDS",
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    6,
+    22,
+    6
+   ],
+   "name": "Hoard cabinet (5x5 pigeon-holes)",
+   "kind": "stack",
+   "label": "HOARD",
+   "show": true
+  },
+  {
+   "rect": [
+    23,
+    6,
+    24,
+    6
+   ],
+   "name": "Plant (Ma's cutting) + watering can",
+   "kind": "plant",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    8,
+    14,
+    9
+   ],
+   "name": "Kitchenette: fridge, counter, kettle, tin, mugs",
+   "kind": "counter",
+   "label": "KITCHEN",
+   "show": true
+  },
+  {
+   "rect": [
+    19,
+    8,
+    24,
+    10
+   ],
+   "name": "Bed nook (bed on milk crates)",
+   "kind": "bed",
+   "label": "BED",
+   "show": true
+  },
+  {
+   "rect": [
+    25,
+    9,
+    27,
+    9
+   ],
+   "name": "Side crates: answering machine + lamp",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    26,
+    10,
+    27,
+    10
+   ],
+   "name": "Shoebox of letters",
+   "kind": "stack",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "n.door",
+   "x": 28,
+   "y": 5,
+   "to": "rookery_row",
+   "kind": "door -> stairs -> Ma's tea shop",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -1.6,
+    -0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "n.perch",
+   "x": 17,
+   "y": 6,
+   "to": "nest_perch",
+   "kind": "skylight ladder (climb)",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.7
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "interact",
+   "id": "nest.obj.01",
+   "x": 3,
+   "y": 8,
+   "name": "N01 Darkroom (develop)",
+   "short": "N01"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.02",
+   "x": 1,
+   "y": 8,
+   "name": "N02 Drying line",
+   "short": "N02"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.03",
+   "x": 9,
+   "y": 8,
+   "name": "N03 Zine desk",
+   "short": "N03"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.04",
+   "x": 7,
+   "y": 8,
+   "name": "N04 Pinboard",
+   "short": "N04"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.05",
+   "x": 21,
+   "y": 7,
+   "name": "N05 Bed (rest / save)",
+   "short": "N05"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.06",
+   "x": 29,
+   "y": 7,
+   "name": "N06 Door -> stairs -> Ma's tea shop",
+   "short": "N06"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.07",
+   "x": 15,
+   "y": 8,
+   "name": "N07 Gallery wall (6 frames)",
+   "short": "N07"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.08",
+   "x": 22,
+   "y": 7,
+   "name": "N08 Hoard cabinet (pigeon-holes)",
+   "short": "N08"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.09",
+   "x": 28,
+   "y": 7,
+   "name": "N09 Mail slot / mat",
+   "short": "N09"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.10",
+   "x": 25,
+   "y": 8,
+   "name": "N10 Answering machine",
+   "short": "N10"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.11",
+   "x": 13,
+   "y": 7,
+   "name": "N11 Record player",
+   "short": "N11"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.12",
+   "x": 12,
+   "y": 7,
+   "name": "N12 Kettle & snack tin",
+   "short": "N12"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.13",
+   "x": 24,
+   "y": 7,
+   "name": "N13 Window feeder",
+   "short": "N13"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.14",
+   "x": 23,
+   "y": 7,
+   "name": "N14 Plant (Ma's cutting)",
+   "short": "N14"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.15",
+   "x": 19,
+   "y": 7,
+   "name": "N15 City map",
+   "short": "N15"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.16",
+   "x": 27,
+   "y": 7,
+   "name": "N16 Coat hook & gear shelf",
+   "short": "N16"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.17",
+   "x": 23,
+   "y": 7,
+   "name": "N17 Plush crow",
+   "short": "N17"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.18",
+   "x": 25,
+   "y": 7,
+   "name": "N18 Big window (look out)",
+   "short": "N18"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.19",
+   "x": 17,
+   "y": 7,
+   "name": "N19 Skylight ladder -> Perch",
+   "short": "N19"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.22",
+   "x": 11,
+   "y": 8,
+   "name": "N22 Zine archive shelf",
+   "short": "N22"
+  },
+  {
+   "kind": "interact",
+   "id": "nest.obj.23",
+   "x": 27,
+   "y": 10,
+   "name": "N23 Shoebox of letters",
+   "short": "N23"
+  },
+  {
+   "kind": "subject",
+   "id": "nest.sub.02",
+   "x": 22,
+   "y": 4,
+   "name": "Pecks at the feeder (dawn, from c1.01; +critter)",
+   "short": "S02",
+   "tier": "Notable",
+   "frm": [
+    22,
+    7
+   ]
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.08",
+   "x": 24,
+   "y": 3,
+   "name": "Pecks's gift: foil star on the feeder sill (after the c1.22 night, if an offering was left)",
+   "short": "SH08"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.darkroom_preset",
+   "rect": [
+    0,
+    6,
+    5,
+    10
+   ],
+   "note": "Entering switches lighting to Darkroom-red; curtain fades to 30%",
+   "lab": "tl"
+  },
+  {
+   "id": "trig.cliffhanger_knock",
+   "rect": [
+    27,
+    6,
+    29,
+    7
+   ],
+   "note": "c1.22: three knocks, slot clack, S-H letter on the mat",
+   "lab": "tl"
+  }
+ ],
+ "gated": [],
+ "guards": [],
+ "routes": [],
+ "notes": [
+  "Art: rows 0-5 are the 3/4 wall face (row 0 plank eaves + skylight at cols 16-17); rows 6-10 are floor.",
+  "The blackout curtain is drawn across the alcove front; the gameplay doorway is (6,9..10).",
+  "Camera 320x180 px = 20 x 11.25 tiles. Boxes: left stop (x0=0) and right stop (x0=160 px).",
+  "Station push-in: integer 2x onto a 160x90 px box centred on the station (listed in nest_loft.json)."
+ ],
+ "source": "art/_generator/env_nest2_scenes.py (uses levelmaps.Floor/render_floor/export_json read-only)",
+ "hotspots": [
+  {
+   "id": "N01",
+   "object_id": "nest.obj.01",
+   "name": "Darkroom (develop)",
+   "object_tile": [
+    2.9,
+    6.6
+   ],
+   "stand_tile": [
+    3,
+    8
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N02",
+   "object_id": "nest.obj.02",
+   "name": "Drying line",
+   "object_tile": [
+    2.9,
+    2.0
+   ],
+   "stand_tile": [
+    1,
+    8
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N03",
+   "object_id": "nest.obj.03",
+   "name": "Zine desk",
+   "object_tile": [
+    9.1,
+    6.4
+   ],
+   "stand_tile": [
+    9,
+    8
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N04",
+   "object_id": "nest.obj.04",
+   "name": "Pinboard",
+   "object_tile": [
+    8.4,
+    2.8
+   ],
+   "stand_tile": [
+    7,
+    8
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N05",
+   "object_id": "nest.obj.05",
+   "name": "Bed (rest / save)",
+   "object_tile": [
+    21.6,
+    9.4
+   ],
+   "stand_tile": [
+    21,
+    7
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N06",
+   "object_id": "nest.obj.06",
+   "name": "Door -> stairs -> Ma's tea shop",
+   "object_tile": [
+    28.7,
+    4.0
+   ],
+   "stand_tile": [
+    29,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N07",
+   "object_id": "nest.obj.07",
+   "name": "Gallery wall (6 frames)",
+   "object_tile": [
+    14.3,
+    2.8
+   ],
+   "stand_tile": [
+    15,
+    8
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N08",
+   "object_id": "nest.obj.08",
+   "name": "Hoard cabinet (pigeon-holes)",
+   "object_tile": [
+    21.6,
+    4.9
+   ],
+   "stand_tile": [
+    22,
+    7
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N09",
+   "object_id": "nest.obj.09",
+   "name": "Mail slot / mat",
+   "object_tile": [
+    28.6,
+    6.4
+   ],
+   "stand_tile": [
+    28,
+    7
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N10",
+   "object_id": "nest.obj.10",
+   "name": "Answering machine",
+   "object_tile": [
+    25.1,
+    8.6
+   ],
+   "stand_tile": [
+    25,
+    8
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N11",
+   "object_id": "nest.obj.11",
+   "name": "Record player",
+   "object_tile": [
+    12.9,
+    5.6
+   ],
+   "stand_tile": [
+    13,
+    7
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N12",
+   "object_id": "nest.obj.12",
+   "name": "Kettle & snack tin",
+   "object_tile": [
+    11.9,
+    8.4
+   ],
+   "stand_tile": [
+    12,
+    7
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N13",
+   "object_id": "nest.obj.13",
+   "name": "Window feeder",
+   "object_tile": [
+    24.0,
+    4.2
+   ],
+   "stand_tile": [
+    24,
+    7
+   ],
+   "station_push_in": true
+  },
+  {
+   "id": "N14",
+   "object_id": "nest.obj.14",
+   "name": "Plant (Ma's cutting)",
+   "object_tile": [
+    24.5,
+    6.2
+   ],
+   "stand_tile": [
+    23,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N15",
+   "object_id": "nest.obj.15",
+   "name": "City map",
+   "object_tile": [
+    19.1,
+    2.6
+   ],
+   "stand_tile": [
+    19,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N16",
+   "object_id": "nest.obj.16",
+   "name": "Coat hook & gear shelf",
+   "object_tile": [
+    26.8,
+    3.2
+   ],
+   "stand_tile": [
+    27,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N17",
+   "object_id": "nest.obj.17",
+   "name": "Plush crow",
+   "object_tile": [
+    23.3,
+    8.4
+   ],
+   "stand_tile": [
+    23,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N18",
+   "object_id": "nest.obj.18",
+   "name": "Big window (look out)",
+   "object_tile": [
+    24.6,
+    2.9
+   ],
+   "stand_tile": [
+    25,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N19",
+   "object_id": "nest.obj.19",
+   "name": "Skylight ladder -> Perch",
+   "object_tile": [
+    17.3,
+    3.5
+   ],
+   "stand_tile": [
+    17,
+    7
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N22",
+   "object_id": "nest.obj.22",
+   "name": "Zine archive shelf",
+   "object_tile": [
+    11.4,
+    3.4
+   ],
+   "stand_tile": [
+    11,
+    8
+   ],
+   "station_push_in": false
+  },
+  {
+   "id": "N23",
+   "object_id": "nest.obj.23",
+   "name": "Shoebox of letters",
+   "object_tile": [
+    26.1,
+    10.6
+   ],
+   "stand_tile": [
+    27,
+    10
+   ],
+   "station_push_in": false
+  }
+ ],
+ "camera": [
+  {
+   "name": "camera stop x0=0px",
+   "rect_tiles": [
+    0,
+    0,
+    20,
+    11.25
+   ]
+  },
+  {
+   "name": "camera stop x0=160px",
+   "rect_tiles": [
+    10,
+    0,
+    30,
+    11.25
+   ]
+  }
+ ],
+ "push_in": [
+  {
+   "id": "N01",
+   "rect_tiles": [
+    0,
+    3.8,
+    10,
+    9.43
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N02",
+   "rect_tiles": [
+    0,
+    0,
+    10,
+    5.62
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N03",
+   "rect_tiles": [
+    4.1,
+    3.6,
+    14.1,
+    9.23
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N04",
+   "rect_tiles": [
+    3.4,
+    0.0,
+    13.4,
+    5.62
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N05",
+   "rect_tiles": [
+    16.6,
+    5.38,
+    26.6,
+    11.0
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N07",
+   "rect_tiles": [
+    9.3,
+    0.0,
+    19.3,
+    5.62
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N08",
+   "rect_tiles": [
+    16.6,
+    2.1,
+    26.6,
+    7.73
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N09",
+   "rect_tiles": [
+    20,
+    3.6,
+    30,
+    9.23
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N10",
+   "rect_tiles": [
+    20,
+    5.38,
+    30,
+    11.0
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N11",
+   "rect_tiles": [
+    7.9,
+    2.8,
+    17.9,
+    8.43
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N12",
+   "rect_tiles": [
+    6.9,
+    5.38,
+    16.9,
+    11.0
+   ],
+   "zoom": 2
+  },
+  {
+   "id": "N13",
+   "rect_tiles": [
+    19.0,
+    1.4,
+    29.0,
+    7.03
+   ],
+   "zoom": 2
+  }
+ ],
+ "walk_tiles": [
+  [
+   28,
+   5
+  ],
+  [
+   17,
+   6
+  ],
+  [
+   18,
+   6
+  ],
+  [
+   19,
+   6
+  ],
+  [
+   25,
+   6
+  ],
+  [
+   26,
+   6
+  ],
+  [
+   27,
+   6
+  ],
+  [
+   28,
+   6
+  ],
+  [
+   29,
+   6
+  ],
+  [
+   12,
+   7
+  ],
+  [
+   13,
+   7
+  ],
+  [
+   14,
+   7
+  ],
+  [
+   15,
+   7
+  ],
+  [
+   16,
+   7
+  ],
+  [
+   17,
+   7
+  ],
+  [
+   18,
+   7
+  ],
+  [
+   19,
+   7
+  ],
+  [
+   20,
+   7
+  ],
+  [
+   21,
+   7
+  ],
+  [
+   22,
+   7
+  ],
+  [
+   23,
+   7
+  ],
+  [
+   24,
+   7
+  ],
+  [
+   25,
+   7
+  ],
+  [
+   26,
+   7
+  ],
+  [
+   27,
+   7
+  ],
+  [
+   28,
+   7
+  ],
+  [
+   29,
+   7
+  ],
+  [
+   0,
+   8
+  ],
+  [
+   1,
+   8
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   15,
+   8
+  ],
+  [
+   16,
+   8
+  ],
+  [
+   17,
+   8
+  ],
+  [
+   18,
+   8
+  ],
+  [
+   25,
+   8
+  ],
+  [
+   26,
+   8
+  ],
+  [
+   27,
+   8
+  ],
+  [
+   28,
+   8
+  ],
+  [
+   29,
+   8
+  ],
+  [
+   0,
+   9
+  ],
+  [
+   1,
+   9
+  ],
+  [
+   2,
+   9
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   15,
+   9
+  ],
+  [
+   16,
+   9
+  ],
+  [
+   17,
+   9
+  ],
+  [
+   18,
+   9
+  ],
+  [
+   28,
+   9
+  ],
+  [
+   29,
+   9
+  ],
+  [
+   0,
+   10
+  ],
+  [
+   1,
+   10
+  ],
+  [
+   2,
+   10
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   5,
+   10
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   7,
+   10
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   11,
+   10
+  ],
+  [
+   12,
+   10
+  ],
+  [
+   13,
+   10
+  ],
+  [
+   14,
+   10
+  ],
+  [
+   15,
+   10
+  ],
+  [
+   16,
+   10
+  ],
+  [
+   17,
+   10
+  ],
+  [
+   18,
+   10
+  ],
+  [
+   25,
+   10
+  ],
+  [
+   28,
+   10
+  ],
+  [
+   29,
+   10
+  ]
+ ],
+ "art_px_per_tile": 16,
+ "art_note": "Tile (x,y) = art pixel (16x, 16y) in the Loft world image (scene_loft_panorama_evening.png)."
+}

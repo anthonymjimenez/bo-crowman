@@ -1,0 +1,695 @@
+{
+ "id": "tannery.catwalks",
+ "spot": "tannery",
+ "title": "HALVORSEN TANNERY  ·  CATWALKS + FOREMAN'S OFFICE",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  44,
+  30
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  2
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "########WWW#######WWW#######WWW#############",
+  "#.......#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^#",
+  "#.SSS...#=====xox==========================#",
+  "#.SSS...d=====xox==========================#",
+  "#.SSS...#==^^^^^^^^^^^^^^^===^^^^^^^^==^^^^#",
+  "#.SSS...#==^^^^^^^^^^^^^^^===^H^^^^^^==^^^^#",
+  "#.......#==^^^^^^^^^^^^^^^^^^^^^^^^^^==^^^^#",
+  "#.......#==^^^^^^^^^^^^^^^^^^^^^^^^^^==^^^^#",
+  "#########==^^^^^^^^^^^^^^^^^^^^^^^^^^==^^^^#",
+  "#       ^==^^^^^^=====^^^^^^^^^^^^^^^==^^^^#",
+  "#       ^==============================^^^^#",
+  "#       ^==============================^^^^#",
+  "#       ^==^^^^^^=====^^^^^^^^^^^^^^^==^^^^#",
+  "#       ^==^^^^^^^^^^^^^^^^^^^^^^^^^^==^^^^#",
+  "#       ^==^^^^^^^^^^^^^^^^^^^^^^^^^^==^^^^#",
+  "#       ^==^^^^^^^^^^^^^^^^^^^^^^^^^^======#",
+  "#       ^==^^^^^^^^^^^^^^^^^^^^^^^^^^=====H#",
+  "#########==^^^^^^^^^^^^^^^^^^^^^^^^^^======#",
+  "#.......#==^^^^^^^^^^^^^^^^^^^^^^^^^^==    #",
+  "#XX.....d==^^##########^^^^^^^^^^^^^^==    #",
+  "#XX.....#    #........#     ##WWWWW###d### #",
+  "#XX.....#    #........#     #X.........XX# #",
+  "#XX.....#    #........#     #X.........XX# #",
+  "#XX.....#    #........#     #X..cccc.....# #",
+  "#XX.....#    #........#     #...cccc.....# #",
+  "#.......#    #........#     #............# #",
+  "#.......gvvvvg........#     #............# #",
+  "#.......#    #........#     #XXX.........# #",
+  "#.......#    ################XXX.........# #",
+  "############################################"
+ ],
+ "elevation": [
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222",
+  "22222222222222222222222222222222222222222222"
+ ],
+ "dark": [
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "00000000011111111111111111111111111111100000",
+  "01111111011111111111111111111111111111100000",
+  "01111111011111111111111111111111111111100000",
+  "01111111000000000000000000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "01111111000000111111110000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 9.5,
+   "y": 1.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "north-light window"
+  },
+  {
+   "x": 19.5,
+   "y": 1.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "north-light window"
+  },
+  {
+   "x": 29.5,
+   "y": 1.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "north-light window"
+  },
+  {
+   "x": 33.8,
+   "y": 22.4,
+   "r": 3.4,
+   "kind": "warm",
+   "name": "desk lamp"
+  },
+  {
+   "x": 18.0,
+   "y": 20.6,
+   "r": 2.2,
+   "kind": "moon",
+   "name": "crack of moonlight on the mural"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    1,
+    19,
+    2,
+    24
+   ],
+   "name": "Dye shelves",
+   "kind": "stack",
+   "label": "SHELVES",
+   "show": true
+  },
+  {
+   "rect": [
+    32,
+    23,
+    35,
+    24
+   ],
+   "name": "Foreman's desk (letter)",
+   "kind": "desk",
+   "label": "DESK",
+   "show": true
+  },
+  {
+   "rect": [
+    39,
+    21,
+    40,
+    22
+   ],
+   "name": "Filing cabinets",
+   "kind": "locker",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    29,
+    21,
+    29,
+    23
+   ],
+   "name": "Filing cabinets",
+   "kind": "locker",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    29,
+    27,
+    31,
+    28
+   ],
+   "name": "Cot + hi-vis",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "c.stairs",
+   "x": 3,
+   "y": 3,
+   "to": "tannery.vathall",
+   "kind": "stairs (NW tower)",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "c.flue",
+   "x": 42,
+   "y": 16,
+   "to": "tannery.yard",
+   "kind": "flue / chain up to chimney ledge",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.2,
+    1.5
+   ],
+   "oneway": false
+  },
+  {
+   "id": "c.hoist",
+   "x": 27,
+   "y": 5,
+   "to": "tannery.vathall",
+   "kind": "drop to gold vat ladder",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    -0.8,
+    1.0
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "tannery.sub.01",
+   "x": 22,
+   "y": 14,
+   "name": "Rainbow vats from above (REVEAL)",
+   "short": "S01",
+   "tier": "Rare",
+   "frm": [
+    19,
+    11
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "tannery.sub.06",
+   "x": 33,
+   "y": 26,
+   "name": "Sleeping contractor (Evidence vs Night Watch)",
+   "short": "S06",
+   "tier": "Notable",
+   "frm": [
+    37,
+    24
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "tannery.sub.07",
+   "x": 34,
+   "y": 23,
+   "name": "Sterling-Holt purchase letter (Evidence vs Dee)",
+   "short": "S07",
+   "tier": "Story",
+   "frm": [
+    36,
+    22
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "tannery.sub.09",
+   "x": 24,
+   "y": 1,
+   "name": "Bat in the rafters (SQ01)",
+   "short": "S09",
+   "tier": "Notable",
+   "frm": [
+    24,
+    3
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "tannery.sub.10",
+   "x": 17,
+   "y": 20,
+   "name": "Dye-stained handprint mural",
+   "short": "S10",
+   "tier": "Legendary",
+   "frm": [
+    17,
+    25
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tannery.item.01",
+   "x": 39,
+   "y": 20,
+   "name": "Brass nameplate (office door)",
+   "short": "I01"
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.04",
+   "x": 30,
+   "y": 5,
+   "name": "Key on the catwalk chain",
+   "short": "SH04"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.04",
+   "x": 36,
+   "y": 26,
+   "name": "Contractor's thermos + Sterling-Holt hard hat",
+   "short": "P04"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.05",
+   "x": 5,
+   "y": 27,
+   "name": "Water-damaged dye ledger (\"for the girls' room\")",
+   "short": "P05"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.06",
+   "x": 20,
+   "y": 26,
+   "name": "Child's dye-stained glove",
+   "short": "P06"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.reveal_vats",
+   "rect": [
+    17,
+    9,
+    21,
+    12
+   ],
+   "note": "First arrival: music swell + Mags-less beat; camera hint",
+   "lab": "tl"
+  },
+  {
+   "id": "trig.sq01_bat",
+   "rect": [
+    22,
+    2,
+    26,
+    3
+   ],
+   "note": "Photo of S09 = SQ01 ghost found (staff door + wicket already off the latch since acceptance; reward at c1.19)",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.contractor_snore",
+   "rect": [
+    29,
+    21,
+    40,
+    27
+   ],
+   "note": "Snore loop while asleep (30 s) / silence + chair creak while awake (30 s)",
+   "lab": "br"
+  }
+ ],
+ "gated": [],
+ "guards": [
+  {
+   "id": "guard.contractor",
+   "name": "Contractor",
+   "phase": "pre",
+   "mode": "loop",
+   "waypoints": [
+    {
+     "x": 33,
+     "y": 25,
+     "wait_s": 0,
+     "face": "NE"
+    }
+   ],
+   "speed_tiles_s": 0.0,
+   "cycle_s": 60,
+   "cone_tiles": 9.0,
+   "cone_deg": 70.0,
+   "sleep": {
+    "period_s": 60,
+    "awake_s": 30,
+    "phase_s": 0
+   },
+   "note": "Asleep 30 s (snoring = safe) / awake 30 s, slumped facing NE: the door and the desk's east side."
+  }
+ ],
+ "routes": [
+  {
+   "id": "A",
+   "note": "culvert (stealth)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 3,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 19,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 36,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 37,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 37,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "note": "fire escape + chimney (traversal)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 42,
+      "y": 16,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 40,
+      "y": 16,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 38,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 21,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 37,
+      "y": 23,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 37,
+      "y": 24,
+      "mode": null,
+      "hold_s": 4
+     }
+    ],
+    [
+     {
+      "x": 37,
+      "y": 24,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 21,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 21,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 11,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 9,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "note": "Picker hole (social)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 27,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 36,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 22,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Contractor: asleep 30 s / awake 30 s (cycle 60 s, deterministic). Snoring is the audio \"safe\" cue. Both office photos (S06 asleep, S07 letter) need Bo at the desk while he sleeps: 30 s window, task takes ~8 s.",
+  "Awake, his cone (NE) covers the office door and both photo spots; hold on the landing at (38,17) (out of sight) and go in on the first snore.",
+  "The Legendary (S10) is reachable only through the dye-store vent: the hidden room has no other opening.",
+  "No patrols on this floor: the catwalks are the breather + Reveal beat between the two stealth floors."
+ ]
+}

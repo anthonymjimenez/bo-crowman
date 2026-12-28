@@ -1,0 +1,51 @@
+# Generated builds and local development tools
+/Play Bo Crowman.html
+/Bo Crowman - web.zip
+/site/
+/dist/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.env
+.env.*
+
+# Local design archive, references and audio masters
+/AI_CONTEXT.md
+/BLUEPRINT.md
+/START HERE.md
+/Crowbar Quarterly - Sample.png
+/docs/
+/audio/*
+!/audio/Marrowgate.mp3
+/art/_generator/
+/art/mockups/
+/art/**/_previews/
+/art/**/archive/
+/art/**/MANIFEST.md
+/art/README.md
+/art/level-maps/*.png
+/art/level-maps/data/verification.json
+/art/level-maps/data/nest.json
+/art/storyboard/*
+!/art/storyboard/panels/
+/art/storyboard/panels/*
+!/art/storyboard/panels/17_letter.png
+/art/ui/screens/
+/art/ui/components/nest/
+/art/icons/icons_atlas.png
+/art/key-art/*
+!/art/key-art/social_320x180.png
+!/art/key-art/social_1920x1080.png
+!/art/key-art/banner_960x240.png
+!/art/key-art/logo_outlined_x1.png
+!/art/key-art/icon_32.png
+/data/*.md
+/data/animations.csv
+/data/audio_events.csv
+/data/flags.csv
+/data/locations.csv
+/data/nest_events.csv
+/data/quests.csv
+/data/strings_ui.csv

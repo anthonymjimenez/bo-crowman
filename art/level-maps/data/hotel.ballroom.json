@@ -1,0 +1,781 @@
+{
+ "id": "hotel.ballroom",
+ "spot": "hotel",
+ "title": "GILDED PERCH HOTEL  ·  BALLROOM + SERVICE CORRIDOR",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  44,
+  32
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "##########WWW#######WWW#######WWW###########",
+  "##XXXX#....................................#",
+  "##XXXX#....................................#",
+  "##....#....................................#",
+  "##....#....................................#",
+  "##....#RRRRR.RR.RRRRRRRRRRRRRRRRRRRRRRR....#",
+  "##....#.....H.........................R....#",
+  "##....#.X.............................R....#",
+  "##....#...............................R....#",
+  "##....d...............................R....#",
+  "##....#...............................R....#",
+  "##....#...............................R....#",
+  "#h....#..XX..........xxxxxx...........R....#",
+  "##....#..XX..........xxxxxx...........R....#",
+  "##....#...............................R....#",
+  "##....#...............................R....#",
+  "##....#...............................R....#",
+  "##....#...............................R....#",
+  "#h....#...............................R....#",
+  "##....#..XX................XXXX.......XXXXX#",
+  "##....#..XX................XXXX.......XXXXX#",
+  "##....#.............wwww..............XXXXX#",
+  "##....#.............wwww...................#",
+  "##....#....................................#",
+  "##....#..........................XXXX......#",
+  "##....#..........................XXXX......#",
+  "##....#..........................XXXX..XXXX#",
+  "##SSS.#................................XXXX#",
+  "##SSS.#................................XXXX#",
+  "##SSS.#.X..............................XXXX#",
+  "##....#................................XXXX#",
+  "######################dd####################"
+ ],
+ "elevation": [
+  "00000000000000000000000000000000000000000000",
+  "00000002222222222222222222222222222222222220",
+  "00000002222222222222222222222222222222222220",
+  "00000002222222222222222222222222222222222220",
+  "00000002222222222222222222222222222222222220",
+  "00000002222222222222222222222222222222222220",
+  "00000000000010000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000222220",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "00000000000000000000000000000000000000000000",
+  "01111100000000000000000000000000000000000000",
+  "01111100000000000000000000000000000000000000",
+  "01111100000000000000000000000000000000000000",
+  "01111100000000000000000000000000000000000000",
+  "01111100000000000000000000000000000000000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000001111111000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "01111101111111100000000000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 24.0,
+   "y": 16.5,
+   "r": 6.0,
+   "kind": "moon",
+   "name": "collapsed skylight: moon + rain"
+  },
+  {
+   "x": 8.2,
+   "y": 9.5,
+   "r": 2.0,
+   "kind": "warm",
+   "name": "corridor spill through the service door"
+  },
+  {
+   "x": 3.5,
+   "y": 5.5,
+   "r": 2.6,
+   "kind": "warm",
+   "name": "corridor lamp"
+  },
+  {
+   "x": 5.2,
+   "y": 12.6,
+   "r": 2.3,
+   "kind": "warm",
+   "name": "dog's lamp"
+  },
+  {
+   "x": 3.5,
+   "y": 23.5,
+   "r": 2.6,
+   "kind": "warm",
+   "name": "corridor lamp"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    2,
+    1,
+    5,
+    2
+   ],
+   "name": "Collapsed ceiling (blocks the corridor north)",
+   "kind": "rubble",
+   "label": "RUBBLE",
+   "show": true
+  },
+  {
+   "rect": [
+    38,
+    19,
+    42,
+    21
+   ],
+   "name": "Collapsed grand stair",
+   "kind": "rubble",
+   "label": "STAIR (FALLEN)",
+   "show": true
+  },
+  {
+   "rect": [
+    27,
+    19,
+    30,
+    20
+   ],
+   "name": "Fallen skylight frame",
+   "kind": "rubble",
+   "label": "SKYLIGHT FRAME",
+   "show": true
+  },
+  {
+   "rect": [
+    33,
+    24,
+    36,
+    26
+   ],
+   "name": "Grand piano + pigeons",
+   "kind": "piano",
+   "label": "PIANO",
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    12,
+    10,
+    13
+   ],
+   "name": "Armchairs",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    19,
+    10,
+    20
+   ],
+   "name": "Armchairs",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    8,
+    29,
+    8,
+    29
+   ],
+   "name": "Palm",
+   "kind": "plant",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    8,
+    7,
+    8,
+    7
+   ],
+   "name": "Palm",
+   "kind": "plant",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    39,
+    26,
+    42,
+    30
+   ],
+   "name": "Bandstand",
+   "kind": "furn",
+   "label": "BANDSTAND",
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "b.doors",
+   "x": 22,
+   "y": 31,
+   "to": "hotel.lobby",
+   "kind": "grand doors",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "b.stairs",
+   "x": 3,
+   "y": 28,
+   "to": "hotel.subbasement",
+   "kind": "service stairs",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    0.2
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "hotel.sub.01",
+   "x": 24,
+   "y": 18,
+   "name": "Ballroom from the balcony",
+   "short": "S01",
+   "tier": "Rare",
+   "frm": [
+    24,
+    3
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "hotel.sub.02",
+   "x": 16,
+   "y": 9,
+   "name": "Chandelier",
+   "short": "S02",
+   "tier": "Notable",
+   "frm": [
+    17,
+    14
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "hotel.sub.05",
+   "x": 33,
+   "y": 24,
+   "name": "Pigeons on a piano (+critter)",
+   "short": "S05",
+   "tier": "Common",
+   "frm": [
+    30,
+    27
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "hotel.sub.07",
+   "x": 27,
+   "y": 22,
+   "name": "Mags exploring (\"a photo of a friend\")",
+   "short": "S07",
+   "tier": "Notable",
+   "frm": [
+    23,
+    27
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "hotel.sub.08",
+   "x": 21,
+   "y": 21,
+   "name": "Ballroom reflected in a rain puddle (crouch spot only)",
+   "short": "S08",
+   "tier": "Legendary",
+   "frm": [
+    18,
+    24
+   ]
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.01",
+   "x": 15,
+   "y": 8,
+   "name": "Chandelier crystal (teardrop)",
+   "short": "SH01"
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.03",
+   "x": 38,
+   "y": 28,
+   "name": "\"Last Dance\" programme on the bandstand",
+   "short": "P03"
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.04",
+   "x": 5,
+   "y": 16,
+   "name": "Dog's bowl + crackling radio",
+   "short": "P04"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.4",
+   "x": 24,
+   "y": 28,
+   "name": "Mags: \"Don't just take it. Frame it.\"",
+   "short": "M4",
+   "ini": "M"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.5",
+   "x": 27,
+   "y": 22,
+   "name": "Mags explores the rain shaft (S07)",
+   "short": "M5",
+   "ini": "M",
+   "nolabel": true
+  },
+  {
+   "kind": "mags",
+   "id": "mags.6",
+   "x": 8,
+   "y": 10,
+   "name": "Mags at the service door: \"Stay out of his light.\"",
+   "short": "M6",
+   "ini": "M"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.7",
+   "x": 14,
+   "y": 4,
+   "name": "Mags on the balcony: \"Crow brain. I get it.\"",
+   "short": "M7",
+   "ini": "M"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.tut_camera",
+   "rect": [
+    19,
+    26,
+    26,
+    30
+   ],
+   "note": "Prompt: raise camera (hold LT / RMB), framing hint",
+   "lab": "br"
+  },
+  {
+   "id": "trig.tut_climb",
+   "rect": [
+    11,
+    6,
+    13,
+    8
+   ],
+   "note": "Prompt: climb (yellow edge)",
+   "lab": "bl"
+  },
+  {
+   "id": "trig.tut_shiny",
+   "rect": [
+    14,
+    1,
+    16,
+    4
+   ],
+   "note": "Prompt: hop to the chandelier; Take/Leave UI",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.legendary_crouch",
+   "rect": [
+    18,
+    24,
+    18,
+    24
+   ],
+   "note": "S08 only scores from this tile while crouched (sneak)",
+   "lab": "bl"
+  },
+  {
+   "id": "trig.pigeons",
+   "rect": [
+    31,
+    22,
+    37,
+    28
+   ],
+   "note": "Scurry within = pigeons burst: Nerve -5 scare, noise r8",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.tut_dog",
+   "rect": [
+    2,
+    8,
+    5,
+    10
+   ],
+   "note": "Prompt: vision cones + sneak; dog's head-lift telegraphed by a collar jingle",
+   "lab": "tl"
+  },
+  {
+   "id": "trig.dog_standoff",
+   "rect": [
+    2,
+    14,
+    5,
+    16
+   ],
+   "note": "Optional: bump/caw wakes the dog -> tutorial Standoff",
+   "lab": "bl"
+  }
+ ],
+ "gated": [],
+ "guards": [
+  {
+   "id": "guard.hoteldog",
+   "name": "Sleepy dog",
+   "phase": "pre",
+   "mode": "loop",
+   "waypoints": [
+    {
+     "x": 4,
+     "y": 15,
+     "wait_s": 0,
+     "face": "N"
+    }
+   ],
+   "speed_tiles_s": 0.0,
+   "cycle_s": 20,
+   "cone_tiles": 9.0,
+   "cone_deg": 70.0,
+   "sleep": {
+    "period_s": 20,
+    "awake_s": 6,
+    "phase_s": 0
+   },
+   "note": "Asleep 14 s, lifts head 6 s (cycle 20 s), facing N up the corridor."
+  }
+ ],
+ "routes": [
+  {
+   "id": "MAIN",
+   "note": "critical path (both routes)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 22,
+      "y": 30,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 22,
+      "y": 27,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 19,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 18,
+      "y": 24,
+      "mode": null,
+      "hold_s": 2
+     }
+    ],
+    [
+     {
+      "x": 18,
+      "y": 24,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 13,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 15,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 7,
+      "mode": "hop",
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 14,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 8,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 5,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 2,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 1,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 1,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 2,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 2,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 21,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 26,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 27,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Beat order on this floor: camera (M4) -> Legendary puddle from the crouch tile -> climb -> Shiny hop -> dog corridor.",
+  "Dog: asleep 14 s / head up 6 s, cone 9 t facing N. The west wall path (cupboards at x1) stays outside the cone; the lamp pools are inside it.",
+  "Waking him (bump, caw, scurry) starts the tutorial Standoff; losing it just resets Bo to the service door (tutorial rule).",
+  "No fall risk in the tutorial: the balcony is railed except the climb tile and the chandelier hop tile."
+ ]
+}

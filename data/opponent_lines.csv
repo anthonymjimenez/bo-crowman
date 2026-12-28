@@ -1,0 +1,23 @@
+line_id,opponent_id,situation,variant,text,portrait_frame,vox,status
+line.opp.hoteldog.opening.01,opp.hoteldog,opening,1,[PLACEHOLDER] Hrrm? Who's... *yawn*... who's there?,3,VOX_hoteldog_neutral_01..03,PLACEHOLDER
+line.opp.hoteldog.hit_talk.01,opp.hoteldog,hit_talk,1,"[PLACEHOLDER] Yeah, yeah. It's late for me too, kid.",2,VOX_hoteldog_upset_01..02,PLACEHOLDER
+line.opp.hoteldog.bluff_fail.01,opp.hoteldog,bluff_fail,1,[PLACEHOLDER] Nice try. I been guarding this lobby since before you hatched.,3,VOX_hoteldog_neutral_01..03,PLACEHOLDER
+line.opp.hoteldog.evidence_win.01,opp.hoteldog,evidence_win,1,n/a,0,,PLACEHOLDER
+line.opp.hoteldog.offer_accepted.01,opp.hoteldog,offer_accepted,1,[PLACEHOLDER] ...Is that a rice cake? For me? ...I never saw you. Mmf. (unique: the dog's weakness),1,VOX_hoteldog_happy_01..02,PLACEHOLDER
+line.opp.hoteldog.win.01,opp.hoteldog,win,1,[PLACEHOLDER] Go on. I'm going back to sleep. You were a dream.,0,VOX_hoteldog_neutral_01..03,PLACEHOLDER
+line.opp.hoteldog.lose.01,opp.hoteldog,lose,1,"[PLACEHOLDER] Back you go, little bird. Back to the door. ...Zzz. (Prologue: Bo resets to the service door; nothing confiscated)",3,VOX_hoteldog_neutral_01..03,PLACEHOLDER
+line.opp.nightwatch.opening.01,opp.nightwatch,opening,1,"[PLACEHOLDER] You got a reason to be in here, bird?",3,VOX_nightwatch_neutral_01..03,PLACEHOLDER
+line.opp.nightwatch.hit_talk.01,opp.nightwatch,hit_talk,1,[PLACEHOLDER] Rules are rules. Doesn't matter how nice you ask.,2,VOX_nightwatch_upset_01..02,PLACEHOLDER
+line.opp.nightwatch.bluff_fail.01,opp.nightwatch,bluff_fail,1,[PLACEHOLDER] Inspector? Show me the paperwork. ...Thought so.,3,VOX_nightwatch_neutral_01..03,PLACEHOLDER
+line.opp.nightwatch.evidence_win.01,opp.nightwatch,evidence_win,1,[PLACEHOLDER] Is that the contractor? Asleep? On my shift? ...Get out of here before I change my mind.,4,VOX_nightwatch_surprised_01..02,PLACEHOLDER
+line.opp.nightwatch.offer_accepted.01,opp.nightwatch,offer_accepted,1,n/a,0,,PLACEHOLDER
+line.opp.nightwatch.offer_refused.01,opp.nightwatch,offer_refused,1,[PLACEHOLDER] Are you trying to bribe me? That's going in the report.,3,VOX_nightwatch_neutral_01..03,PLACEHOLDER
+line.opp.nightwatch.win.01,opp.nightwatch,win,1,[PLACEHOLDER] Fine. I didn't see you. Don't make me regret it.,2,VOX_nightwatch_upset_01..02,PLACEHOLDER
+line.opp.nightwatch.lose.01,opp.nightwatch,lose,1,[PLACEHOLDER] That's it. Out. And whatever's in that satchel stays here.,3,VOX_nightwatch_neutral_01..03,PLACEHOLDER
+line.opp.dee.opening.01,opp.dee,opening,1,"[PLACEHOLDER] Well, well. The camera kid. You lost, or shopping?",0,VOX_dee_neutral_01..03,PLACEHOLDER
+line.opp.dee.hit_talk.01,opp.dee,hit_talk,1,"[PLACEHOLDER] Heh. You're not wrong. Doesn't pay my rent, though.",1,VOX_dee_happy_01..02,PLACEHOLDER
+line.opp.dee.bluff_fail.01,opp.dee,bluff_fail,1,"[PLACEHOLDER] Kid, I've been lied to by professionals. You're not one.",3,VOX_dee_neutral_01..03,PLACEHOLDER
+line.opp.dee.evidence_win.01,opp.dee,evidence_win,1,[PLACEHOLDER] Sterling-Holt bought it 'regardless of condition'... So they don't care what I strip. They care what's underneath. Go. Find out what.,4,VOX_dee_surprised_01..02,PLACEHOLDER
+line.opp.dee.offer_accepted.01,opp.dee,offer_accepted,1,[PLACEHOLDER] Now you're speaking my language. Through you go.,1,VOX_dee_happy_01..02,PLACEHOLDER
+line.opp.dee.win.01,opp.dee,win,1,"[PLACEHOLDER] Alright, alright. Go take your pictures. Mind the vats.",1,VOX_dee_happy_01..02,PLACEHOLDER
+line.opp.dee.lose.01,opp.dee,lose,1,[PLACEHOLDER] We're done here. Leave what you've got and walk.,2,VOX_dee_upset_01..02,PLACEHOLDER

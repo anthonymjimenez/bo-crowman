@@ -1,0 +1,913 @@
+{
+ "id": "tannery.vathall",
+ "spot": "tannery",
+ "title": "HALVORSEN TANNERY  ·  VAT HALL",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  44,
+  30
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "########WWW#######WWW#######WWW#############",
+  "#.......#..........................#.......#",
+  "#.SSS...#..........................#.......#",
+  "#.SSS...#..........................#.XX....#",
+  "#.SSS...d..........................#.XX....#",
+  "#.SSS...#..XXXX...XXXX...XXXX......#.......#",
+  "#.......#..XXXXH..XXXXH..XXXXH.....#....XX.#",
+  "#.......#..XXXX...XXXX...XXXX......#....XX.#",
+  "#########..........................#.......#",
+  "#.......#..........................#.......#",
+  "#.......#.......xx.................#.......#",
+  "#.......d.......xx.................d.......#",
+  "#.SSS...#......................g...#.......#",
+  "#.SSS...#..XXXX...XXXX...XXXX......#.......#",
+  "#.SSS...#..XXXXH..XXXXH..XXXXH.....#...XX..#",
+  "#.SSS...#..XXXX...XXXX...XXXX......#...XX..#",
+  "#.......#..........................#.......#",
+  "###g#####..........................#.......#",
+  "#....XhX#..........................#....XX.#",
+  "#.......#..........................#....XX.#",
+  "#.......#...XX........www..XX......#.......#",
+  "#.....X.#...XX........www..XX......#.XX....#",
+  "#.......#.............www..........#.XX....#",
+  "#.......#..........................#.......#",
+  "#.......#..........................#.......#",
+  "#.......d..........................d.......#",
+  "#.......#..........................#.......#",
+  "#.......#........XX...........XX...#.......#",
+  "#.......#........XX................#.......#",
+  "######L###############LLLL############dd####"
+ ],
+ "elevation": [
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000010000001000000100000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000010000001000000100000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "00000000000000000000000000000000000000000000",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111000000000",
+  "01111111011111111111111111111111111000000000",
+  "01111111011111111111111111111111111000000000",
+  "01111111011111111111111111111111111000000000",
+  "01111111011111111111111111111111111000000000",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111011111111111111111111111111011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "01111111000000000000000000000000000011111110",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 9.5,
+   "y": 1.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "north window"
+  },
+  {
+   "x": 19.5,
+   "y": 1.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "north window"
+  },
+  {
+   "x": 29.5,
+   "y": 1.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "north window"
+  },
+  {
+   "x": 23.5,
+   "y": 21.2,
+   "r": 3.2,
+   "kind": "moon",
+   "name": "roof hole (rain)"
+  },
+  {
+   "x": 38.6,
+   "y": 13.2,
+   "r": 3.0,
+   "kind": "warm",
+   "name": "Picker lantern"
+  },
+  {
+   "x": 6.5,
+   "y": 27.6,
+   "r": 2.2,
+   "kind": "green",
+   "name": "EXIT sign"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    5,
+    18,
+    7,
+    18
+   ],
+   "name": "Staff lockers (middle = hiding spot)",
+   "kind": "locker",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    6,
+    21,
+    6,
+    21
+   ],
+   "name": "Punch clock post",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    11,
+    5,
+    14,
+    7
+   ],
+   "name": "Dye vat (magenta)",
+   "kind": "vat_magenta",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    18,
+    5,
+    21,
+    7
+   ],
+   "name": "Dye vat (teal)",
+   "kind": "vat_teal",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    25,
+    5,
+    28,
+    7
+   ],
+   "name": "Dye vat (gold)",
+   "kind": "vat_gold",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    11,
+    13,
+    14,
+    15
+   ],
+   "name": "Dye vat (violet)",
+   "kind": "vat_violet",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    18,
+    13,
+    21,
+    15
+   ],
+   "name": "Dye vat (magenta)",
+   "kind": "vat_magenta",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    25,
+    13,
+    28,
+    15
+   ],
+   "name": "Dye vat (teal)",
+   "kind": "vat_teal",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    12,
+    20,
+    13,
+    21
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    27,
+    20,
+    28,
+    21
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    17,
+    27,
+    18,
+    28
+   ],
+   "name": "Hide press",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    30,
+    27,
+    31,
+    27
+   ],
+   "name": "Barrels",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    37,
+    3,
+    38,
+    4
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    40,
+    6,
+    41,
+    7
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    39,
+    14,
+    40,
+    15
+   ],
+   "name": "Picker stash",
+   "kind": "crate",
+   "label": "STASH",
+   "show": true
+  },
+  {
+   "rect": [
+    40,
+    18,
+    41,
+    19
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    37,
+    21,
+    38,
+    22
+   ],
+   "name": "Copper pile",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "v.stairs_up",
+   "x": 3,
+   "y": 3,
+   "to": "tannery.catwalks",
+   "kind": "stairs (NW tower)",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "v.stairs_down",
+   "x": 3,
+   "y": 14,
+   "to": "tannery.basement",
+   "kind": "stairs",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "v.drain",
+   "x": 31,
+   "y": 12,
+   "to": "tannery.basement",
+   "kind": "floor drain (S gap)",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.8,
+    -0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "v.vat_hop",
+   "x": 29,
+   "y": 6,
+   "to": "tannery.catwalks",
+   "kind": "vat ladder -> hop to hoist platform",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.8,
+    -1.0
+   ],
+   "oneway": false
+  },
+  {
+   "id": "v.staff",
+   "x": 6,
+   "y": 29,
+   "to": "tannery.yard",
+   "kind": "staff door (SQ01)",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    -0.8,
+    -1.1
+   ],
+   "oneway": false
+  },
+  {
+   "id": "v.load",
+   "x": 38,
+   "y": 29,
+   "to": "tannery.yard",
+   "kind": "loading door",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -1.1
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "tannery.sub.03",
+   "x": 6,
+   "y": 21,
+   "name": "Punch clock with the last card",
+   "short": "S03",
+   "tier": "Notable",
+   "frm": [
+    3,
+    24
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tannery.item.03",
+   "x": 41,
+   "y": 14,
+   "name": "Copper coil (Picker stash)",
+   "short": "I03"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.02",
+   "x": 20,
+   "y": 28,
+   "name": "Safety board \"0 days\" + 25-yr-old closure notice",
+   "short": "P02"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.03",
+   "x": 37,
+   "y": 23,
+   "name": "Pickers' cut copper + bolt cutters",
+   "short": "P03"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.marlo_bark",
+   "rect": [
+    9,
+    9,
+    34,
+    12
+   ],
+   "note": "Marlo's beat: radio bark at every 2nd end-stop (audio tell of her position)",
+   "lab": "bl"
+  }
+ ],
+ "gated": [],
+ "guards": [
+  {
+   "id": "guard.marlo",
+   "name": "Marlo",
+   "phase": "pre",
+   "mode": "pingpong",
+   "waypoints": [
+    {
+     "x": 9,
+     "y": 11,
+     "wait_s": 8,
+     "face": "W"
+    },
+    {
+     "x": 34,
+     "y": 11,
+     "wait_s": 8,
+     "face": "E"
+    }
+   ],
+   "speed_tiles_s": 1.5,
+   "cycle_s": 49.33,
+   "cone_tiles": 9.0,
+   "cone_deg": 70.0,
+   "sleep": null,
+   "note": "Middle aisle, stairwell door <-> east-bay door; 8 s at each, torch through the door. Removed at shift change."
+  },
+  {
+   "id": "guard.shiftchange",
+   "name": "Fresh guard",
+   "phase": "post",
+   "mode": "pingpong",
+   "waypoints": [
+    {
+     "x": 9,
+     "y": 10,
+     "wait_s": 5,
+     "face": "W"
+    },
+    {
+     "x": 34,
+     "y": 10,
+     "wait_s": 5,
+     "face": "E"
+    }
+   ],
+   "speed_tiles_s": 1.8,
+   "cycle_s": 37.78,
+   "cone_tiles": 9.0,
+   "cone_deg": 84,
+   "sleep": null,
+   "note": "Replaces Marlo on the same beat: cone 20% wider, faster, shorter pauses."
+  }
+ ],
+ "routes": [
+  {
+   "id": "A",
+   "note": "culvert (stealth)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 3,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 6,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 7,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 9,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 9,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 5,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "note": "Picker hole (social)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 39,
+      "y": 28,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 42,
+      "y": 27,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 42,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 42,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 42,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 36,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 35,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 33,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 30,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 29,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 29,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "note": "staff door (SQ01 accepted)",
+   "requires_flag": "sq01_started",
+   "legs": [
+    [
+     {
+      "x": 6,
+      "y": 28,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 26,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 6,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 16,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "EX",
+   "note": "",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 6,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 7,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 9,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 20,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 32,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 34,
+      "y": 24,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 35,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 37,
+      "y": 27,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 28,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 38,
+      "y": 29,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Marlo: 25-tile leg at 1.5 t/s = 16.7 s each way; 8 s at each door. Cycle 49.3 s. Her beat is the middle aisle, so every route has to cross it: A and D at her west door, C at her east door.",
+  "At each stop her torch points OUT through the door (stairwell / east bay); the safe moment to use that door is while she walks away from it (16.7 s) - the 8 s pause at the far end adds margin.",
+  "The south half (crates, rain pool, EXIT sign) is the long way round and the exit line after the shift change.",
+  "Vats are tall cover; vat ladders are high perches (x0.5) and the gold vat ladder is a Bo-only hop up to the catwalks.",
+  "Shift change: fresh guard 1.8 t/s, 5 s pauses, cone 84 deg: cycle 37.8 s, windows ~30% shorter."
+ ]
+}

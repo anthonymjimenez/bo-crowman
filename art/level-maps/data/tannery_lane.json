@@ -1,0 +1,527 @@
+{
+ "id": "tannery_lane",
+ "spot": "hubs",
+ "title": "TANNERY LANE  (HUB)",
+ "kind": "hub",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  28,
+  16
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "  ~~                        ",
+  "  ~~                        ",
+  "  ~~                        ",
+  ",,~~wfffffffLfGGGGfffffsffff",
+  ",,~~w,rrrrr,,,,,,,,,,,,,,XX,",
+  ",,~~w,rrrrrH,,,,,,,,,,,,,XX,",
+  ",,~~w,##L##,,,,,,,,,,,,,,,,,",
+  ",,==w,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,==w,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,~~w,,,,,,,,,,,,X,,,,,,,,,,",
+  ",,~~w,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,~~w,,,,,,,,,,,,,,,,,,,,,,,",
+  "~~,,,,,,X,,,,,,,,,,,X,,,,,,,",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "elevation": [
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000001111100000000000000000",
+  "0000001111100000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000"
+ ],
+ "dark": [
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0011110000000000000000000000",
+  "0011110000000000000001111111",
+  "0011110000000000000001111111",
+  "0011110000000000000001111111",
+  "0011110000000000000000000000",
+  "0011110000000000000000000000",
+  "0011110000000000000000000000",
+  "0011110000000000000000000000",
+  "0011110000000000000000000000",
+  "0011110000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000",
+  "0000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 17.5,
+   "y": 8.2,
+   "r": 4.0,
+   "kind": "warm",
+   "name": "sodium streetlamp"
+  },
+  {
+   "x": 8.5,
+   "y": 7.4,
+   "r": 2.6,
+   "kind": "warm",
+   "name": "shack window"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    7,
+    4,
+    7,
+    4
+   ],
+   "name": "Crate perch (vantage)",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    8,
+    12,
+    8,
+    12
+   ],
+   "name": "Bollard",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    12,
+    20,
+    12
+   ],
+   "name": "Bollard",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    17,
+    9,
+    17,
+    9
+   ],
+   "name": "Streetlamp",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    25,
+    4,
+    26,
+    5
+   ],
+   "name": "Picker barrels + copper",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "t.west",
+   "x": 0,
+   "y": 10,
+   "to": "rookery_row",
+   "kind": "street west",
+   "who": "all",
+   "dir": "left",
+   "note": "",
+   "lab": [
+    0.8,
+    1.1
+   ],
+   "oneway": false
+  },
+  {
+   "id": "t.race",
+   "x": 4,
+   "y": 3,
+   "to": "tannery.yard",
+   "kind": "Route A: towpath under the fence",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.3,
+    -1.3
+   ],
+   "oneway": false
+  },
+  {
+   "id": "t.gate",
+   "x": 16,
+   "y": 3,
+   "to": "tannery.yard",
+   "kind": "climb the gate / fence (Route B + general)",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.8,
+    -1.3
+   ],
+   "oneway": false
+  },
+  {
+   "id": "t.hole",
+   "x": 23,
+   "y": 3,
+   "to": "tannery.yard",
+   "kind": "Route C: Picker cut hole",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.8,
+    -1.3
+   ],
+   "oneway": false
+  },
+  {
+   "id": "t.wicket",
+   "x": 12,
+   "y": 3,
+   "to": "tannery.yard",
+   "kind": "Route D: wicket (off the latch once SQ01 is accepted)",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.4,
+    -1.3
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "npc",
+   "id": "npc.tomas",
+   "x": 9,
+   "y": 7,
+   "name": "Tomas Greaves (SQ01 giver, shift hints)",
+   "short": "Tomas",
+   "ini": "T"
+  },
+  {
+   "kind": "npc",
+   "id": "npc.picker_c",
+   "x": 22,
+   "y": 4,
+   "name": "Picker stripping fence copper",
+   "short": "Picker",
+   "ini": "P"
+  },
+  {
+   "kind": "npc",
+   "id": "npc.picker_d",
+   "x": 24,
+   "y": 6,
+   "name": "Picker lookout (points to the hole)",
+   "short": "Picker",
+   "ini": "P",
+   "nolabel": true
+  },
+  {
+   "kind": "interact",
+   "id": "int.vantage",
+   "x": 7,
+   "y": 4,
+   "name": "CASE THE TANNERY (vantage): Peek north",
+   "short": "CASE"
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.07",
+   "x": 10,
+   "y": 4,
+   "name": "Skeleton key on the shack roof, by the casing crate",
+   "short": "SH07"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.dee_exit",
+   "rect": [
+    21,
+    4,
+    25,
+    6
+   ],
+   "note": "c1.16b: leaving by the cut hole after the door is found -> Dee (once); Evidence works",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.case_tannery",
+   "rect": [
+    6,
+    4,
+    10,
+    5
+   ],
+   "note": "Casing view: Peek shows the yard; photo Rufus = Face Memory",
+   "lab": "br"
+  },
+  {
+   "id": "trig.tomas_sq01",
+   "rect": [
+    7,
+    7,
+    11,
+    8
+   ],
+   "note": "Tomas dialogue: SQ01 \"ghost\" quest + shift-change hint",
+   "lab": "bl"
+  }
+ ],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "A",
+   "note": "culvert (stealth)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 0,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "note": "fire escape + chimney",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 0,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 13,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "note": "Picker hole (social)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 0,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 20,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 23,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 23,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "note": "staff door (SQ01)",
+   "requires_flag": "sq01_started",
+   "legs": [
+    [
+     {
+      "x": 0,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Vantage (shack roof, L1) meets Spot Contract 1: the fire escape, the cut hole, the race mouth and Rufus's torch are all visible.",
+  "Tomas sits at his door (hint: \"Marlo clocks off when someone goes poking downstairs\").",
+  "1 hidden Shiny (SH07 skeleton key on the shack roof, a reward for casing). v1 exception to hub rule 3 (R21).",
+  "Dee meets Bo again at the cut hole on the way out (c1.16b, R07): the purchase-letter Evidence works here."
+ ]
+}

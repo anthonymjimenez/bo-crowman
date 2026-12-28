@@ -1,0 +1,437 @@
+{
+ "id": "hotel.subbasement",
+ "spot": "hotel",
+ "title": "GILDED PERCH HOTEL  ·  SUB-BASEMENT",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  34,
+  22
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  25,
+  -1
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "########################AAA#######",
+  "#................................#",
+  "#.SSS............................#",
+  "#.SSS............................#",
+  "#.SSS............................#",
+  "#................................#",
+  "#................................#",
+  "############d##############d######",
+  "#......................#.........#",
+  "#......................#XXX...XXX#",
+  "#...............XXXXXX.#XXX...XXX#",
+  "#..XXXX..XXXX...XXXXXX.#XXX...XXX#",
+  "#..XXXX..XXXX..........#.........#",
+  "#..XXXX..XXXX..........#....######",
+  "#..XXXX..XXXX..........#....#VVV.#",
+  "#......................#....dVVV.#",
+  "#wwwwwww...............#....#VVV.#",
+  "#wwwwwww...............#....#VVV.#",
+  "#wwwwwww...............#XXX.######",
+  "#wwwwwww...............#XXX......#",
+  "#wwwwwww...............#XXX......#",
+  "##################################"
+ ],
+ "elevation": [
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000",
+  "0000000000000000000000000000000000"
+ ],
+ "dark": [
+  "0000000000000000000000000000000000",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0111111111111111111111111111111110",
+  "0000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 3.5,
+   "y": 5.6,
+   "r": 2.6,
+   "kind": "warm",
+   "name": "caged work light"
+  },
+  {
+   "x": 22.5,
+   "y": 3.5,
+   "r": 4.0,
+   "kind": "warm",
+   "name": "Mags's lantern (moves with Mags)"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    3,
+    11,
+    6,
+    14
+   ],
+   "name": "Boiler 1",
+   "kind": "boiler",
+   "label": "BOILER",
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    11,
+    12,
+    14
+   ],
+   "name": "Boiler 2",
+   "kind": "boiler",
+   "label": "BOILER",
+   "show": true
+  },
+  {
+   "rect": [
+    16,
+    10,
+    21,
+    11
+   ],
+   "name": "Pipe manifold",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    24,
+    9,
+    26,
+    11
+   ],
+   "name": "Storage cage",
+   "kind": "crate",
+   "label": "CAGE",
+   "show": true
+  },
+  {
+   "rect": [
+    30,
+    9,
+    32,
+    11
+   ],
+   "name": "Storage cage",
+   "kind": "crate",
+   "label": "CAGE",
+   "show": true
+  },
+  {
+   "rect": [
+    24,
+    18,
+    26,
+    20
+   ],
+   "name": "Storage cage",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "s.stairs",
+   "x": 3,
+   "y": 3,
+   "to": "hotel.ballroom",
+   "kind": "service stairs",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "s.shaft",
+   "x": 30,
+   "y": 15,
+   "to": "hotel.upper",
+   "kind": "lift shaft: climb cables 2 floors (rest ledge at lobby doors)",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.4,
+    1.6
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "hotel.sub.06",
+   "x": 25,
+   "y": 0,
+   "name": "The iron door (Accord sigil)",
+   "short": "S06",
+   "tier": "Story",
+   "frm": [
+    25,
+    4
+   ]
+  },
+  {
+   "kind": "cp",
+   "id": "hotel.cp.02",
+   "x": 6,
+   "y": 3,
+   "name": "Stair landing (before the door)",
+   "short": "CP2"
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.06",
+   "x": 27,
+   "y": 1,
+   "name": "Mags's chalk crow's-foot = Mags's Mark (drawn in the cutscene)",
+   "short": "P06"
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.05",
+   "x": 14,
+   "y": 9,
+   "name": "Boiler log: \"Door bricked 1931 by order of the Accord Office\"",
+   "short": "P05"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.8",
+   "x": 23,
+   "y": 3,
+   "name": "Mags: \"...This shouldn't be here.\"",
+   "short": "M8",
+   "ini": "M"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.9",
+   "x": 20,
+   "y": 5,
+   "name": "Mags: \"Remember the door. Go.\" (exits west, does not follow)",
+   "short": "M9",
+   "ini": "M"
+  },
+  {
+   "kind": "hazard",
+   "id": "haz.debris_1",
+   "x": 27,
+   "y": 9,
+   "name": "Ceiling drop (telegraphed 1 s by dust)",
+   "short": "H1"
+  },
+  {
+   "kind": "hazard",
+   "id": "haz.debris_2",
+   "x": 27,
+   "y": 12,
+   "name": "Ceiling drop",
+   "short": "H2"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.door_cutscene",
+   "rect": [
+    22,
+    1,
+    28,
+    4
+   ],
+   "note": "Cutscene: Mags chalks the Mark (P06). Bo free to photograph S06",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.demolition",
+   "rect": [
+    1,
+    1,
+    32,
+    20
+   ],
+   "note": "After S06 photo: engines, rumble, music cue -> escape timer (soft, no fail)",
+   "lab": "bl"
+  }
+ ],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "MAIN",
+   "note": "critical path (both routes)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 3,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 21,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 25,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ESC",
+   "note": "",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 25,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 28,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 29,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The door room is the quietest space in the prologue: no hazards until the photo. The rumble starts only after S06 is taken (or after 60 s idle).",
+  "Escape is soft-timed: debris telegraphs 1 s ahead; getting hit = Nerve -10 + stumble, never a fail.",
+  "The Reveal-to-door ratio mirrors the Tannery basement, so the v1 cliffhanger \"two doors\" lands."
+ ]
+}

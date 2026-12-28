@@ -1,0 +1,537 @@
+{
+ "id": "tannery.basement",
+ "spot": "tannery",
+ "title": "HALVORSEN TANNERY  ·  BASEMENT",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  40,
+  26
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  0,
+  0,
+  -1
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "###################AAA##################",
+  "#......................................#",
+  "#......................................#",
+  "#...........XX.........................#",
+  "#.........X.XX..............X..........#",
+  "#......................................#",
+  "#......................................#",
+  "#......................................#",
+  "#..............................~~~.....#",
+  "swwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~.....#",
+  "swwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~.....#",
+  "#..............................~~~.....#",
+  "#...............XX.............H.......#",
+  "#.SSS...........XX...............#######",
+  "#.SSS............................#.....#",
+  "#.SSS.....X...........X..........#.....#",
+  "#.SSS............................#.....#",
+  "#................................#.....#",
+  "#......................xxxx......L.....#",
+  "#......................xoox.XX...#.....#",
+  "#......................xoox.XX...#.....#",
+  "#......................xxxx......#.....#",
+  "#................................#.....#",
+  "#.....XhX........................#.....#",
+  "#................................#.....#",
+  "########################################"
+ ],
+ "elevation": [
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "0000000000000000000000000000000000000000",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111111111110",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0111111111111111111111111111111110000000",
+  "0000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 1.2,
+   "y": 9.9,
+   "r": 3.0,
+   "kind": "moon",
+   "name": "moonlight through the culvert"
+  },
+  {
+   "x": 17.5,
+   "y": 2.6,
+   "r": 3.4,
+   "kind": "warm",
+   "name": "surveyors' work lamp (left on)"
+  },
+  {
+   "x": 36.0,
+   "y": 19.0,
+   "r": 3.0,
+   "kind": "green",
+   "name": "gas seep glow"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    10,
+    4,
+    10,
+    4
+   ],
+   "name": "Brick pier",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    10,
+    15,
+    10,
+    15
+   ],
+   "name": "Brick pier",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    28,
+    4,
+    28,
+    4
+   ],
+   "name": "Brick pier",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    22,
+    15,
+    22,
+    15
+   ],
+   "name": "Brick pier",
+   "kind": "pillar",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    12,
+    3,
+    13,
+    4
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    28,
+    19,
+    29,
+    20
+   ],
+   "name": "Crates",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    16,
+    12,
+    17,
+    13
+   ],
+   "name": "Old vat base",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    6,
+    23,
+    8,
+    23
+   ],
+   "name": "Lockers (middle = hiding spot)",
+   "kind": "locker",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "b.culvert",
+   "x": 0,
+   "y": 9,
+   "to": "tannery.yard",
+   "kind": "culvert (S gap)",
+   "who": "bo",
+   "dir": "out",
+   "note": "",
+   "lab": [
+    0.8,
+    -1.0
+   ],
+   "oneway": false
+  },
+  {
+   "id": "b.stairs",
+   "x": 3,
+   "y": 14,
+   "to": "tannery.vathall",
+   "kind": "stairs",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "b.drain",
+   "x": 31,
+   "y": 12,
+   "to": "tannery.vathall",
+   "kind": "drain pipe (climb, S gap)",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.8,
+    -0.9
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "tannery.sub.08",
+   "x": 20,
+   "y": 0,
+   "name": "Sealed Accord door + Mags's Mark",
+   "short": "S08",
+   "tier": "Story",
+   "frm": [
+    20,
+    4
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "tannery.sub.04",
+   "x": 14,
+   "y": 20,
+   "name": "Rat family in a boot",
+   "short": "S04",
+   "tier": "Common",
+   "frm": [
+    14,
+    17
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tannery.item.02",
+   "x": 5,
+   "y": 22,
+   "name": "Halvorsen family photo (tin box)",
+   "short": "I02"
+  },
+  {
+   "kind": "cp",
+   "id": "tannery.cp.02",
+   "x": 2,
+   "y": 3,
+   "name": "Basement nook (chalk marks)",
+   "short": "CP2"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.07",
+   "x": 24,
+   "y": 2,
+   "name": "Survey stakes + Sterling-Holt spray \"DIG ZONE B\"",
+   "short": "P07"
+  },
+  {
+   "kind": "interact",
+   "id": "int.gas_door",
+   "x": 32,
+   "y": 18,
+   "name": "Gas store door: \"Come back with a rebreather.\"",
+   "short": "GAS"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.shift_change",
+   "rect": [
+    17,
+    1,
+    23,
+    4
+   ],
+   "note": "Photo of S08 OR interact with the Mark -> shift change (truck, gate, radio bark)",
+   "lab": "bl"
+  },
+  {
+   "id": "trig.rats_basement",
+   "rect": [
+    11,
+    18,
+    17,
+    22
+   ],
+   "note": "Rat nest: walk/scurry within = rats burst out: scripted scare Nerve -5 (no guards down here)",
+   "lab": "bl"
+  },
+  {
+   "id": "trig.gas_warning",
+   "rect": [
+    29,
+    16,
+    32,
+    20
+   ],
+   "note": "Cough + prompt: \"Come back with a rebreather.\"",
+   "lab": "tl"
+  }
+ ],
+ "gated": [
+  {
+   "rect": [
+    34,
+    14,
+    38,
+    24
+   ],
+   "text": "GAS STORE · needs Rebreather"
+  }
+ ],
+ "guards": [],
+ "routes": [
+  {
+   "id": "A",
+   "note": "culvert (stealth)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 0,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 1,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 9,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 19,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 20,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "note": "staff door (SQ01 accepted)",
+   "requires_flag": "sq01_started",
+   "legs": [
+    [
+     {
+      "x": 3,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 5,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 18,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 20,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "EX",
+   "note": "",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 20,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 18,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 9,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 1,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 0,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "No guards on this floor: threats are darkness (Nerve -1/s after 10 s without torch), the rats (noise), and the broken floor.",
+  "Shift change fires on documenting the door (photo of S08 or interacting with the Mark), not on entering the room - so Route A players can explore upstairs first (design decision).",
+  "Lamp by the door makes S08 photographable without flash; the surveyors' stakes are the \"They're digging\" clue in the space.",
+  "Checkpoint CP2 sits between the culvert and the stairs: every exit option starts from here."
+ ]
+}

@@ -1,0 +1,581 @@
+{
+ "id": "hotel.lobby",
+ "spot": "hotel",
+ "title": "GILDED PERCH HOTEL  ·  LOBBY",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  40,
+  26
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  6,
+  31,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  ",###############dd#################,,,,,",
+  ",#.X...........................X..#,,,,,",
+  ",#.......XX.......................#####,",
+  ",#.......XX.......................#VVV#,",
+  ",#................................sVVV#,",
+  ",#......................cccccc....#VVV#,",
+  ",#......................cccccc....#VVV#,",
+  ",#................................#####,",
+  ",#................................#,,,,,",
+  ",#............xxx.................#,,,,,",
+  ",#oooooooooooooooooooooooooooooooo#,,,,,",
+  ",#ooooooooooooxxxooooooooooooooooo#,,,,,",
+  ",#................................H,,,,,",
+  ",#..................XXX...........#,,,,,",
+  ",#...XX.....................XX....#,,,,,",
+  ",#...XX.....................XX....#,,,,,",
+  ",#................................#,,,,,",
+  ",#................................#,,,,,",
+  ",#................................#,,,,,",
+  ",####WWWW#######dddd#######WWWW####,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "RRRRRRRRRRRRRRRRGGsGRRRRRRRRRRRRRRRR,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+ ],
+ "elevation": [
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "0000000000000000000000000000000000000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111000000",
+  "0011111111111111111111111111111111011111",
+  "0011111111111111111111111111111111011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111",
+  "0000000000000000000000000000000000011111"
+ ],
+ "lights": [
+  {
+   "x": 6.5,
+   "y": 17.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "front windows"
+  },
+  {
+   "x": 28.5,
+   "y": 17.6,
+   "r": 3.6,
+   "kind": "moon",
+   "name": "front windows"
+  },
+  {
+   "x": 15.0,
+   "y": 10.5,
+   "r": 2.4,
+   "kind": "moon",
+   "name": "hole in the ceiling above the gap"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    24,
+    5,
+    29,
+    6
+   ],
+   "name": "Reception desk (bell, keys, register)",
+   "kind": "counter",
+   "label": "RECEPTION",
+   "show": true
+  },
+  {
+   "rect": [
+    5,
+    14,
+    6,
+    15
+   ],
+   "name": "Armchairs",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    28,
+    14,
+    29,
+    15
+   ],
+   "name": "Armchairs",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    3,
+    1,
+    3,
+    1
+   ],
+   "name": "Dead palm",
+   "kind": "plant",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    31,
+    1,
+    31,
+    1
+   ],
+   "name": "Dead palm",
+   "kind": "plant",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    13,
+    22,
+    13
+   ],
+   "name": "Rubble",
+   "kind": "rubble",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    9,
+    2,
+    10,
+    3
+   ],
+   "name": "Luggage trolley",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "l.doors",
+   "x": 16,
+   "y": 0,
+   "to": "hotel.ballroom",
+   "kind": "grand doors",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "l.shaft",
+   "x": 36,
+   "y": 4,
+   "to": "hotel.upper",
+   "kind": "lift shaft (climb cables)",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.6,
+    1.4
+   ],
+   "oneway": false
+  },
+  {
+   "id": "l.pipe",
+   "x": 34,
+   "y": 12,
+   "to": "hotel.upper",
+   "kind": "drainpipe to room 314 window",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.6
+   ],
+   "oneway": false
+  },
+  {
+   "id": "l.street",
+   "x": 10,
+   "y": 24,
+   "to": "rookery_row",
+   "kind": "street (start of the Prologue)",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    0
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "hotel.sub.03",
+   "x": 13,
+   "y": 0,
+   "name": "Lobby clock stopped at 3:12",
+   "short": "S03",
+   "tier": "Notable",
+   "frm": [
+    13,
+    5
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "hotel.sub.04",
+   "x": 25,
+   "y": 5,
+   "name": "Reception bell and keys",
+   "short": "S04",
+   "tier": "Common",
+   "frm": [
+    25,
+    8
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "hotel.item.01",
+   "x": 28,
+   "y": 7,
+   "name": "Hotel room key (Take/Leave)",
+   "short": "I01"
+  },
+  {
+   "kind": "cp",
+   "id": "hotel.cp.01",
+   "x": 3,
+   "y": 17,
+   "name": "Lobby nook by the entrance",
+   "short": "CP1"
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.01",
+   "x": 14,
+   "y": 22,
+   "name": "Demolition notice wired to the gate",
+   "short": "P01"
+  },
+  {
+   "kind": "item",
+   "id": "hotel.item.02",
+   "x": 27,
+   "y": 4,
+   "name": "Reception guest book, open at the last night (Take/Leave)",
+   "short": "I02"
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.02",
+   "x": 30,
+   "y": 4,
+   "name": "Staff roster, last shift crossed out",
+   "short": "P02"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.1",
+   "x": 20,
+   "y": 24,
+   "name": "Mags: \"You're small. Use it.\" (hops the gate)",
+   "short": "M1",
+   "ini": "M"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.2",
+   "x": 12,
+   "y": 13,
+   "name": "Mags: \"Mind the gap, literally.\"",
+   "short": "M2",
+   "ini": "M"
+  },
+  {
+   "kind": "mags",
+   "id": "mags.3",
+   "x": 18,
+   "y": 2,
+   "name": "Mags waits at the grand doors",
+   "short": "M3",
+   "ini": "M"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.tut_squeeze",
+   "rect": [
+    16,
+    21,
+    19,
+    23
+   ],
+   "note": "Prompt: Squeeze (hold direction into the S gap)",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.tut_hop",
+   "rect": [
+    12,
+    12,
+    18,
+    13
+   ],
+   "note": "Prompt: Hop (tap). Fall = respawn at edge, Nerve -5 (tutorial net)",
+   "lab": "bl"
+  },
+  {
+   "id": "trig.mags_routeB",
+   "rect": [
+    31,
+    3,
+    33,
+    5
+   ],
+   "note": "If Bo came via the shaft: Mags \"Show-off.\" (Route B flag)",
+   "lab": "tr"
+  }
+ ],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "A",
+   "note": "front gate with Mags",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 18,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 18,
+      "y": 23,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 18,
+      "y": 22,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 18,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 9,
+      "mode": "hop",
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 1,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "note": "service lift shaft",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 37,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 36,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 35,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 34,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 35,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 34,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 31,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 20,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 1,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "No guards: the lobby teaches Move, Squeeze and Hop with zero threat. Mags leads (M1-M3).",
+  "The floor gap spans the hall, so the hop is unmissable; the lift-shaft arrival (B) lands north of it.",
+  "Reception cluster (S04 bell, items I01 key + I02 guest book, P02 staff roster) is the first Take/Leave moment - deliberately low stakes."
+ ]
+}

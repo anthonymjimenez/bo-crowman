@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080716">
+<title>Bo Crowman v@@VERSION@@ • Crowbar Quarterly</title>
+<meta name="description" content="A crow, a camera and one night before the wrecking crew arrives. Explore Marrowgate and publish your own photo zine.">
+<meta property="og:title" content="Bo Crowman v@@VERSION@@">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anthonymjimenez.github.io/bo-crowman/">
+<meta property="og:description" content="Sneak into shuttered buildings, talk your way past the night watch and save your own issue of Crowbar Quarterly.">
+<meta property="og:image" content="https://anthonymjimenez.github.io/bo-crowman/preview.png">
+<meta property="og:image:alt" content="Bo raises a camera above the rooftops of Marrowgate on a rainy, moonlit night.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="@@ICON@@">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#080716;color:#fff6cc;font:16px monospace;display:grid;place-items:center;min-height:100dvh;user-select:none}
+canvas{display:block;image-rendering:pixelated;touch-action:none;outline:none}
+#loading{position:absolute;max-width:90vw}
+#loading[hidden]{display:none}
+@media(pointer:coarse) and (orientation:portrait){body:after{content:"Turn sideways for a larger view";color:#ac9cc9;position:absolute;bottom:12vh;font-size:13px}}
+</style>
+<canvas width="320" height="180" tabindex="0" aria-label="Bo Crowman. Use arrows or WASD to move, Enter or E to interact, P for the camera, Tab for the journal and Escape for the menu."></canvas>
+<div role="status" id="loading">Loading the film…</div>
+<script>
+(() => {
+"use strict";
+const DB=@@DATA@@;
+@@SRC@@
+})();
+</script>
+</html>

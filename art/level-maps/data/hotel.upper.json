@@ -1,0 +1,552 @@
+{
+ "id": "hotel.upper",
+ "spot": "hotel",
+ "title": "GILDED PERCH HOTEL  ·  UPPER HALLWAY + ROOF",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  48,
+  30
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  -4,
+  -2,
+  2
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRR                     ",
+  "Rrrrrrrrrrrrrrrrrrrrrrrrrrr                     ",
+  "RrrXXXXrrrrrrrrrrrrrrrrrrrr                     ",
+  "RrrXXXXrrrrrrrrrrrrrXXrrrrr                     ",
+  "RrrXXXXrrrrrrrrrrrrrXXrrrrr                     ",
+  "RrrXXXXrrrrrrrrrrrrrrrrrrrr                     ",
+  "Rrrrrrrrrrrrrrrrrrrrrrrrrrr                     ",
+  "Rrrrrrrrrrrrrrrrrrrrrrrrrrr                     ",
+  "RrrrrrrRRRRRRRRRRRRrrrrrrrr                     ",
+  "RrrrrrrRooooooooooRrrrrrrrr                     ",
+  "RrrrrrrRooooooooooRrrrrrrrr                     ",
+  "RrrrXrrRooooooooooRrrrrrrrr                     ",
+  "RrrrXrrRooooooooooRrrrrrrrr                     ",
+  "RrrrXrrRooooooooooRrrrrrrrr#####################",
+  "RrrrrrrRooooooooooRrrrrrrrr#XXX...#XXX...#######",
+  "RrrrrrrRooooooooooRrrrrrrrr#XXX...#XXX...#VVVV##",
+  "RrrrrrrRooooooooooRrrrrrrrr#......#......#VVVV##",
+  "RrrrrrrRRRRRRRRRRRRrrrrrrrr#......#......#VVVV##",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrr####L#####L######d###",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrSS#...................#",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrSSd...................#",
+  "rrrrrrrrrrrrXXrrrrrrrrrrrSS#...................#",
+  "rrrrrrrrrrrrXXrrrrrrrrrrrrr####L#####L######d###",
+  "rrrrrrrrrrrrrrrrrrrrrrrrrrr#......#......#.....#",
+  "RrrrrrrrrrrrrrrrrrrrXXrrrrr#......#......#.xx..#",
+  "RrrrrrrrrrrrrrrrrrrrXXrrrrr#......#......#.....s",
+  "Rrrrrrrrrrrrrrrrrrrrrrrrrrr#XXX...#......#...XX#",
+  "Rrrrrrrrrrrrrrrrrrrrrrrrrrr#XXX...#......#...XX#",
+  "Rrrrrrrrrrrrrrrrrrrrrrrrrrr#####################",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRR                     "
+ ],
+ "elevation": [
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333000000000000000000000",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333222222222222222222222",
+  "333333333333333333333333333000000000000000000000"
+ ],
+ "dark": [
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000011111111111111111110",
+  "000000000000000000000000000011111111111111111110",
+  "000000000000000000000000000011111111111111111110",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000111110",
+  "000000000000000000000000000000000000000000111110",
+  "000000000000000000000000000000000000000000111110",
+  "000000000000000000000000000000000000000000111110",
+  "000000000000000000000000000000000000000000111110",
+  "000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 14.0,
+   "y": 24.0,
+   "r": 3.4,
+   "kind": "cool",
+   "name": "crane floodlight (sweeps N<->S, 12 s)"
+  },
+  {
+   "x": 46.5,
+   "y": 25.0,
+   "r": 2.0,
+   "kind": "moon",
+   "name": "broken window"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    3,
+    2,
+    6,
+    5
+   ],
+   "name": "Water tank",
+   "kind": "tank",
+   "label": "TANK",
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    3,
+    21,
+    4
+   ],
+   "name": "AC unit",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    12,
+    21,
+    13,
+    22
+   ],
+   "name": "AC unit",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    24,
+    21,
+    25
+   ],
+   "name": "AC unit",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    4,
+    11,
+    4,
+    13
+   ],
+   "name": "Vent stack",
+   "kind": "machine",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    28,
+    14,
+    30,
+    15
+   ],
+   "name": "Bed (room 301)",
+   "kind": "bed",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    35,
+    14,
+    37,
+    15
+   ],
+   "name": "Bed (room 303)",
+   "kind": "bed",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    28,
+    26,
+    30,
+    27
+   ],
+   "name": "Bed (room 302)",
+   "kind": "bed",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    45,
+    26,
+    46,
+    27
+   ],
+   "name": "Bed (room 314)",
+   "kind": "bed",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "u.shaft",
+   "x": 44,
+   "y": 16,
+   "to": "hotel.lobby",
+   "kind": "lift shaft (down to lobby: Route B)",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    -0.6,
+    -1.6
+   ],
+   "oneway": false
+  },
+  {
+   "id": "u.shaft2",
+   "x": 43,
+   "y": 15,
+   "to": "hotel.subbasement",
+   "kind": "lift shaft (up from sub-basement: escape)",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.9,
+    -0.2
+   ],
+   "oneway": false
+  },
+  {
+   "id": "u.window",
+   "x": 47,
+   "y": 25,
+   "to": "hotel.lobby",
+   "kind": "drainpipe from the service alley",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    -0.8,
+    1.3
+   ],
+   "oneway": false
+  },
+  {
+   "id": "u.glide",
+   "x": 0,
+   "y": 21,
+   "to": "rookery_row",
+   "kind": "glide across the street to the tenement roof",
+   "who": "bo",
+   "dir": "left",
+   "note": "",
+   "lab": [
+    0.9,
+    2.0
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "shiny",
+   "id": "shiny.02",
+   "x": 23,
+   "y": 0,
+   "name": "Glass marble glinting in the parapet gutter",
+   "short": "SH02"
+  },
+  {
+   "kind": "subject",
+   "id": "hotel.sub.09",
+   "x": 12,
+   "y": 29,
+   "name": "Sterling-Holt van parked below (Story; auto-captured on the glide if missed)",
+   "short": "S09",
+   "tier": "Story",
+   "frm": [
+    12,
+    26
+   ]
+  },
+  {
+   "kind": "sprop",
+   "id": "hotel.prop.07",
+   "x": 36,
+   "y": 18,
+   "name": "Framed postcard \"The Gilded Perch, 1931\"",
+   "short": "P07"
+  },
+  {
+   "kind": "hazard",
+   "id": "haz.debris_3",
+   "x": 40,
+   "y": 20,
+   "name": "Plaster drop",
+   "short": "H3",
+   "nolabel": true
+  },
+  {
+   "kind": "hazard",
+   "id": "haz.debris_4",
+   "x": 34,
+   "y": 20,
+   "name": "Plaster drop",
+   "short": "H4",
+   "nolabel": true
+  },
+  {
+   "kind": "hazard",
+   "id": "haz.debris_5",
+   "x": 30,
+   "y": 21,
+   "name": "Plaster drop",
+   "short": "H5",
+   "nolabel": true
+  },
+  {
+   "kind": "hazard",
+   "id": "haz.floodlight",
+   "x": 14,
+   "y": 24,
+   "name": "Crane floodlight sweep: touch = Nerve -5 scare (no detection)",
+   "short": "FL"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.debris_fall",
+   "rect": [
+    28,
+    19,
+    46,
+    21
+   ],
+   "note": "Escape: plaster drops t+3/5/7 s after the lift door; prompt SCURRY",
+   "lab": "tl"
+  },
+  {
+   "id": "trig.tut_glide",
+   "rect": [
+    1,
+    18,
+    4,
+    24
+   ],
+   "note": "Prompt: hold Hop to glide. Landing triggers title card",
+   "lab": "bl"
+  }
+ ],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "B",
+   "note": "service lift shaft",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 47,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 45,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 23,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 22,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ESC",
+   "note": "",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 43,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 44,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 29,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 27,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 25,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 20,
+      "y": 22,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 19,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 3,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 0,
+      "y": 21,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Route B runs this floor in reverse early in the prologue (window -> room 314 -> lift shaft down to the lobby).",
+  "Escape: lift door -> hallway scurry (3 telegraphed plaster drops) -> roof stairs -> weave between AC units (floodlight sweep) -> glide off the broken west parapet.",
+  "The glide gap to Rookery Row is 6 tiles (drops L3 -> L1 on the tenement roof) - the first time Glide is required.",
+  "Shiny SH02 in the gutter is the optional \"crow logic\" detour off the escape line; the escape has no hard timer.",
+  "S09: the Sterling-Holt van is in view over the south parapet during the escape (Story, no film cost). If Bo glides without shooting it, the camera fires on the jump (blurry frame) and flag.photo_van is still set."
+ ]
+}

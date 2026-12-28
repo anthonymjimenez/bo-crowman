@@ -1,0 +1,968 @@
+{
+ "id": "tannery.yard",
+ "spot": "tannery",
+ "title": "HALVORSEN TANNERY  ·  EXTERIOR YARD",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  60,
+  38
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  -6,
+  -15,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,,,,,,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,rrrr,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,rXXr,f",
+  "~~~w,#rrroooooooooooooooooooooooooooooooooooooorrr,,,,rXXr,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,rXXr,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,rXXr,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,rrrr,f",
+  "~~~w,#rrroooooooooooooooooooooooooooooooooooooorrr,,,,,,,,,f",
+  "~~~w,srrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,XXXXXXXXf",
+  "~~~w,srrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,XXXXXXXXf",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,XXXXXXXXf",
+  "~~~w,#rrroooooooooooooooooooooooooooooooooooooorrr,XXXXXXXXf",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,,,,,,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,,,,,,f",
+  "~~~w,#rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr,,,,,,,,,f",
+  "~~~w,#######L####HH#########LLLL############dd####,,,,,,XX,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,,XX,,,,,,,,,,f",
+  "~~~ww#,XXXX,,,,,,,,,,,,,,,,,,,,,,,,,,,X,,,,,,,,XX,,,,,,,,,,f",
+  "~~~ww#,XXXX,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,XXXX,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,XXXX,,,,,XXX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~ww#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~w,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,f",
+  "~~~w,fffffLfffffffffffffGGGGffffffffffffffffffffffffsfffffff",
+  "~~~w,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+ ],
+ "elevation": [
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000222200",
+  "000000333333333333333333333333333333333333333333330000222200",
+  "000000333333333333333333333333333333333333333333330000222200",
+  "000000333333333333333333333333333333333333333333330000222200",
+  "000000333333333333333333333333333333333333333333330000222200",
+  "000000333333333333333333333333333333333333333333330000222200",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000333333333333333333333333333333333333333333330000000000",
+  "000000000000000001100000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000",
+  "000000000000000000000000000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000001111111110",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110111111000000000000000000000000000000000000000000000000",
+  "111110111111000000000000000000000000000000000000000000000000",
+  "111110111111000000000000000000000000000000000000000000000000",
+  "111110111111000000000000000000000000000000000000000000000000",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110111111000000000000000000000000000000011111111111111110",
+  "111110000000000000000000000000000000000000000000000000000000",
+  "111110000000000000000000000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 29.5,
+   "y": 16.6,
+   "r": 6.5,
+   "kind": "warm",
+   "name": "floodlight over main doors"
+  },
+  {
+   "x": 54.5,
+   "y": 14.5,
+   "r": 4.0,
+   "kind": "warm",
+   "name": "Dee's work lantern"
+  },
+  {
+   "x": 25.5,
+   "y": 37.6,
+   "r": 3.0,
+   "kind": "warm",
+   "name": "lane streetlamp spill"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    55,
+    2,
+    56,
+    5
+   ],
+   "name": "Chimney stack",
+   "kind": "stack",
+   "label": "CHIMNEY",
+   "show": true
+  },
+  {
+   "rect": [
+    51,
+    8,
+    58,
+    11
+   ],
+   "name": "Boiler house (Pickers strip its copper)",
+   "kind": "building",
+   "label": "BOILER HOUSE",
+   "show": true
+  },
+  {
+   "rect": [
+    7,
+    26,
+    10,
+    29
+   ],
+   "name": "Yard shed (checkpoint)",
+   "kind": "shed",
+   "label": "SHED",
+   "show": true
+  },
+  {
+   "rect": [
+    20,
+    21,
+    21,
+    22
+   ],
+   "name": "Crate stack",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    31,
+    27,
+    32,
+    28
+   ],
+   "name": "Crate stack",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    16,
+    29,
+    18,
+    29
+   ],
+   "name": "Broken pallets",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    37,
+    25,
+    37,
+    25
+   ],
+   "name": "Rust barrel",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    38,
+    26,
+    38,
+    26
+   ],
+   "name": "Gold dye barrel",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    42,
+    17,
+    42,
+    19
+   ],
+   "name": "Pickers' tarp screen",
+   "kind": "tarp",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    47,
+    24,
+    48,
+    26
+   ],
+   "name": "Drum stack",
+   "kind": "barrel",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    56,
+    15,
+    57,
+    16
+   ],
+   "name": "Picker cart + cut copper",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    24,
+    24,
+    25,
+    24
+   ],
+   "name": "Dye-stained hide rack",
+   "kind": "crate",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "y.culvert",
+   "x": 5,
+   "y": 9,
+   "to": "tannery.basement",
+   "kind": "culvert (S gap)",
+   "who": "bo",
+   "dir": "in",
+   "note": "",
+   "lab": [
+    0.8,
+    0.9
+   ],
+   "oneway": false
+  },
+  {
+   "id": "y.staff",
+   "x": 12,
+   "y": 15,
+   "to": "tannery.vathall",
+   "kind": "staff door (off the latch once SQ01 is accepted)",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.8,
+    -1.0
+   ],
+   "oneway": false
+  },
+  {
+   "id": "y.load",
+   "x": 45,
+   "y": 15,
+   "to": "tannery.vathall",
+   "kind": "loading door (pried)",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.8,
+    -1.0
+   ],
+   "oneway": false
+  },
+  {
+   "id": "y.flue",
+   "x": 54,
+   "y": 3,
+   "to": "tannery.catwalks",
+   "kind": "flue breach (drop; chain back up)",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    -0.8,
+    -1.2
+   ],
+   "oneway": false
+  },
+  {
+   "id": "y.lane",
+   "x": 33,
+   "y": 37,
+   "to": "tannery_lane",
+   "kind": "map edge (whole south seam)",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.8,
+    0
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "tannery.sub.02",
+   "x": 24,
+   "y": 15,
+   "name": "\"HALVORSEN & DAUGHTERS\" sign",
+   "short": "S02",
+   "tier": "Notable",
+   "frm": [
+    24,
+    24
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "tannery.sub.05",
+   "x": 5,
+   "y": 23,
+   "name": "Graffiti crow (yard wall)",
+   "short": "S05",
+   "tier": "Common",
+   "frm": [
+    8,
+    22
+   ]
+  },
+  {
+   "kind": "shiny",
+   "id": "shiny.03",
+   "x": 57,
+   "y": 1,
+   "name": "Bottle cap on the chimney ledge",
+   "short": "SH03"
+  },
+  {
+   "kind": "cp",
+   "id": "tannery.cp.01",
+   "x": 6,
+   "y": 28,
+   "name": "Yard shed lee (chalk marks)",
+   "short": "CP1"
+  },
+  {
+   "kind": "sprop",
+   "id": "tannery.prop.01",
+   "x": 26,
+   "y": 36,
+   "name": "Sterling-Holt SOLD banner on the gate",
+   "short": "P01"
+  },
+  {
+   "kind": "npc",
+   "id": "npc.dee",
+   "x": 54,
+   "y": 17,
+   "name": "Dee Marchetti (Standoff / deal)",
+   "short": "Dee",
+   "ini": "D"
+  },
+  {
+   "kind": "npc",
+   "id": "npc.picker_a",
+   "x": 52,
+   "y": 13,
+   "name": "Picker (raccoon) stripping copper",
+   "short": "Picker",
+   "ini": "P",
+   "nolabel": true
+  },
+  {
+   "kind": "npc",
+   "id": "npc.picker_b",
+   "x": 57,
+   "y": 13,
+   "name": "Picker (rat) lookout",
+   "short": "Picker",
+   "ini": "P",
+   "nolabel": true
+  }
+ ],
+ "triggers": [
+  {
+   "id": "trig.dee_meet",
+   "rect": [
+    50,
+    18,
+    58,
+    21
+   ],
+   "note": "Route C: Dee steps out -> Standoff or deal (sell her something)",
+   "lab": "bl"
+  },
+  {
+   "id": "trig.rats_towpath",
+   "rect": [
+    3,
+    22,
+    4,
+    28
+   ],
+   "note": "Rats scatter if Bo walks/scurries: noise r8 - Rufus hears it only on his west leg (x12) and turns to the wall for 15 s (he cannot see over it)",
+   "lab": "tr"
+  },
+  {
+   "id": "trig.yard_shift",
+   "rect": [
+    32,
+    31,
+    35,
+    34
+   ],
+   "note": "On flag shift_change: Marlo spawns here (second yard patrol)",
+   "lab": "bl"
+  }
+ ],
+ "gated": [],
+ "guards": [
+  {
+   "id": "guard.rufus",
+   "name": "Rufus",
+   "phase": "pre",
+   "mode": "loop",
+   "waypoints": [
+    {
+     "x": 12,
+     "y": 18,
+     "wait_s": 4,
+     "face": "N"
+    },
+    {
+     "x": 17,
+     "y": 18,
+     "wait_s": 4,
+     "face": "N"
+    },
+    {
+     "x": 40,
+     "y": 18,
+     "wait_s": 6,
+     "face": "E"
+    },
+    {
+     "x": 40,
+     "y": 33,
+     "wait_s": 0,
+     "face": null
+    },
+    {
+     "x": 25,
+     "y": 34,
+     "wait_s": 8,
+     "face": "S"
+    },
+    {
+     "x": 12,
+     "y": 33,
+     "wait_s": 0,
+     "face": null
+    }
+   ],
+   "speed_tiles_s": 1.266,
+   "cycle_s": 90,
+   "cone_tiles": 9.0,
+   "cone_deg": 70.0,
+   "sleep": null,
+   "note": "Flashlight. Checks staff door + fire escape (N), Picker side (E), gate (S)."
+  },
+  {
+   "id": "guard.marlo",
+   "name": "Marlo (yard)",
+   "phase": "post",
+   "mode": "loop",
+   "waypoints": [
+    {
+     "x": 44,
+     "y": 33,
+     "wait_s": 0,
+     "face": null
+    },
+    {
+     "x": 44,
+     "y": 22,
+     "wait_s": 5,
+     "face": "N"
+    },
+    {
+     "x": 34,
+     "y": 22,
+     "wait_s": 0,
+     "face": null
+    },
+    {
+     "x": 34,
+     "y": 33,
+     "wait_s": 5,
+     "face": "S"
+    }
+   ],
+   "speed_tiles_s": 1.4,
+   "cycle_s": 40.0,
+   "cone_tiles": 9.0,
+   "cone_deg": 70.0,
+   "sleep": null,
+   "note": "After shift change only: Marlo re-posted to the yard (second patrol)."
+  }
+ ],
+ "routes": [
+  {
+   "id": "A",
+   "note": "culvert (stealth)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 4,
+      "y": 37,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 30,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 5,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "note": "fire escape + chimney (traversal)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 7,
+      "y": 37,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 7,
+      "y": 36,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 33,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 28,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 6,
+      "y": 28,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 22,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 15,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 16,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 17,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 47,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 48,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 48,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 54,
+      "y": 5,
+      "mode": "glide",
+      "hold_s": 0
+     },
+     {
+      "x": 54,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "note": "Picker hole (social)",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 52,
+      "y": 37,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 52,
+      "y": 36,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 52,
+      "y": 30,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 53,
+      "y": 25,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 53,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 53,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 50,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 46,
+      "y": 16,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 45,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "note": "staff door (SQ01 accepted)",
+   "requires_flag": "sq01_started",
+   "legs": [
+    [
+     {
+      "x": 10,
+      "y": 37,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 36,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 33,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 30,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 6,
+      "y": 29,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 22,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 11,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "EX",
+   "note": "",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 45,
+      "y": 15,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 46,
+      "y": 16,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 50,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 53,
+      "y": 21,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 53,
+      "y": 27,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 52,
+      "y": 31,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 52,
+      "y": 36,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 52,
+      "y": 37,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Casing: from the Tannery Lane vantage (shack roof) the player sees the fire escape (B), the Picker hole (C), the race towpath (A) and Rufus's torch: Contract item 1.",
+  "Rufus's loop is clock-driven (deterministic) so the hub can show his torch at the same phase.",
+  "Race towpath is behind the yard wall: no sightline from Rufus. The only threat on Route A is the rats (noise).",
+  "Tarp screen at x42 hides the loading door from Rufus's east stop.",
+  "After the shift change Marlo walks the Picker strip (x44) - the Route C exit must be timed."
+ ]
+}

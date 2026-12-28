@@ -1,0 +1,9 @@
+id,name,flavour,set_id,location_type,location,floor,placement,crow_logic,take_leave_prompt,hoard_on_take,cred_on_leave,cred_on_take,sell_value_full,icon
+shiny.01,Chandelier Crystal,A teardrop of cut glass that still holds the moon.,curios,spot,hotel,hotel.ballroom,Chandelier ledge (climb),yes,yes,1,1,0,10,icon_chandelier_crystal.png
+shiny.02,Glass Marble,"A cat's-eye marble, swirl of blue.",curios,spot,hotel,hotel.upper,"Parapet gutter on the roof, off the escape line",yes,yes,1,1,0,10,icon_glass_marble.png
+shiny.03,Red Bottle Cap,"Crimped, red, perfect.",bottle_caps,spot,tannery,tannery.yard,Chimney ledge (Route B),yes,yes,1,1,0,10,icon_cap_red.png
+shiny.04,Brass Key,Hanging on the catwalk chain. Opens nothing anymore.,lost_keys,spot,tannery,tannery.catwalks,On the catwalk chain (prop_tannery_chain_hook.png),yes,yes,1,1,0,10,icon_brass_key.png
+shiny.05,Blue Bottle Cap,Blue like a bottle you'd keep.,bottle_caps,hub,rookery_row,,Gutter above Ma's tea shop,yes,no,0,0,0,10,icon_cap_blue.png
+shiny.06,Gold Bottle Cap,The rare one. Everyone knows the gold one.,bottle_caps,hub,rookery_row,,Power-pole crossarm among the crows (climb the staples),yes,no,0,0,0,10,icon_cap_gold.png
+shiny.07,Skeleton Key,"Old, heavy, mysterious. Probably a pantry.",lost_keys,hub,tannery_lane,,"Tomas's shack roof, by the casing crate (vantage)",yes,no,0,0,0,10,icon_skeleton_key.png
+shiny.08,Foil Star,A star folded from a sweet wrapper.,curios,nest,nest,,"Pecks's gift: on the window-feeder sill (N13) after the c1.22 night, if an offering was left",yes,no,0,0,0,10,icon_foil_star.png

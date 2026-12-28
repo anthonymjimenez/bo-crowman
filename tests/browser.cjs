@@ -1,0 +1,59 @@
+// Requires Playwright and a local Chrome installation. No app dependencies.
+const { chromium } = require("playwright");
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+async function test() {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    let errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const file = path.resolve(__dirname, "../Play Bo Crowman.html");
+    const url = pathToFileURL(file).href;
+    await page.goto(url);
+    await page.waitForFunction(() => document.querySelector("#loading").hidden);
+    for (const k of ["Enter", "Enter", "Enter"]) await page.keyboard.press(k);
+    await page.keyboard.down("w");
+    await page.waitForTimeout(900);
+    await page.keyboard.up("w");
+    await page.keyboard.press("Escape");
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("#loading").hidden);
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Escape");
+    const y = await page.evaluate(
+      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.1")).y
+    );
+    if (y >= 23) throw Error("Real keyboard or save did not work");
+    // Instrument a second copy only. No test commands are exposed by the distributed file.
+    const tests = fs.readFileSync(path.join(__dirname, "playthrough.js"), "utf8");
+    const src = fs
+      .readFileSync(file, "utf8")
+      .replace(
+        "boot().catch",
+        () =>
+          tests +
+          '\nwindow.playtest=playtest;window.preview=()=>show({kind:"spread",number:0,back:()=>{}});boot().catch'
+      );
+    await page.route("**/*.html", (a) => a.fulfill({ body: src, contentType: "text/html" }));
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("#loading").hidden);
+    console.log(await page.evaluate(() => window.playtest()));
+    await page.evaluate(() => window.preview());
+    await page.waitForTimeout(150);
+    const download = page.waitForEvent("download", { timeout: 4000 });
+    await page.mouse.click(173, 670);
+    const png = await download;
+    if (!png.suggestedFilename().endsWith(".png") || fs.statSync(await png.path()).size < 1000)
+      throw Error("PNG export failed");
+    if (process.env.PREVIEW) await png.saveAs(process.env.PREVIEW);
+    if (errors.length) throw Error(errors.join("; "));
+  } finally {
+    await browser.close();
+  }
+}
+test().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

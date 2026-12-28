@@ -1,0 +1,4 @@
+id,name,description,cost,effects,icon,scope
+upg.padded_sneakers,Padded Sneakers,Walk noise 3 -> 2.,60,move.walk.noise_radius=2,icon_padded_sneakers.png,v1
+upg.wide_lens,Wide-Angle Lens,Widens the framing sweet spot.,60,photo.framing.coverage_min=0.15;photo.framing.coverage_max=0.7,icon_wide_lens.png,v1
+upg.big_satchel,Bigger Satchel,Carry 3 more pebbles and 1 more snack.,40,inventory.pebble_cap=8;inventory.snack_cap=3,icon_big_satchel.png,v1

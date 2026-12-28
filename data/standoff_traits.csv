@@ -1,0 +1,10 @@
+trait,scope,talk_mult,bluff_mult,evidence_mult,offer_mult,distract_mult,offer_rule,offer_refuse_patience_loss,bluff_rule,description
+greedy,v1,0.8,1.0,1.0,,1.0,resolve_to_zero,0,multiply,Money talks. Any accepted Offer ends it.
+sympathetic,v1,1.5,0.7,1.2,0.5,1.0,multiply,0,multiply,"Moved by honesty, put off by lies and bribes."
+by_the_book,v1,0.6,1.2,1.5,,1.0,refuse,10,multiply,Rules first. Refuses Offers (Patience -10).
+tired,v1,1.2,1.3,1.0,1.0,1.5,multiply,0,multiply,Just wants this over with.
+peckish,v1,1.0,1.0,1.0,,1.0,resolve_to_zero,0,multiply,Greedy-lite (hotel dog): an accepted snack ends it. Unique offer_accepted line (R14).
+incorruptible,Full,1.0,0.8,1.5,,1.0,refuse,0,multiply,Refuses Offers.
+proud,v1,0.7,1.3,1.3,0.8,1.0,multiply,0,multiply,Hates being shown up. Flattery falls flat.
+fearful,Full,1.0,1.5,2.0,1.0,1.2,multiply,0,multiply,Jumpy. Evidence hits hard.
+remembers_bo,Full,0.8,,1.0,1.0,0.5,multiply,0,always_fail,Has seen Bo before. Bluff always fails.
