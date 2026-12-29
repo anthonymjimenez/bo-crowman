@@ -17,7 +17,9 @@ const coverLines = {
   tannery_08: "under"
 };
 const rollFor = (n) =>
-  p.photos.filter((a) => (n === 0 ? a.day === 0 : a.day !== 0 && a.id !== "nest_03_look_back"));
+  p.photos.filter(
+    (a) => !a.private && (n === 0 ? a.day === 0 : a.day !== 0 && a.id !== "nest_03_look_back")
+  );
 function station(id) {
   if (id === "records") return recordPlayer();
   if (id === "album") return album();
@@ -28,7 +30,7 @@ function station(id) {
     fx("VOX_phone_clicks");
     p.flags.call = true;
     done();
-    return say("c1.21.machine clk.10 clk.11");
+    return playMoment("phone", () => say("clk.10 " + (p.flags.shared ? "half.phone" : "clk.11")));
   }
   if (id === "wall") {
     if (!p.photos.length) return;
@@ -61,31 +63,35 @@ function develop() {
   const n = p.day - 1,
     roll = rollFor(n);
   fx("darkroom_slosh");
-  show({
-    kind: "contact",
-    roll,
-    index: 0,
-    back: () => {
-      for (const a of roll) a.ready = true;
-      const finish = () => {
-        p.flags["develop" + p.day] = true;
-        done(null, "Zine desk • Right of the darkroom");
-      };
-      if (n === 0)
-        return say("c1.02.mags", () =>
-          inspect(photo("hotel_07"), "lights", () => say("lup.1 lup.2 c1.02.want", finish))
-        );
-      compare("hotel_06", "tannery_08", "Two doors. Same seal.", () => say("c1.20.dev", finish));
-    }
-  });
-}
-function compare(a, b, title, back) {
-  show({ kind: "compare", a: photo(a), b: photo(b), title, back });
+  const contact = () =>
+    show({
+      kind: "contact",
+      roll,
+      index: 0,
+      back: () => {
+        for (const a of roll) a.ready = true;
+        const finish = () => {
+          p.flags["develop" + p.day] = true;
+          done(null, "Zine desk • Right of the darkroom");
+        };
+        if (n === 0)
+          return say("c1.02.mags", () =>
+            inspect(photo("hotel_07"), "lights", () => say("lup.1 c1.02.want", finish))
+          );
+        say("c1.20.dev", finish);
+      }
+    });
+  if (!n) return revealThursday(contact);
+  contact();
 }
 function album(roll = p.photos, back = () => {}, pick = null) {
   if (!roll.length) {
     message("No photographs yet");
     return back();
+  }
+  if (roll === p.photos && seen(firstFrame)) {
+    const pair = [photo(firstFrame), photo("hotel_07")].filter(Boolean);
+    roll = [...pair, ...roll.filter((a) => !pair.includes(a))];
   }
   show({ kind: "album", roll, back, pick });
 }
@@ -169,7 +175,7 @@ function paste(id) {
   const old = p.walls.find((w) => w.id === id);
   if (old) {
     const issue = p.issues[old.issue];
-    if (old.issue === 0 && p.day >= 2) {
+    if (old.issue === 0 && p.day >= 2 && p.walls.some((w) => w.issue === 1)) {
       p.flags.answer = true;
       done();
       return show({
@@ -183,13 +189,15 @@ function paste(id) {
   }
   if (p.day === 1 && p.walls.length >= 5) return message("Save a wall for the next issue");
 
-  p.walls.push({ issue: p.issues.length - 1, id });
+  const sales = p.issues.length === 1 ? 2 : 3;
+  p.walls.push({ issue: p.issues.length - 1, id, sales });
+  p.marks += sales;
   fx("paste_brush");
   done();
   show({
     kind: "wall",
     issue: lastIssue(),
-    line: "Fresh paste • " + p.walls.length + " of 6 walls",
+    line: "A reader buys a copy.  +" + sales + " Marks.  " + p.walls.length + " of 6 walls.",
     back: () => {}
   });
 }
@@ -198,17 +206,20 @@ function teaShop() {
     if (flag("receipt")) return say("sun.stairs");
     const paid = p.marks >= 120;
     p.paid = paid;
-    return say(paid ? "sun.paid1" : "sun.short1 sun.short2", () => {
-      p.marks = Math.max(0, p.marks - 120);
-      p.flags.receipt = true;
-      fx("coins");
-      done();
-      notice(
-        "Receipt",
-        ["Rookery Row • Top floor", "120 Marks • PAID", "Your new owner", "STERLING-HOLT"],
-        () => say((paid ? "sun.bo_paid" : "sun.bo_short") + " sun.stairs")
-      );
-    });
+    return say(
+      "crowd." + lastIssue().theme + " " + (paid ? "sun.paid1" : "sun.short1 sun.short2"),
+      () => {
+        p.marks = Math.max(0, p.marks - 120);
+        p.flags.receipt = true;
+        fx("coins");
+        done();
+        notice(
+          "Receipt",
+          ["Rookery Row • Top floor", "120 Marks • PAID", "Your new owner", "STERLING-HOLT"],
+          () => say((paid ? "sun.bo_paid" : "sun.bo_short") + " sun.stairs")
+        );
+      }
+    );
   }
   if (!flag("tea")) {
     const theme = p.issues[0].theme;

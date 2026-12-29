@@ -40,7 +40,7 @@
   ],
   "rd.m3": [
     "mags",
-    "It's crumbs. How many left?",
+    "Funny. Smells of toast. How many left?",
     1
   ],
   "rd.m4": [
@@ -53,7 +53,7 @@
   ],
   "rd.p1": [
     "mags",
-    "Hold still. No, don't pose."
+    "One for the collection? Hold still."
   ],
   "rd.p2": [
     "bo",
@@ -283,19 +283,19 @@
   ],
   "then.0": [
     "mags",
-    "Look at this. Opening night. It was in the programme."
+    "Found this in a programme. Here."
   ],
   "then.1": [
     "mags",
-    "Same balcony. Stand where they stood and line up the rail."
+    "Look where the rail meets the pillar."
   ],
   "then.2": [
     "bo",
-    "The lights are on. …There are people dancing."
+    "Oh. There were people dancing."
   ],
   "then.3": [
     "mags",
-    "There always were. You just need something to look through."
+    "Room for two more?"
   ],
   "roll.1": [
     "mags",
@@ -425,21 +425,20 @@
   ],
   "mag.1": [
     "bo",
-    "Hold still."
+    "Your turn. One for Thursday."
   ],
   "mag.2": [
     "mags",
-    "I was looking at something.",
+    "Wait. Is that…",
     3
   ],
   "mag.3": [
     "mags",
-    "…Never mind. Go on. Take it.",
-    3
+    "Sorry, love. Go on."
   ],
   "mag.4": [
     "mags",
-    "Well, that's one spare gone. Have a look round. The stairs are past Chief, on the left."
+    "Put us next to each other when you get them back."
   ],
   "pro.07.cold": [
     "mags",
@@ -477,16 +476,16 @@
     2
   ],
   "pro.07.seal": [
-    "mags",
-    "That's the Accord seal. Remember the promise in our schoolbooks? Nobody eats anybody. Why put it on a bolt?"
+    "bo",
+    "The Accord. We had that seal on our school books."
   ],
   "pro.07.mark": [
     "mags",
-    "Pass me the chalk. Three toes and a heel. You see that anywhere, you'll know I got there first."
+    "Lend me your chalk. Three toes and a heel. Now you'll know if I got here first."
   ],
   "pro.07.shoot": [
     "mags",
-    "Get the seal and my mark in the same picture."
+    "Get them both in the picture."
   ],
   "pro.08.engines": [
     "mags",
@@ -521,7 +520,7 @@
   ],
   "pro.08.go": [
     "mags",
-    "Chief's asleep by the stairs. I'm going back for him. Keep the film dry. See you at Ma's."
+    "Chief's still asleep. I'll get him out. Meet you at Ma's. Save me a seat."
   ],
   "run.kept": [
     "bo",
@@ -538,25 +537,20 @@
   ],
   "pro.09.van": [
     "bo",
-    "Sterling-Holt. That's the name on the demolition notice. What's their van doing here already?"
+    "Those lights down there…"
   ],
   "c1.02.mags": [
     "bo",
-    "There you are. Looking at something.",
-    3
+    "And here's yours."
   ],
   "lup.1": [
     "bo",
-    "Two headlights in the glass. That's what she was looking at."
-  ],
-  "lup.2": [
-    "bo",
-    "She saw the van before I heard the engines. Why didn't she tell me?",
+    "She was looking straight at them.",
     3
   ],
   "c1.02.want": [
     "bo",
-    "Pick three for the paper. If I put a copy in Ma's window, Mags will be round to tell me what's wrong with it."
+    "I'll print three for Ma's window. Mags always comes in to tell me which one I should've picked."
   ],
   "c1.02.leave": [
     "bo",
@@ -603,7 +597,7 @@
   ],
   "c1.03.gift": [
     "ma",
-    "Two rice cakes. One's hers. If she's not back by tonight, it's yours."
+    "Two rice cakes. One's hers. Keep it wrapped."
   ],
   "c1.03.window": [
     "ma",
@@ -666,8 +660,7 @@
   ],
   "c1.04.logo": [
     "pip",
-    "Sterling-Holt. They bought the Perch. Last month they bought Halvorsen's tannery, too.",
-    2
+    "See the gold lettering? Same van was parked at Halvorsen's all week."
   ],
   "c1.04.cam1": [
     "pip",
@@ -683,7 +676,7 @@
   ],
   "c1.04.brief": [
     "pip",
-    "Try the tannery. Get the vats, the sale letter and whatever's underneath. If Mags has been there, look for her chalk."
+    "Try the tannery. Old dye vats, a bill of sale, and a rumour about a cellar. Sounds like your next issue."
   ],
   "op.06.skip": [
     "pip",
@@ -740,14 +733,6 @@
     "bo",
     "Loud, isn't it. Nobody's hearing me over that."
   ],
-  "clk.8": [
-    "–",
-    "Two small clicks, into the dark."
-  ],
-  "clk.9": [
-    "bo",
-    "…Just the water."
-  ],
   "out.way": [
     "bo",
     "Boots at the way I came in. I'll have to leave by another gate."
@@ -775,11 +760,11 @@
   ],
   "c1.20.dev": [
     "bo",
-    "Two doors. Same seal. Time for another issue."
+    "If I put this on the front, someone might tell me what it opens."
   ],
   "lup.3": [
     "bo",
-    "Scratches round the bolt. New ones. Somebody's already tried it."
+    "Fresh scratches. The chalk's still on the bolt."
   ],
   "lup.4": [
     "bo",
@@ -787,19 +772,19 @@
   ],
   "zine.1.cov_was": [
     "bo",
-    "The tannery on the front. Let them miss it first. Then let them get angry."
+    "All six colours. Maybe the people who mixed them are still around."
   ],
   "zine.1.cov_wants": [
     "bo",
-    "Their name on the front. They put it on the gate. Seems fair."
+    "They put their name on the gate. I'll put it on the cover."
   ],
   "zine.1.cov_under": [
     "bo",
-    "The door on the front. If you know what it is, you know where I live."
+    "If you've got a door like ours, leave a light by it tonight."
   ],
   "zine.1.string": [
     "bo",
-    "The two doors line up along the canal. Follow the water. All right, Mags."
+    "The canal goes right past both of them."
   ],
   "ans.ball": [
     "page",
@@ -871,15 +856,15 @@
   ],
   "c1.21.was": [
     "bo",
-    "Someone's left a blue glove on the step. It fits with the one in the picture."
+    "Six colours on the wall outside. All the old dye crew's colours."
   ],
   "c1.21.wants": [
     "bo",
-    "Somebody's drawn a moustache on the Sterling-Holt poster. It's a start."
+    "Someone's gone down the whole Row crossing out the sale signs."
   ],
   "c1.21.under": [
     "bo",
-    "Four people have told Ma they've seen a door like that. Four."
+    "Little lights by the doorways. Every one of them has a chalk mark."
   ],
   "wall.1": [
     "bo",
@@ -973,8 +958,7 @@
   ],
   "let.wall": [
     "bo",
-    "That's the print I just hung. They can see right into my room.",
-    3
+    "I only hung that up last night."
   ],
   "let.photo2": [
     "bo",
@@ -1008,7 +992,7 @@
   ],
   "pro.08.ask": [
     "mags",
-    "Go on. I'll take the stairs."
+    "Give me a second."
   ],
   "bell.key": [
     "bo",
@@ -1033,7 +1017,7 @@
   ],
   "vat.need": [
     "bo",
-    "I need to know what used to be here. That picture under the mug in the office might help."
+    "I saw an old print tucked under a mug in the office."
   ],
   "family.caption": [
     "bo",
@@ -1041,7 +1025,7 @@
   ],
   "family.turn": [
     "bo",
-    "Same vats. If I stand on the middle walkway I can line this up."
+    "I can get this angle from the walkway."
   ],
   "office.letter": [
     "bo",
@@ -1065,12 +1049,8 @@
   ],
   "pump.mark": [
     "bo",
-    "Three toes and a heel. And under it, in her writing… “They're digging. Follow the water.”",
+    "I know that handwriting.",
     3
-  ],
-  "proof.compare": [
-    "bo",
-    "The hotel and the tannery. Same buyer. Same seal. Mags got here before me."
   ],
   "ans.mags": [
     "bo",
@@ -1078,12 +1058,108 @@
   ],
   "let.mine": [
     "bo",
-    "“Something of ours.” They mean the camera.",
-    3
+    "The camera?",
+    2
   ],
   "desk.reveal": [
     "bo",
-    "They'll buy a roofless hotel and a dead tannery. They don't care what condition they're in. What do they want?",
+    "They didn't even send anyone to check the roof."
+  ],
+  "pose.0": [
+    "bo",
+    "Look at Mags."
+  ],
+  "pose.1": [
+    "bo",
+    "Try not to laugh."
+  ],
+  "pose.2": [
+    "bo",
+    "Hide behind Mrs Pell's seeds."
+  ],
+  "pose.after0": [
+    "mags",
+    "There you are.",
+    1
+  ],
+  "pose.after1": [
+    "mags",
+    "Got you. Both eyes shut.",
+    1
+  ],
+  "pose.after2": [
+    "mags",
+    "Lovely. I'll send Mrs Pell a print of her parcel.",
+    1
+  ],
+  "half.offer": [
+    "mags",
+    "Give me half. I'll let you have the bigger one.",
+    1
+  ],
+  "half.big": [
+    "bo",
+    "Give her the bigger half."
+  ],
+  "half.small": [
+    "bo",
+    "Measure both halves very carefully."
+  ],
+  "half.0": [
+    "mags",
+    "Bo. That's practically the whole biscuit.",
+    1
+  ],
+  "half.1": [
+    "mags",
+    "You've been carrying a ruler this whole time?",
+    1
+  ],
+  "half.last": [
+    "bo",
+    "You get the next one. Same time Thursday."
+  ],
+  "half.phone": [
+    "bo",
+    "It's your turn to bring the biscuit.",
+    3
+  ],
+  "dance.1": [
+    "mags",
+    "Put your feet on mine."
+  ],
+  "dance.2": [
+    "bo",
+    "Last time you said that we fell in the canal.",
     2
+  ],
+  "dance.3": [
+    "mags",
+    "Well, I know the third step now.",
+    1
+  ],
+  "thurs.crumb": [
+    "bo",
+    "…It was crumbs.",
+    1
+  ],
+  "seal.reply": [
+    "mags",
+    "“Nobody eats anybody.” Strange thing to put on a lock.",
+    3
+  ],
+  "crowd.was": [
+    "ma",
+    "The old dye crew took every table this morning. Half of them haven't spoken in years.",
+    1
+  ],
+  "crowd.wants": [
+    "ma",
+    "See the crosses on the sale signs? The tenants have a meeting here at six.",
+    1
+  ],
+  "crowd.under": [
+    "ma",
+    "Every door with a chalk mark has someone watching it tonight. My shift starts at nine."
   ]
 }

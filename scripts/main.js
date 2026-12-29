@@ -18,6 +18,16 @@ function activate(index = menu?.index) {
     row[1]();
     return;
   }
+  if (
+    w.kind === "moment" &&
+    w.scene === "develop" &&
+    !w.finished &&
+    elapsedScene() < 2.35 &&
+    !prefs.flashSafe
+  ) {
+    w.finished = true;
+    return;
+  }
   if (w.kind === "lens") return magnify();
   if (w.kind === "desk") {
     w.index = index;
@@ -47,12 +57,15 @@ function press(k) {
       ["arrowup", "arrowdown", "arrowleft", "arrowright", "a", "s", "w", "d"].includes(k)
     )
       return;
-    if (k === "t" && menu.kind === "album") {
+    if (k === "p" && menu.kind === "album" && !menu.pick && menu.roll[menu.index]?.private)
+      return downloadPortrait();
+    if (k === "t" && menu.kind === "album" && menu.roll[menu.index].then) {
       menu.then = !menu.then;
       return;
     }
     if (k === "p" && menu.kind === "desk") return finishDesk();
     if (k === "p" && menu.kind === "bedroom") return activate(0);
+    if (menu.kind === "moment" && k === "escape") return activate();
     if (k === "escape" && menu.kind === "title") return;
     if (k === "escape" || (k === "tab" && menu.kind === "journal")) back();
     else if (k === "p" && menu.kind === "spread") downloadIssue();
@@ -86,6 +99,10 @@ function press(k) {
   if (k === "x") return follow();
   if (k === "escape") return pause();
   if (k === "tab" || k === "j") return journal();
+  if (k === "v") {
+    cleanView = !cleanView;
+    return;
+  }
   if (k === "g") {
     prefs.trail = !prefs.trail;
     write(prefKey, prefs);

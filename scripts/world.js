@@ -71,7 +71,7 @@ function cameraFollow(dt, snap = false) {
   const look = peek || p.face,
     lead = peek ? TUNE("camera.peek_max_tiles") : TUNE("camera.lookahead_tiles");
   let x = p.x * T + 8 + look.x * lead * T,
-    y = p.y * T - 8 + look.y * lead * T;
+    y = p.y * T - 14 + look.y * lead * T * 0.48;
 
   if (!aim && !peek && !go) {
     if (street()) {
@@ -88,7 +88,10 @@ function cameraFollow(dt, snap = false) {
       y = 92;
     } else {
       x = clamp(x, 114, m.size_tiles[0] * T - 114);
-      y = clamp(y, 53, m.size_tiles[1] * T - 65);
+      y = clamp(y, 18, m.size_tiles[1] * T - 66);
+      if (m.id === "hotel.lobby" && p.y > 19) y -= 7;
+      if (m.id === "hotel.upper" && flag("demo") && p.x < 26)
+        y += clamp(17 + (p.y - 21) * 5, 12, 38);
     }
   }
   if (go) {
@@ -263,6 +266,10 @@ function update(dt) {
   if (menu?.kind === "lens") {
     let v = motion();
     if (v.x || v.y) locate(menu.lx + dt * v.x * 110, menu.ly + dt * v.y * 110);
+  }
+  if (menu?.kind === "moment") {
+    cueMoment();
+    return;
   }
   if (!p || menu) return;
   if (go) {

@@ -149,11 +149,11 @@ function interactive() {
     if (!p.day) return [place(p.stage)];
     let all = ["ma", "home", "pip", "phone", "stall"].map(place);
     if (p.day === 1 && flag("brief") && !flag("returned")) all.push(place("east"));
-    if (booked() && (flag("tea") || p.day === 2))
+    if ((booked() && (flag("tea") || p.day === 2)) || p.day === 3)
       for (const w of walls) {
         const n = +w.id.slice(4);
         if (p.walls.some((a) => a.id === n)) all.push({ ...w, label: "Read the wall" });
-        else all.push(w);
+        else if (p.day !== 3) all.push(w);
       }
     return all;
   }
@@ -337,12 +337,10 @@ function streetAction(o) {
     case "stall":
       if (p.day) return ask("stall");
       return reply("op.01", "op.01.stall", () => {
+        p.pendingPose = true;
         pay(3, "pell");
         companion = { x: 36, y: 15, face: point(1, 0) };
-        say("rd.m1 rd.m2 rd.m3 rd.m4 rd.m5 rd.p1 rd.p2 rd.p3", () => {
-          fx("Photo");
-          message("West • Look for the fire escape");
-        });
+        say("rd.m1 rd.m2 rd.m3 rd.m4 rd.m5 rd.p1 rd.p2", takeThursday);
       });
     case "pell":
       return flag("pellHint")
@@ -412,7 +410,7 @@ function deliverPell() {
     p.flags.ladder = false;
     p.marks += 2;
     fx("coins");
-    done("pip", "+2 Marks • One delivery left");
+    shareBiscuit();
   });
 }
 function bedroom(id) {
@@ -444,6 +442,20 @@ function storyCheck() {
       fn();
     }
   };
+  if (
+    m.id === "hotel.ballroom" &&
+    seen("hotel_01") &&
+    !flag("dance") &&
+    !p.preview &&
+    dist(p, point(25, 21)) < 3
+  ) {
+    return once("dance", () =>
+      say("dance.1 dance.2 dance.3", () => {
+        fx("VOX_mags_clicks_near");
+        playMoment("waltz", () => message("This time we stayed dry."), 3.25);
+      })
+    );
+  }
   if (m.id === "hotel.lobby") {
     if (p.y < 18 && p.x < 32 && !flag("clicks"))
       return once("clicks", () =>
@@ -474,12 +486,12 @@ function storyCheck() {
   )
     once("alone", () => {
       fx("VOX_bo_clicks");
-      say("clk.8 clk.9 pump.mark");
+      playMoment("quiet", () => say("pump.mark"));
     });
 }
 function doorScene() {
   reply("pro.07", "pro.07.see", () =>
-    say("pro.07.seal pro.07.mark pro.07.shoot", () => {
+    say("pro.07.seal seal.reply pro.07.mark pro.07.shoot", () => {
       p.flags.mark = true;
       done();
     })
@@ -487,14 +499,22 @@ function doorScene() {
 }
 function demolition() {
   p.flags.demo = true;
-  companion = null;
   p.sneak = false;
   shake = 0.35;
   fx("plaster_fall");
   done();
   say("pro.08.engines", () =>
     reply("pro.08", "pro.08.ask", () =>
-      say("pro.08.go", () => message("Run southeast • Lift cables"))
+      say("pro.08.go", () =>
+        playMoment(
+          "goodbye",
+          () => {
+            companion = null;
+            message("Run southeast • Lift cables");
+          },
+          2.35
+        )
+      )
     )
   );
 }

@@ -46,7 +46,7 @@ async function test() {
         "boot().catch",
         () =>
           tests +
-          "\nwindow.scenes={};window.playtest=collect=>playtest(k=>{if(collect)window.scenes[k]=canvas.toDataURL()});window.testMusic=testMusic;boot().catch"
+          "\nwindow.scenes={};window.playtest=collect=>playtest(k=>{if(collect)window.scenes[k]=canvas.toDataURL()});window.testMusic=testMusic;window.openAlbum=()=>{album();render()};boot().catch"
       );
     await page.route("**/*.html", (a) => a.fulfill({ body: src, contentType: "text/html" }));
     await page.reload();
@@ -70,6 +70,20 @@ async function test() {
     if (!png.suggestedFilename().endsWith(".png") || fs.statSync(await png.path()).size < 1000)
       throw Error("PNG export failed");
     if (process.env.PREVIEW) await png.saveAs(process.env.PREVIEW);
+    await page.evaluate(() => window.openAlbum());
+    const portrait = page.waitForEvent("download", { timeout: 4000 });
+    await page.keyboard.press("p");
+    const copy = await portrait,
+      data = fs.readFileSync(await copy.path());
+    if (
+      copy.suggestedFilename() !== "Thursday - Photo by Mags.png" ||
+      data.readUInt32BE(16) !== 1280 ||
+      data.readUInt32BE(20) !== 720
+    )
+      throw Error("Bad Thursday PNG");
+    if (process.env.PREVIEW)
+      await copy.saveAs(path.join(path.dirname(process.env.PREVIEW), "thursday-proof.png"));
+    console.log("Both the newspaper and Thursday PNG downloaded");
     await page.reload();
     await page.waitForFunction(() => document.querySelector("#loading").hidden);
     await page.keyboard.press("ArrowDown");

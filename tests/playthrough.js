@@ -28,7 +28,20 @@ function playtest(snap = () => {}) {
       render();
       const kind = menu.kind;
       if (kind === "encounter" || kind === "talk") activate(0);
-      else if (
+      else if (kind === "moment") {
+        // Move past the previous shutter flash when skipping dialogue in the same tick.
+        t += 0.25;
+        menu.since =
+          t - (["click", "share", "handoff", "goodbye"].includes(menu.scene) ? 0.63 : 2.6);
+        if (menu.scene === "waltz") {
+          for (let i = 0; i < 6; i++) {
+            menu.since = t - (0.36 + i * 0.435);
+            capture("beat" + i);
+          }
+        }
+        if (!p.preview) capture(menu.scene);
+        activate();
+      } else if (
         ["still", "chapter", "compare", "notice", "letter", "wall", "spread", "contact"].includes(
           kind
         )
@@ -79,7 +92,12 @@ function playtest(snap = () => {}) {
     if (wait) {
       updateAim(0.5);
       capture("first");
-      updateAim(wait - 0.5);
+      if (id === "hotel_01") {
+        updateAim(6.4);
+        check(entranceStep(aim) !== null, "Mags walk in");
+        capture("entering");
+        updateAim(wait - 6.9);
+      } else updateAim(wait - 0.5);
     }
     capture(id);
     press("enter");
@@ -99,6 +117,16 @@ function playtest(snap = () => {}) {
   }
   function issue(n) {
     visit("film");
+    if (n === 0) {
+      check(moment() === "develop" && p.photos[0].private, "Thursday print not first");
+      activate();
+      check(moment() === "develop", "Print skipped");
+      capture("thursday");
+      activate();
+      activate();
+      check(menu.kind === "contact", "Missing contact sheet");
+      check(!rollFor(0).some((a) => a.private), "Personal print in the paper");
+    }
     capture("film" + n);
     skip();
     visit("desk");
@@ -132,9 +160,27 @@ function playtest(snap = () => {}) {
   capture("intro");
   skip();
   capture("row");
+  press("v");
+  check(cleanView, "Clean view");
+  capture("street");
+  press("v");
   visit("stall");
   capture("stall");
+  activate(0);
+  activate();
+  check(saved.pendingPose && saved.marks === 7, "Delivery save ahead of portrait");
   skip();
+  const completed = structuredClone(saved);
+  saved.pendingPose = true;
+  delete saved.pose;
+  delete saved.flags.thursday;
+  resume();
+  check(menu.options.length === 3, "Interrupted portrait did not resume");
+  activate(1);
+  skip();
+  check(p.marks === 7 && p.pose === 1 && !saved.pendingPose, "Interrupted portrait payment");
+  saved = completed;
+  resume();
   visit("pell");
   capture("pell");
   skip();
@@ -146,7 +192,10 @@ function playtest(snap = () => {}) {
   skip();
   visit("ma");
   skip();
-  check(p.marks === 12 && p.stage === "west", "The rent");
+  check(
+    p.marks === 12 && p.stage === "west" && flag("shared") && flag("thursday"),
+    "First Thursday"
+  );
   pass("west", "hotel.lobby");
   capture("lobby");
   visit(point(18, 17));
@@ -207,6 +256,10 @@ function playtest(snap = () => {}) {
   check(isHome() && p.photos.length === 9, "Hotel escape");
   capture("friday");
   issue(0);
+  album();
+  check(menu.roll[0].id === firstFrame && menu.roll[1].id === "hotel_07", "Photo pairing");
+  capture("keepsake");
+  back();
   pass("n.door", "rookery_row");
   visit("ma");
   skip();
@@ -238,6 +291,10 @@ function playtest(snap = () => {}) {
   pass("y.staff", "tannery.vathall");
   pass("v.stairs_up", "tannery.catwalks");
   capture("cats");
+  const posted = p.marks;
+  paste(4);
+  skip();
+  check(p.marks === posted, "Wall paid twice");
   visit("family");
   skip();
   pic(34, 24, "tannery_07");
@@ -262,10 +319,11 @@ function playtest(snap = () => {}) {
   pass("home", "nest_loft");
   visit("wall");
   skip();
-  activate(1);
+  activate(0);
   visit("phone");
   skip();
-  check(p.hung === "hotel_07" && flag("call"), "Personal wall");
+  check(p.hung === firstFrame && flag("call"), "Personal wall");
+  capture("paired");
   visit("rest");
   skip();
   capture("sunday");
@@ -341,10 +399,42 @@ function playtest(snap = () => {}) {
     render();
     mapScreen();
   }
+  p = structuredClone(final);
+  p.preview = true;
+  delete p.flash;
+  enter("rookery_row", walls[p.walls[0].id].x, 15, true);
+  close();
   for (const [id, theme] of Object.entries(coverLines)) {
-    if (id.startsWith("hotel")) check(script("ans." + theme), "Missing cover reply");
-    else check(script("let." + theme), "Missing letter");
+    if (id.startsWith("hotel")) {
+      check(script("ans." + theme) && reactionKinds[theme], "Missing cover reply " + id);
+      p.issues[0].theme = theme;
+    } else {
+      check(script("let." + theme), "Missing letter");
+      p.issues[1].theme = theme;
+    }
+    capture("reaction_" + theme);
   }
+  // Simulate v0.2 and the three variations in a preview. Leave the real save alone.
+  p.photos = p.photos.filter((a) => !a.private);
+  delete p.pose;
+  recoverPrint();
+  recoverPrint();
+  check(
+    p.photos[0].pic === firstFrame + "_0" && p.photos.filter((a) => a.private).length === 1,
+    "Migrating album"
+  );
+  for (let i = 0; i < 3; i++) {
+    takeThursday();
+    activate(i);
+    skip();
+    p = JSON.parse(JSON.stringify(p));
+    recoverPrint();
+    check(p.pose === i && photo(firstFrame).pic === firstFrame + "_" + i, "Pose recovery");
+    album();
+    capture("pose" + i);
+    back();
+  }
+  results.push("Three Thursday poses, photo pairing, legacy album and single wall payment");
   results.push("Both hotel entrances, all maps and cover replies");
   title();
   newGame(true);
@@ -358,6 +448,14 @@ function playtest(snap = () => {}) {
     photo("hotel_01").pic === "hotel_01" && saved === safe,
     "Preview overwrote save or missed early frame"
   );
+  newGame(true);
+  skip();
+  press("p");
+  updateAim(6.9);
+  shoot();
+  const frozen = structuredClone(photo("hotel_01"));
+  check(frozen.person && frozen.step != null && saved === safe, "Mid-step photograph");
+  drawPrint(frozen, 0, 0, 320, 180);
   resume();
   check(p.finished, "Resume epilogue");
   spread(p.issues[0], title);

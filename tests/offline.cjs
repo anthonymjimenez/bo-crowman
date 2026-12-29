@@ -6,7 +6,7 @@ const source = file.split("<script>")[1].split("boot().catch")[0];
 const tests = fs.readFileSync(path.join(__dirname, "playthrough.js"), "utf8");
 const noop = () => {};
 const noopCtx = new Proxy({}, { get: (t, k) => t[k] || noop });
-noopCtx.createRadialGradient = () => ({ addColorStop: noop });
+noopCtx.createLinearGradient = noopCtx.createRadialGradient = () => ({ addColorStop: noop });
 const canvas = {
   getContext: () => noopCtx,
   toDataURL: () => "data:image/jpeg;base64," + "x".repeat(201)

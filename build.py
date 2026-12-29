@@ -5,7 +5,7 @@ import csv
 import base64
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 root = Path(__file__).resolve().parent
 art = root / "art"
 def uri(path, mime="image/png"):
@@ -62,7 +62,7 @@ def pack():
     assert set(clips) == used, used.difference(clips)
     tables["clips"] = clips
     data = json.dumps(tables, separators=(",",":")).replace("<", r"\u003c")
-    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","interface","main"]
+    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","scenery","thursday","interface","main"]
     src = "\n".join((root / "scripts" / (name+".js")).read_text() for name in modules)
     html = (root / "shell.html").read_text().replace("@@ICON@@",images["icon_32"])
     html = html.replace("@@SRC@@",src).replace("@@DATA@@",data)

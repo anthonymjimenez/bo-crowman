@@ -70,7 +70,12 @@ function updateMusic() {
   const name = scoreName();
   if ((prefs.music || sound.wanted) && name !== sound.wanted) cueRecord(name);
   const quiet = aim || (menu && menu.kind !== "title" && !menu.listening);
-  const silence = (p && (t - p.flash < 0.27 || p.stage === "ending")) || aim?.match;
+  const silence =
+    (p &&
+      (t - p.flash < 0.27 ||
+        p.stage === "ending" ||
+        ["quiet", "develop", "phone", "goodbye"].includes(moment()))) ||
+    aim?.match;
   const level =
     (silence ? 0 : prefs.music / 230) * (quiet ? 10 ** (TUNE("audio.duck_db") / 20) : 1);
   if (level !== sound.level) {

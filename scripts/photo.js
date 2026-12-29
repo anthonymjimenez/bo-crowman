@@ -90,6 +90,11 @@ function raiseCamera(fixed) {
   }
   start();
 }
+// The photographer can freeze any step between the doorway and the final pose.
+function entranceStep(a) {
+  if (a.id !== "hotel_01" || a.timer < 5.8 || a.timer >= 8) return null;
+  return Math.floor((a.timer - 5.8) * 12);
+}
 function selectedPic(a) {
   if (a.id === "hotel_01" && a.timer >= 8) return "hotel_01_mags";
   if (a.id === "lane_01_tomas" && a.timer < 2.5) return "lane_01_tomas_stiff";
@@ -171,6 +176,7 @@ function finishMatch() {
   keys.clear();
   fx("Photo");
   p.flash = t;
+  p.cameraDown = t + 0.58;
   if (a.id === "nest_03_look_back") return lastShot();
   photo(a.id).then = matches[a.id][1];
   if (a.id === "tannery_01") {
@@ -203,6 +209,7 @@ function shoot() {
   const person =
     people.includes(id) ||
     pic === "hotel_01_mags" ||
+    entranceStep(a) != null ||
     ["hotel_07", "hotel_12", "tannery_04", "tannery_06", "tannery_09"].includes(id);
   const score =
     1 +
@@ -213,6 +220,7 @@ function shoot() {
   p.photos.push({
     id,
     pic,
+    step: entranceStep(a),
     dx: r(a.dx),
     dy: r(a.dy),
     flash: a.flash,
@@ -227,6 +235,7 @@ function shoot() {
   keys.clear();
   event("Photo", id);
   p.flash = t;
+  p.cameraDown = t + 0.48;
   if (a.flash) noise(p, 9, true);
   else if (!flag("socks")) noise(p, 2);
   if (id === "hotel_01") {
@@ -252,7 +261,7 @@ function shoot() {
     fx("shift_bell");
     p.flags.shift = true;
     done();
-    return inspect(photo(id), "bolt", () => say("lup.3 proof.compare out.way"));
+    return inspect(photo(id), "bolt", () => playMoment("doors", () => say("lup.3 out.way")));
   }
   done(null, caption[id] + " • " + score + " stars");
   if (id === "hotel_09") return message("Sterling-Holt • West edge, then Space");
@@ -290,6 +299,35 @@ function drawPrint(a, x, y, w, h, then = false) {
     w,
     h
   );
+  if (!then && a.id === "hotel_01" && a.step != null) {
+    g.save();
+    g.translate(r(x), r(y));
+    g.scale(w / 320, h / 180);
+    const progress = a.step / 26,
+      xx = r(mix(302, 192, progress)),
+      yy = r(mix(148, 158, progress));
+    oval(xx, yy, 16, 2, "#180d2a9e");
+    const frame = Math.floor(a.step * 0.6) % (images.mags_walk.width / 48);
+    actor("mags_walk", xx, yy, point(-1, 0), 0, frame);
+    g.restore();
+  }
+  if (a.id === "hotel_07") {
+    const [cx, cy] = clueCentre(a, "lights");
+    const scale = w / 320;
+    for (const side of [-1, 1]) {
+      const xx = x + (cx + side * 7) * scale,
+        yy = y + (cy * h) / 180;
+      glow(xx, yy, Math.max(3, 8 * scale), gold, 0.53);
+      block(
+        xx - scale,
+        yy - Math.max(1, scale),
+        Math.max(1, r(scale * 3)),
+        Math.max(1, r(scale * 2)),
+        gold
+      );
+      if (scale >= 0.6) block(xx, yy, Math.max(1, r(scale)), Math.max(1, r(scale)), cream);
+    }
+  }
   if (a.flash) block(x, y, w, h, "#ffe5ac1c");
 }
 const clues = {
@@ -298,19 +336,28 @@ const clues = {
   plan: [231, 124, "On the office desk"],
   pass: [135, 102, "Check the dashboard"]
 };
+function clueCentre(a, clue) {
+  const [cx, cy, name] = clues[clue];
+  if (!a.dx && !a.dy) return [cx, cy, name];
+  return [
+    r(((cx - 14 + (a.dx || 0)) * 320) / 292),
+    r(((cy - 7.84 + (a.dy || 0)) * 320) / 292),
+    name
+  ];
+}
 function inspect(a, clue, next) {
   show({ kind: "lens", a, clue, lx: 73, ly: 88, next });
 }
 function locate(x, y) {
   const w = menu,
-    [tx, ty] = clues[w.clue];
+    [tx, ty] = clueCentre(w.a, w.clue);
   w.lx = clamp(x, 10, 310);
   w.ly = clamp(y, 10, 170);
   w.found = Math.hypot(w.lx - tx, w.ly - ty) < (prefs.assistance ? 52 : 30);
 }
 function magnify() {
   if (!menu.found) {
-    locate(...clues[menu.clue]);
+    locate(...clueCentre(menu.a, menu.clue));
     fx("camera_zoom");
     return;
   }

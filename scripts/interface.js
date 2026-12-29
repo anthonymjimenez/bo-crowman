@@ -82,7 +82,8 @@ function show(w) {
   walk = [];
   buttons = [];
   toast = null;
-  menu = { index: 0, ...w };
+  menu = { index: 0, since: t, ...w };
+  if (p) p.moving = false;
 }
 function close() {
   menu = null;
@@ -126,6 +127,7 @@ function notice(title, lines, back) {
   show({ kind: "notice", title, lines, back });
 }
 function title() {
+  cleanView = false;
   p = null;
   m = null;
   aim = null;
@@ -177,7 +179,7 @@ function help() {
     title: "Field guide",
     lines: [
       "Walk with arrows or WASD. E to talk or use an object.",
-      "Follow gold dots. X walks the trail. G shows or hides it.",
+      "X follows the trail. G hides it. V hides the HUD.",
       "Space hops gaps. Hold Shift to run. C toggles sneak.",
       "L lights your torch. F throws a pebble. Q calls out.",
       "Find a star. P lifts the camera. Tab switches subjects.",
@@ -423,10 +425,15 @@ function shade(alpha = "#09051baa") {
 function talkScreen() {
   const w = menu,
     choice = w.options.length > 1,
-    y = choice ? 92 : 132;
+    y = (choice ? 92 : 132) + (prefs.flashSafe ? 0 : r(Math.max(0, 3 - elapsedScene() * 24)));
   const name = names[w.who] || w.who;
   const art = images["portrait_" + w.who] ? w.who : "bo";
-  port(art, 10, y - 4 - (choice ? 4 : 0), Math.min(4, w.pose));
+  const blink = (elapsedScene() + 0.83) % 3.1;
+  const frame =
+    !prefs.flashSafe && ["bo", "mags"].includes(art) && !w.pose && blink < 0.11
+      ? 3
+      : Math.min(4, w.pose);
+  port(art, 10, y - 4 - (choice ? 4 : 0), frame);
   sprite(choice ? "sheet_choice" : "sheet_talk", 63, y);
   block(67, y - 6, measure(name, 1) + 12, 11, ink);
   textAt(name, 72, y - 4, gold, 1);
@@ -453,51 +460,72 @@ function optionScreen() {
     hit(278, 0, 42, 30, back);
   }
 }
+let cleanView = false;
 function hud() {
-  if (!p || go) return;
+  if (!p || go || cleanView) return;
   const q = nearby()[0],
-    a = candidates()[0],
+    a = flag("camera") && candidates()[0],
     goal = focus?.text;
-  const main = p.hidden
-    ? "E • Leave cover"
-    : q
-      ? "E • " + label(q)
-      : a
-        ? "P • " + caption[a.id]
-        : goal;
+  const photoReady =
+    a &&
+    !p.hidden &&
+    (!q || (goal?.startsWith("P •") && dist(focus, a) < 3)) &&
+    (seen("hotel_01") || a.id === "hotel_01");
+  const action = p.hidden
+    ? "Leave cover"
+    : photoReady
+      ? caption[a.id]
+      : q
+        ? label(q)
+        : goal?.replace(/^P • /, "");
   const tip = toast?.end > t ? toast.text : null;
-  if (main) {
-    strip(main);
-    hit(20, 162, 300, 18, () => (p.hidden || q ? interact() : a ? raiseCamera() : follow()));
-    if (tip && tip !== goal && tip !== main) tag(tip, 160, 143, gold);
-    else if (
-      (q || a) &&
-      goal &&
-      main !== goal &&
-      (!q || dist(q, focus) > 1.9) &&
-      (!a || dist(a, focus) > 3)
-    ) {
-      tag(goal, 160, 143, gold);
-      hit(0, 141, 320, 19, follow);
-    } else if (!a && !q && route.length > 2) {
-      tag("X  Walk", 290, 143, mint);
-      hit(263, 140, 55, 20, follow);
+  // One tab for the interaction, plus a walking shortcut when the goal is elsewhere.
+  if (action) {
+    const key = photoReady ? "P" : q || p.hidden ? "E" : "X",
+      color = key === "X" ? gold : mint;
+    const canWalk =
+      key !== "X" && !p.hidden && goal && route.length > 3 && dist(focus, photoReady ? a : q) > 2.5;
+    const width = measure(action) + 28 + (canWalk ? 23 : 0),
+      x = r((320 - width) / 2);
+    block(x - 1, 161, width + 2, 16, "#09041de6");
+    block(x + 2, 163, 14, 11, color);
+    textAt(key, x + 9, 165, ink, 0, "center");
+    textAt(action, x + 20, 165, cream);
+    hit(x - 5, 157, width + 10 - (canWalk ? 23 : 0), 23, () =>
+      photoReady ? raiseCamera() : q || p.hidden ? interact() : follow()
+    );
+    if (canWalk) {
+      block(x + width - 21, 163, 1, 11, "#695778");
+      textAt("X", x + width - 10, 165, gold, 0, "center");
+      hit(x + width - 21, 157, 31, 23, follow);
     }
   }
-  if (aim) return;
-  if (p.day && m.spot === "hubs") {
-    const s = flag("receipt") ? "RENT PAID" : p.marks + " / 120";
-    block(219, 4, 96, 14, paper);
-    textAt("RENT", 224, 7, "#bc2950", 1);
-    textAt(s, 310, 8, ink, 0, "right");
-  } else if (flag("camera")) tag(!p.day && !p.film ? "Reserve" : p.film + " left", 290, 5, gold);
-  else tag("Thursday • " + p.marks + " Marks", 56, 5, paper);
-  if (guards.length || p.sneak || p.stamina < 90 || p.nerve < 95) {
-    block(5, 5, 87, 23, ink);
-    textAt(p.sneak && !p.sprint ? "QUIET" : "NERVE", 10, 8, p.sneak ? mint : paper);
-    bar(44, 10, 42, p.nerve / 100, mint);
-    textAt("WINGS", 10, 18, cream);
-    bar(44, 20, 42, p.stamina / TUNE("stamina.max"), gold);
+  if (tip && tip !== action) tag(tip, 160, action ? 146 : 162, gold);
+  const funds = p.day && m.spot === "hubs";
+  const counter = funds
+    ? flag("receipt")
+      ? "RENT PAID"
+      : "RENT  " + p.marks + " / 120"
+    : flag("camera")
+      ? p.film
+        ? "FILM  " + p.film
+        : "RESERVE"
+      : "THU  " + p.marks + " M";
+  const wid = measure(counter) + 11;
+  block(315 - wid, 5, wid, 12, "#100825db");
+  block(315 - wid, 5, 2, 12, funds ? pink : gold);
+  textAt(counter, 311, 8, paper, 0, "right");
+  if (
+    p.sneak ||
+    p.stamina < 90 ||
+    p.nerve < 95 ||
+    guards.some((a) => !a.dismissed && !a.sleeping && (a.alert > 0 || dist(a, p) < 9))
+  ) {
+    block(5, 5, 84, 19, "#100825e8");
+    textAt(p.sneak && !p.sprint ? "QUIET" : "NERVE", 9, 7, p.sneak ? mint : paper);
+    bar(43, 9, 41, p.nerve / 100, mint);
+    textAt("WINGS", 9, 15, cream);
+    bar(43, 17, 41, p.stamina / TUNE("stamina.max"), gold);
   }
   if (inSpot() || isHome()) hit(0, 0, 85, 25, pause);
   if (trainPassing() && (street() || m.spot === "tannery"))
@@ -510,7 +538,7 @@ function viewfinder() {
   const first = a.id === "hotel_01",
     pic = selectedPic(a);
   block(0, 0, 320, 180, black);
-  drawPrint({ ...a, pic }, 0, 0, 320, 180);
+  drawPrint({ ...a, pic, step: entranceStep(a) }, 0, 0, 320, 180);
   if (first) {
     for (let i = 0; i < 36; i++)
       block(85 + ((i * 37) % 100), (i * 23 + t * 76) % 157, 1, 2 + (i % 3), "#b8deff83");
@@ -543,6 +571,7 @@ function viewfinder() {
     light(p) !== "dark" || a.flash || first,
     people.includes(a.id) ||
       pic === "hotel_01_mags" ||
+      entranceStep(a) != null ||
       ["hotel_07", "hotel_12", "tannery_06", "tannery_04", "tannery_09"].includes(a.id)
   ];
   labels.forEach((s, i) => {
@@ -677,9 +706,15 @@ function bigPrint(w) {
   sprite("tape_pink", 66, 16);
   sprite("tape_mint", 224, 15);
   textAt(caption[a.id], x + 8, 145, ink);
-  textAt("★".repeat(a.stars || 3), x + 215, 145, ink, 0, "right");
+  textAt(a.private ? "By Mags" : "★".repeat(a.stars || 3), x + 215, 145, ink, 0, "right");
   tag(
-    (picking ? "Choose your cover" : w.pick ? "Hang a print" : w.then ? "THEN" : "PRINTS") +
+    (picking
+      ? "Choose your cover"
+      : w.pick
+        ? "Hang a print"
+        : w.then && a.then
+          ? "THEN"
+          : "PRINTS") +
       " • " +
       (w.index + 1) +
       "/" +
@@ -692,21 +727,28 @@ function bigPrint(w) {
   textAt("→", 295, 81, paper, 0, "center");
   hit(0, 0, 48, 160, () => shiftIndex(-1));
   hit(272, 0, 48, 160, () => shiftIndex(1));
-  footer(
-    picking
-      ? "Enter • Print this cover    Esc • Edit"
-      : w.pick
-        ? "Enter • Pin this one"
-        : a.then
-          ? "T • Then and now    Esc • Back"
-          : "← →   Browse    Esc • Back",
-    picking || w.pick ? () => activate() : back
-  );
+  if (a.private && !w.pick && !picking) {
+    block(0, 162, 320, 18, ink);
+    textAt("P • Save PNG", 11, 167, mint);
+    textAt("← →   Browse    Esc • Back", 309, 167, paper, 0, "right");
+    hit(0, 162, 110, 18, downloadPortrait);
+    hit(208, 162, 112, 18, back);
+  } else
+    footer(
+      picking
+        ? "Enter • Print this cover    Esc • Edit"
+        : w.pick
+          ? "Enter • Pin this one"
+          : a.then
+            ? "T • Then and now    Esc • Back"
+            : "← →   Browse    Esc • Back",
+      picking || w.pick ? () => activate() : back
+    );
   hit(48, 15, 224, 142, () => activate());
 }
 function lensScreen(w) {
   drawPrint(w.a, 0, 0, 320, 180);
-  const [x, y, name] = clues[w.clue];
+  const [x, y, name] = clueCentre(w.a, w.clue);
   shade("#09051655");
   const lx = w.lx,
     ly = w.ly;
@@ -815,6 +857,14 @@ function spreadScreen(w) {
     hit(0, 0, 320, 161, () => shiftIndex(1));
   }
 }
+function downloadPortrait() {
+  const a = menu.roll[menu.index];
+  if (!a?.private || menu.pick) return;
+  const link = document.createElement("a");
+  link.href = painted(1280, 720, () => drawPrint(a, 0, 0, 1280, 720)).toDataURL();
+  link.download = "Thursday - Photo by Mags.png";
+  link.click();
+}
 function downloadIssue() {
   const out = document.createElement("canvas");
   out.width = 1152;
@@ -868,6 +918,8 @@ function render() {
   switch (w.kind) {
     case "title":
       return menuTitle();
+    case "moment":
+      return momentScreen(w);
     case "talk":
       return talkScreen();
     case "map":
@@ -967,13 +1019,6 @@ function render() {
       return bigPrint(w);
     case "lens":
       return lensScreen(w);
-    case "compare":
-      grid();
-      heading("EVIDENCE");
-      drawPrint(w.a, 6, 40, 152, 86);
-      drawPrint(w.b, 162, 40, 152, 86);
-      strip(w.title);
-      break;
     case "spread":
     case "wall":
       return spreadScreen(w);

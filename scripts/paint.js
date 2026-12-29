@@ -243,7 +243,7 @@ function paintMap() {
     anchored("prop_hotel_lobby_clock", 216, 11);
     anchored("prop_hotel_key_rack", 447, 63);
     anchored("prop_hotel_lift_doors", 582, 96);
-    anchored("prop_hotel_chandelier", 349, 142);
+
     for (let x of [16, 160, 368, 496]) anchored("prop_hotel_potted_dead_palm", x + 9, 163);
   }
   if (ball) {
@@ -373,8 +373,12 @@ function paintMap() {
       continue;
     }
     if (o.kind === "bed" && m.id === "hotel.upper") prop("bed_made", X, Y, true);
-    else if (key) prop("prop_" + key, X, Y, true);
+    else if (o.kind === "piano") prop("prop_hotel_grand_piano", X + 18, Y - 40, true);
+    else if (o.kind === "desk" && m.id === "tannery.catwalks") prop("prop_" + key, X - 4, Y - 12);
+    else if (key && !(m.id === "hotel.upper" && o.kind === "machine"))
+      prop("prop_" + key, X, Y, true);
   }
+  decorateRoom();
   block(-110, -100, cols * T + 220, rows * T + 210, "#100a3022");
   g = ctx;
 }
@@ -431,6 +435,7 @@ function actor(sheet, x, y, d = { x: 1, y: 0 }, n = 0, frame = null, lift = 0) {
   g.restore();
 }
 function boSprite(x, y) {
+  if (performBo(x, y)) return;
   let sheet = p.moving
     ? { walk: "walk", sneak: "sneak", scurry: "scurry", squeeze: "squeeze", climb: "climb" }[p.mode]
     : p.sneak
@@ -455,7 +460,7 @@ function boSprite(x, y) {
       : Math.sin((PI * flight.elapsed) / flight.duration) * 15;
   }
   actor(
-    !flag("camera") && images["bo_" + sheet + "_nocamera"]
+    (!flag("camera") || menu?.beforeGift) && images["bo_" + sheet + "_nocamera"]
       ? "bo_" +
           sheet +
           (["stall", "pell", "pip", "gap"].includes(p.stage) && ["walk", "idle"].includes(sheet)
@@ -466,7 +471,7 @@ function boSprite(x, y) {
         : "bo_" + sheet,
     x,
     y,
-    p.face,
+    gestureFace(),
     p.sprint ? 12 : p.moving ? 8 : 4,
     f,
     h
@@ -578,10 +583,11 @@ function drawWorld(hud = true) {
     g.lineTo(338, 324);
     g.fill();
     glow(391, 298, 133, "#9bbdff", 0.44);
-    anchored("prop_hotel_chandelier", 264, 176);
+
     for (let i = 0; i < 46; i++)
       block(350 + ((i * 61) % 80), 106 + ((i * 23 + t * 83) % 205), 1, 3, "#a6bdea80");
   }
+  livingRoom();
   if (m.id === "tannery.catwalks") actor("critter_bat_hang", 392, 34, undefined, 5);
   if (isHome()) {
     drawRecordPlayer(224, 106);
@@ -594,6 +600,15 @@ function drawWorld(hud = true) {
         block(106 + i * 16, 29 + (i % 2) * 3, 15, 11, paper);
         drawPrint(a, 107 + i * 16, 30 + (i % 2) * 3, 13, 8);
       });
+    if (photo(firstFrame)?.ready && photo("hotel_07")?.ready) {
+      line(306, 33, 380, 33, "#231633");
+      [firstFrame, "hotel_07"].forEach((id, i) => {
+        const x = 309 + i * 35;
+        block(x, 34, 33, 23, paper);
+        drawPrint(photo(id), x + 1, 35, 31, 18);
+        block(x + 14, 31, 4, 6, i ? mint : pink);
+      });
+    }
     if (p.hung) {
       block(323, 62, 43, 31, paper);
       drawPrint(photo(p.hung), 325, 64, 39, 24);
@@ -656,7 +671,7 @@ function drawWorld(hud = true) {
     g.strokeStyle = "#fff1ab88";
     g.stroke();
   }
-  if (hud && !aim && !go && prefs.trail && (!menu || menu.kind === "pause")) {
+  if (hud && !cleanView && !aim && !go && prefs.trail && (!menu || menu.kind === "pause")) {
     for (let i = 0; i < route.length; i++) {
       let a = route[i];
       if (a.hop || i % 2 === 0) {
@@ -695,12 +710,17 @@ function drawWorld(hud = true) {
       }
     });
   }
-  if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
+  const dancing = moment() === "waltz" && companion;
+  if (dancing) waltz(add);
+  else if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
   if (street()) {
     add({ x: 10, y: 14.7 }, (x, y) => actor("ma_idle", x, y));
-    add({ x: 38, y: 14.7 }, (x, y) => actor("picker_raccoon_idle", x, y));
+    add({ x: moment() === "click" ? 39.8 : 38, y: 14.7 }, (x, y) =>
+      actor("picker_raccoon_idle", x, y)
+    );
     add({ x: 18, y: 14.7 }, (x, y) => actor("critter_pigeon_idle", x, y));
-    add({ x: 31, y: 15 }, (x, y) => actor("ambient_cat_idle", x, y));
+    if (!p.walls.some((w) => w.id === 4))
+      add({ x: 31, y: 15 }, (x, y) => actor("ambient_cat_idle", x, y));
     add({ x: 7, y: 15 }, (x, y) => actor("critter_rat_idle", x, y));
     if (!p.day) add({ x: 25, y: 15.6 }, (x, y) => actor("ambient_courier_idle", x, y));
   }
@@ -708,16 +728,14 @@ function drawWorld(hud = true) {
     const key = o.id === "radio" ? "boombox" : o.id;
     if (["boombox", "reel", "flood"].includes(key)) add(o, (x, y) => anchored(key, x, y));
   }
-  if (companion)
-    add(companion, (x, y) =>
-      actor(
-        (companion.walk ? "mags_walk" : "mags_idle") + (flag("camera") ? "" : "_camera"),
-        x,
-        y,
-        companion.face,
-        companion.walk ? 6 : 2
-      )
-    );
+  if (companion && !dancing) {
+    const leaving = moment() === "goodbye";
+    let mag = leaving ? { x: p.x - 1.5 - elapsedScene() * 5.4, y: p.y } : companion;
+    if (menu && !leaving && dist(p, companion) < 1.45)
+      mag = { x: p.x + (p.x > 32 ? -2 : 2), y: p.y };
+    if (moment() === "click") mag = { x: p.x - 3.15, y: p.y };
+    add(mag, performMags);
+  }
   for (let a of guards) add(a, (x, y) => guardSprite(a, x, y));
   for (let o of m.markers)
     if (o.kind === "npc") {
@@ -765,7 +783,7 @@ function drawWorld(hud = true) {
       anchored(images[asset] ? asset : "icon_field_journal", o.x * 16 + 8, o.y * 16 + 14);
     }
   }
-  if (hud && !aim && !go) worldLabels();
+  if (hud && !cleanView && !aim && !go) worldLabels();
   g.restore();
   if (
     m.id === "rookery_row" ||
@@ -781,6 +799,13 @@ function drawWorld(hud = true) {
   vignette.addColorStop(1, p.nerve < 30 ? "#7e1829bb" : dark ? "#060316ef" : "#07021f88");
   g.fillStyle = vignette;
   g.fillRect(0, 0, W, H);
+  if (!menu && !cleanView && !prefs.flashSafe && t - enteredRoom < 0.42) {
+    const remaining = 1 - (t - enteredRoom) / 0.42;
+    const h = r(18 * remaining * remaining);
+    block(0, 0, 320, h, black);
+    block(0, 180 - h, 320, h, black);
+    fade(remaining ** 3 * 0.45, () => shade(black));
+  }
 }
 
 function drawRow() {
@@ -797,8 +822,8 @@ function drawRow() {
   sprite("phone", 657, 185);
   if (p.stage === "gap") sprite("sign_closed_sock", 333, 206, 53, 24);
   if (p.day === 3) {
-    actor("clipboard_a_idle", 516, 245);
-    actor("clipboard_b_idle", 458, 244);
+    actor("clipboard_a_idle", p.walls.some((w) => w.id === 4) ? 330 : 516, 245);
+    actor("clipboard_b_idle", p.walls.some((w) => w.id === 4) ? 285 : 458, 244);
   }
   for (const w of p.walls) {
     const at = walls[w.id],
@@ -808,7 +833,7 @@ function drawRow() {
     textAt("CQ" + w.issue, x + 3, 196, ink);
     sprite("tape_mint", x + 4, 194, 13, 5);
   }
-  sprite(night + "_6_cars", 0, 19);
+  sprite(night + "_6_cars", 0, 52);
   for (const [x, y, c] of [
     [151, 225, gold],
     [384, 211, pink],
@@ -843,11 +868,15 @@ function worldLabels() {
     if (!active && !near && !["exit", "story"].includes(o.kind)) continue;
     const x = o.x * 16 + 8,
       y = o.y * 16 - (o.kind === "npc" || street() ? 27 : 7);
-    if ((active || (o.kind === "exit" && dist(p, o) < 5)) && !near)
-      tag(label(o), x, y - 12, active ? mint : gold);
-    else if (!near) {
-      block(x - 2, y - 2, 5, 5, ink);
-      block(x - 1, y - 1, 3, 3, mint);
+    if (active && !near) {
+      const alt = street() ? y - 18 : y;
+      textAt("↓", x, alt + r(Math.sin(t * 3) * 2), paper, 0, "center", true);
+    } else if (!near) {
+      if (o.kind === "exit") textAt("▸", x, y, gold, 0, "center", true);
+      else {
+        block(x - 1, y - 1, 4, 4, ink);
+        block(x, y, 2, 2, mint);
+      }
     }
   }
   for (const o of scenes()) {
@@ -902,23 +931,15 @@ function dressRoom() {
     }
     set(
       ["prop_hotel_armchair_torn", 232, 378],
-      ["bags", 296, 410],
-      ["barrier", 492, 312],
+      ["suitcase", 252, 398],
+      ["prop_hotel_armchair_torn", 497, 313],
       ["prop_hotel_potted_dead_palm", 188, 441],
       ["prop_hotel_potted_dead_palm", 558, 469],
       ["prop_hotel_rubble", 462, 447],
       ["radio_table", 78, 260]
     );
     for (let i = 0; i < 12; i++) anchored("prop_hotel_balcony_railing", 147 + 43 * i, 499);
-    for (let x of [292, 495]) {
-      anchored("prop_hotel_chandelier", x, 432);
-      glow(x, 408, 67, gold, 0.42);
-    }
-    for (let y = 401; y < 489; y += 16) {
-      tile("hotel", 3, 3, 352, y);
-      tile("hotel", 4, 3, 368, y);
-    }
-    glow(364, 470, 128, "#9da6ff", 0.28);
+    glow(364, 470, 124, "#9da6ff", 0.32);
   }
   if (m.id === "hotel.upper") {
     set(
@@ -1023,7 +1044,7 @@ function dressRoom() {
     set(
       ["drums", 170, 414],
       ["flood", 566, 205],
-      ["reel", 597, 345],
+      ["reel", 643, 434],
       ["bags", 509, 445],
       ["prop_tannery_pallet", 70, 392]
     );
@@ -1052,16 +1073,21 @@ function dressRoom() {
 }
 function ballroomPool() {
   // Reflect the balcony in the dance floor, with a light ripple as the rain lands.
-  g.save();
-  g.beginPath();
-  g.ellipse(389, 342, 98, 42, 0, 0, PI * 2);
-  g.clip();
   const im = images.hotel_08;
-  for (let i = 0; i < 84; i += 2) {
-    const wobble = prefs.flashSafe ? 0 : Math.sin(i * 0.28 + t * 3);
-    g.drawImage(im, 29, 13 + i * 1.8, 260, 4, 289 + r(wobble), 300 + i, 200, 2);
+  for (let j = 0; j < 81; j++) {
+    const y = 300 + j,
+      dx = prefs.flashSafe ? 0 : Math.sin(j * 0.41 + t * 2.85);
+    const w =
+      Math.sqrt(Math.max(0, 1 - ((j - 40) / 41) ** 2)) *
+        (92 + 8 * Math.sin(j * 0.35) + 10 * Math.sin(j * 0.17)) +
+      Math.sin(j * 5.41) * 6;
+    const x = 386 + 12 * Math.cos(j * 0.26) - w;
+    block(x - 2, y, w * 2 + 4, 1, j % 4 === 0 ? "#9896d289" : "#1e203bb0");
+    fade(0.38 + Math.sin((j * PI) / 80) * 0.43, () =>
+      g.drawImage(im, 159 - w - dx, 27 + j * 1.5, w * 2, 2, r(x), y, r(w * 2), 1)
+    );
   }
-  g.restore();
+  waterStars(289, 309, 196, 65, ["#d5eaff8c", "#789cfd66", "#ffffcd8c"]);
   for (let i = 0; i < 12; i++) {
     const x = 342 + ((i * 73) % 100),
       y = 318 + ((i * 43) % 47),

@@ -143,6 +143,7 @@ function save() {
   if (!p || p.preview) return false;
   let state = { ...p, room: m.id, guardState: guards, clock: tick };
   delete state.flash;
+  delete state.cameraDown;
   if (flight) {
     state.x = flight.from.x;
     state.y = flight.from.y;
@@ -156,12 +157,14 @@ function save() {
 }
 function resume() {
   p = structuredClone(saved);
+  recoverPrint();
   const snapshot = p.guardState;
   delete p.guardState;
   menu = null;
   enter(p.room, p.x, p.y, true);
   guards = snapshot || guards;
   tick = p.clock || 0;
+  if (p.pendingPose) return takeThursday();
   if (p.finished) finale();
   else if (p.stage === "ending") ending();
   else if (p.stage === "vats") startMatch("tannery_01");
@@ -200,7 +203,9 @@ function bail(caught) {
   if (at) enter(at.place, at.x, at.y, true);
   message(caught ? "Lost them • Film safe" : "A moment to breathe • Prints kept");
 }
+let enteredRoom = -1;
 function enter(id, x, y, loading = false) {
+  enteredRoom = !loading && m && m.id !== id ? t : -1;
   const was = m?.spot;
   m = maps[id];
   p.room = id;
@@ -286,6 +291,7 @@ function say(ids, next = () => {}) {
       [who, line, pose] = DB.script[id];
     if (who === "–") return chapter("", line, "", step);
     talk(who, line, null, pose || 0, step);
+    menu.beforeGift = id.startsWith("op.04.") || id === "op.05.give";
   }
   step();
 }
@@ -319,9 +325,9 @@ function still(pic, line, back) {
 function arrival(id) {
   switch (id) {
     case "hotel.lobby":
-      say("op.04.w1 op.04.m1 op.04.w2 op.04.m2 op.04.w3 op.04.scout op.05.give op.05.give2", () => {
+      say("op.04.w1 op.04.m1 op.04.w2 op.04.m2 op.04.w3 op.04.scout op.05.give", () => {
         fx("camera_open");
-        done();
+        playMoment("handoff", () => say("op.05.give2", () => done()), 1.6);
       });
       break;
     case "hotel.ballroom":
