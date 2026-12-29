@@ -11,6 +11,7 @@ function heightAt(o) {
   return Number(m.elevation[Math.round(o.y)]?.[Math.round(o.x)] || 0);
 }
 function free(x, y, guard = false) {
+  if (street()) return x >= 0 && x <= 43 && y >= 14.15 && y <= 17.65;
   const c = cell(x, y);
   if (guard) return !"#WAXc o^~RVLfGsgvHh".includes(c);
   if (isHome())
@@ -71,12 +72,12 @@ function cameraFollow(dt, snap = false) {
     lead = peek ? TUNE("camera.peek_max_tiles") : TUNE("camera.lookahead_tiles");
   let x = p.x * T + 8 + look.x * lead * T,
     y = p.y * T - 8 + look.y * lead * T;
-  if (aim) {
-    x = aim.x * T + 8;
-    y = aim.y * T + 2;
-  }
+
   if (!aim && !peek && !go) {
-    if (isHome()) {
+    if (street()) {
+      x = clamp(x, 160, 544);
+      y = 215;
+    } else if (isHome()) {
       x = clamp(x, 160, 320);
       y = 90;
     } else if (m.id === "nest_perch") {
@@ -114,6 +115,7 @@ function moveFeet(obj, dx, dy, guard = false) {
 }
 function jump(heading, destination) {
   if (flight || p.hidden || isHome()) return;
+  if (street() && p.stage === "pell" && dist(p, place("pell")) < 3) return deliverPell();
   if (m.id === "hotel.upper" && flag("demo") && dist(p, marker("u.glide")) < 3) return glideOut();
   const a = round(p),
     horiz = Math.abs(heading.x) > Math.abs(heading.y);
@@ -258,6 +260,10 @@ function update(dt) {
   t += dt;
   shake = Math.max(0, shake - dt);
   updateMusic();
+  if (menu?.kind === "lens") {
+    let v = motion();
+    if (v.x || v.y) locate(menu.lx + dt * v.x * 110, menu.ly + dt * v.y * 110);
+  }
   if (!p || menu) return;
   if (go) {
     go.time += dt;
@@ -267,14 +273,16 @@ function update(dt) {
     if (go.time >= 1.35) morning();
     return;
   }
-  if (aim && prefs.slow) dt *= TUNE("photo.slowmo_time_scale");
+  if (aim) {
+    updateAim(dt);
+    return;
+  }
+  const trainBefore = trainPassing();
+  p.train = (p.train + dt) % 52;
+  if (!trainBefore && trainPassing()) fx("train_pass");
   tick += dt;
   p.played += dt;
-  if (!aim) advanceBo(dt);
-  else {
-    let v = motion();
-    moveAim(v.x * dt * cfg.pan, v.y * dt * cfg.pan);
-  }
+  advanceBo(dt);
   if (menu || go) return;
   if (companion) {
     const d = dist(companion, p);
@@ -289,7 +297,8 @@ function update(dt) {
   cameraFollow(dt);
   updateGuards(dt);
   if (menu) return;
-  if (!aim && !flight) storyCheck();
+  if (!flight) storyCheck();
+  if (menu || aim) return;
   if (inSpot() && light(p) === "dark" && !p.torch && !p.hidden) {
     p.dark += dt;
     if (p.dark > TUNE("nerve.dark.delay")) damage(TUNE("nerve.dark.drain") * dt);

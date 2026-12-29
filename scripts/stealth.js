@@ -34,7 +34,14 @@ function light(o) {
   return m.dark[Math.round(o.y)]?.[Math.round(o.x)] === "1" ? "dark" : "soft";
 }
 function visible(g) {
-  if (g.sleeping || p.hidden || g.grace > 0 || "vg".includes(cell(p.x, p.y))) return false;
+  if (
+    g.sleeping ||
+    (g.distracted || 0) > tick ||
+    p.hidden ||
+    g.grace > 0 ||
+    "vg".includes(cell(p.x, p.y))
+  )
+    return false;
   const a = Math.atan2(p.y - g.y, p.x - g.x) - g.bearing;
   return (
     dist(g, p) <= (p.torch ? TUNE("stealth.flashlight_beam_seen_range") : g.range) &&
@@ -43,6 +50,8 @@ function visible(g) {
   );
 }
 function noise(o, r, flash = false) {
+  if (!flash && trainPassing()) return;
+  if (o === p && flag("socks") && !flash) r *= 0.55;
   for (const g of guards) {
     if (g.grace > 0 || g.alert >= 100 || g.dismissed) continue;
     if (dist(g, o) <= r * g.hears || (flash && clearLine(g, o))) {
@@ -127,7 +136,7 @@ function setAlert(g, state) {
 }
 function updateGuards(dt) {
   for (const g of guards) {
-    if (g.dismissed) continue;
+    if (g.dismissed || g.distracted > tick) continue;
     g.walking = false;
     g.grace -= dt;
     g.heard -= dt;

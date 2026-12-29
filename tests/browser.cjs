@@ -11,6 +11,9 @@ async function test() {
     page.on("pageerror", (e) => errors.push(e.message));
     const file = path.resolve(__dirname, "../Play Bo Crowman.html");
     const url = pathToFileURL(file).href;
+    page.on("console", (msg) => {
+      if (msg.type() === "error") console.error(msg.text().slice(0, 260));
+    });
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector("#loading").hidden);
     for (const k of ["Enter", "Enter", "Enter"]) await page.keyboard.press(k);
@@ -23,9 +26,9 @@ async function test() {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Escape");
     const y = await page.evaluate(
-      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.1")).y
+      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.2")).y
     );
-    if (y >= 23) throw Error("Real keyboard or save did not work");
+    if (y >= 16) throw Error("Real keyboard or save did not work");
     // Simulate a player who had pinned the sneak record in v0.1.1.
     await page.evaluate(() =>
       localStorage.setItem(
@@ -43,7 +46,7 @@ async function test() {
         "boot().catch",
         () =>
           tests +
-          '\nwindow.playtest=playtest;window.testMusic=testMusic;window.preview=()=>show({kind:"spread",number:0,back:()=>{}});boot().catch'
+          "\nwindow.scenes={};window.playtest=collect=>playtest(k=>{if(collect)window.scenes[k]=canvas.toDataURL()});window.testMusic=testMusic;boot().catch"
       );
     await page.route("**/*.html", (a) => a.fulfill({ body: src, contentType: "text/html" }));
     await page.reload();
@@ -51,8 +54,15 @@ async function test() {
     const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem("bo-crowman.prefs.1")));
     if ("score" in prefs || !prefs.sneakMusic || prefs.effects !== 25)
       throw Error("Old music settings");
-    console.log(await page.evaluate(() => window.playtest()));
-    await page.evaluate(() => window.preview());
+    console.log(await page.evaluate((collect) => window.playtest(collect), !!process.env.STILLS));
+    if (process.env.STILLS) {
+      fs.mkdirSync(process.env.STILLS, { recursive: true });
+      for (const [n, png] of Object.entries(await page.evaluate(() => window.scenes)))
+        fs.writeFileSync(
+          path.join(process.env.STILLS, n + ".png"),
+          Buffer.from(png.split(",")[1], "base64")
+        );
+    }
     await page.waitForTimeout(150);
     const download = page.waitForEvent("download", { timeout: 4000 });
     await page.mouse.click(173, 670);

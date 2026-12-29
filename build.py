@@ -5,7 +5,7 @@ import csv
 import base64
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERSION = "0.1.2"
+VERSION = "0.2.0"
 root = Path(__file__).resolve().parent
 art = root / "art"
 def uri(path, mime="image/png"):
@@ -27,6 +27,12 @@ def pack():
             assert p.stem not in images, p
             images[p.stem] = uri(p)
 
+    # Mock-up screens and premade zines are references, never playable screens.
+    for p in sorted((art / "new-art").rglob("*.png")):
+        if {"screens", "map-targets", "zine", "portraits"}.intersection(p.parts):
+            continue
+        assert p.stem not in images, p
+        images[p.stem] = uri(p)
     maps = {}
     for p in sorted((art / "level-maps/data").glob("*.json")):
         if p.stem in ("verification", "nest"):
@@ -42,7 +48,19 @@ def pack():
     tables["maps"] = maps
     tables["png"] = images
     tables["music"] = {track:uri(root / "audio" / (track + ".mp3"), "audio/mpeg")
-                       for track in ("Bojack Crowman", "Marrowgate")}
+                       for track in ("Featherfoot", "Marrowgate")}
+    tables["script"] = json.loads((root / "data/chapter.json").read_text(encoding="utf-8"))
+    clips = {}
+    # Keep alternate takes, syllable banks and unused cues in the source kit.
+    used = set((root / "data/clips.txt").read_text().splitlines())
+    for clip in sorted((root / "audio/new-sound").rglob("*")):
+        if clip.stem not in used:
+            continue
+        if clip.suffix in (".ogg", ".wav"):
+            assert clip.stem not in clips
+            clips[clip.stem] = uri(clip,"audio/" + clip.suffix[1:])
+    assert set(clips) == used, used.difference(clips)
+    tables["clips"] = clips
     data = json.dumps(tables, separators=(",",":")).replace("<", r"\u003c")
     modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","interface","main"]
     src = "\n".join((root / "scripts" / (name+".js")).read_text() for name in modules)

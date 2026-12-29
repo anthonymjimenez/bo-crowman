@@ -1,0 +1,1089 @@
+{
+  "op.01.stall": [
+    "stall",
+    "Courier? Hold it up. Let me see the tape. …No offence. Crows.",
+    2
+  ],
+  "op.01.c1": [
+    "bo",
+    "♥  It's all there."
+  ],
+  "op.01.c2": [
+    "bo",
+    "~  I only steal the good ones."
+  ],
+  "op.01.c3": [
+    "bo",
+    "■  Sign here."
+  ],
+  "op.01.r1": [
+    "stall",
+    "So it is. Three Marks. Get yourself dry."
+  ],
+  "op.01.r2": [
+    "stall",
+    "Ha! Three Marks. …I'm still going to count the umbrellas.",
+    1
+  ],
+  "op.01.r3": [
+    "stall",
+    "Signed. Three Marks. Don't spend it all on shiny things.",
+    2
+  ],
+  "rd.m1": [
+    "mags",
+    "You've got crumbs on your hat."
+  ],
+  "rd.m2": [
+    "bo",
+    "It's rain."
+  ],
+  "rd.m3": [
+    "mags",
+    "It's crumbs. How many left?",
+    1
+  ],
+  "rd.m4": [
+    "bo",
+    "Two. Mrs Pell, then Pip."
+  ],
+  "rd.m5": [
+    "mags",
+    "Right. I'll walk you round. I've got film to finish."
+  ],
+  "rd.p1": [
+    "mags",
+    "Hold still. No, don't pose."
+  ],
+  "rd.p2": [
+    "bo",
+    "What's it for?"
+  ],
+  "rd.p3": [
+    "mags",
+    "It's Thursday. I like to have one."
+  ],
+  "rd.pell1": [
+    "pell",
+    "Door's stuck, love! Come up the outside!"
+  ],
+  "rd.pell2": [
+    "pell",
+    "Oh, that's my seeds. Mind the geraniums. They're dead, but mind them."
+  ],
+  "rd.pell3": [
+    "pell",
+    "Two Marks. And a biscuit. Don't tell your mother about the biscuit."
+  ],
+  "rd.pip1": [
+    "mags",
+    "Closed. Well. There's always a way in."
+  ],
+  "rd.pip2": [
+    "bo",
+    "It's a laundrette, Mags."
+  ],
+  "rd.pip3": [
+    "mags",
+    "Pip leaves a window open round the right side. Think you can squeeze through?"
+  ],
+  "rd.pip4": [
+    "pip",
+    "How did you… never mind. Are those my capacitors?"
+  ],
+  "rd.pip5": [
+    "pip",
+    "Somebody's put a whole sock in number four. It's a crime scene. Three Marks. Stand back.",
+    1
+  ],
+  "op.02.tab": [
+    "ma",
+    "Sit. Both of you. Mags, that's eleven teas you owe me."
+  ],
+  "op.02.tab2": [
+    "mags",
+    "I'll see you right on Sunday."
+  ],
+  "op.02.ma": [
+    "ma",
+    "This was under your door. I didn't open it. I held it near the kettle and it opened.",
+    1
+  ],
+  "op.02.bo": [
+    "bo",
+    "A hundred and twenty. I've got twelve.",
+    3
+  ],
+  "op.02.eat": [
+    "ma",
+    "It's only money. It's a horrible amount of money. Eat something."
+  ],
+  "op.02.till": [
+    "ma",
+    "Mine's gone up too. But there's a little in the…"
+  ],
+  "op.02.till2": [
+    "ma",
+    "…till. If you're stuck."
+  ],
+  "op.02.c1": [
+    "bo",
+    "♥  You need that till, Ma."
+  ],
+  "op.02.c2": [
+    "bo",
+    "~  There's a button in that till."
+  ],
+  "op.02.c3": [
+    "bo",
+    "■  I'll find it."
+  ],
+  "op.02.r1": [
+    "ma",
+    "I need you indoors more. Go on. Be back before it's light."
+  ],
+  "op.02.r2": [
+    "ma",
+    "It's a good button. Go on. Be back before it's light.",
+    1
+  ],
+  "op.02.r3": [
+    "ma",
+    "That's what worries me. Go on. Be back before it's light.",
+    2
+  ],
+  "op.03.face": [
+    "mags",
+    "A hundred and eight short. That's a lot of Thursdays."
+  ],
+  "op.03.c1": [
+    "bo",
+    "♥  How many parcels is that?"
+  ],
+  "op.03.c2": [
+    "bo",
+    "~  Have you got a hundred and eight Marks?"
+  ],
+  "op.03.c3": [
+    "bo",
+    "■  I'll sort it."
+  ],
+  "op.03.r1": [
+    "mags",
+    "Thirty-six umbrella stalls. I counted."
+  ],
+  "op.03.r2": [
+    "mags",
+    "I've got half a sandwich. It's the good half.",
+    1
+  ],
+  "op.03.r3": [
+    "mags",
+    "I know you will. Are you busy tonight?",
+    2
+  ],
+  "op.03.plan": [
+    "mags",
+    "They pull down the Gilded Perch at dawn. Come with me tonight. One last look."
+  ],
+  "op.03.plan2": [
+    "mags",
+    "We could sell a little paper full of pictures. Enough copies and there's your rent."
+  ],
+  "op.03.go": [
+    "bo",
+    "The Gilded Perch. Is it open?"
+  ],
+  "op.03.go2": [
+    "mags",
+    "Not as such."
+  ],
+  "op.04.w1": [
+    "nightwatch",
+    "Evening. Waiting for something?"
+  ],
+  "op.04.m1": [
+    "mags",
+    "The bus."
+  ],
+  "op.04.w2": [
+    "nightwatch",
+    "There's no bus down here."
+  ],
+  "op.04.m2": [
+    "mags",
+    "That explains the wait.",
+    1
+  ],
+  "op.04.w3": [
+    "nightwatch",
+    "This side of the fence, you're two birds in the rain. That side, it's two hundred Marks. Each.",
+    2
+  ],
+  "op.04.scout": [
+    "mags",
+    "He's gone. There's a gap in the gate. Or we could try that drainpipe on the right."
+  ],
+  "op.05.give": [
+    "mags",
+    "Here, Bo. You take the camera. Keep it. My neck's killing me."
+  ],
+  "op.05.give2": [
+    "mags",
+    "It pulls a little to the left. So do I.",
+    1
+  ],
+  "clk.1": [
+    "mags",
+    "If you lose me in the dark, don't shout. Listen."
+  ],
+  "clk.2": [
+    "–",
+    "Two small clicks, with her beak"
+  ],
+  "clk.3": [
+    "bo",
+    "That's the worst noise in the world."
+  ],
+  "clk.4": [
+    "mags",
+    "You'll know it anywhere, then.",
+    1
+  ],
+  "pro.03.rain": [
+    "mags",
+    "Hear that? Rain on the dance floor."
+  ],
+  "pro.03.raise": [
+    "mags",
+    "Put the camera to your eye, Bo. Get the whole room."
+  ],
+  "pro.03.teach": [
+    "mags",
+    "Anyone can shoot a room. Wait for somebody.",
+    2
+  ],
+  "pro.03.with": [
+    "mags",
+    "You got me in it, didn't you. Fine. For scale.",
+    1
+  ],
+  "pro.03.without": [
+    "mags",
+    "Handsome. A bit lonely.",
+    2
+  ],
+  "op.05.ball": [
+    "bo",
+    "…I forgot about the rent for a second."
+  ],
+  "pro.03.legend": [
+    "mags",
+    "Both of them. The Perch and the Perch. That's your cover, that is."
+  ],
+  "then.0": [
+    "mags",
+    "Look at this. Opening night. It was in the programme."
+  ],
+  "then.1": [
+    "mags",
+    "Same balcony. Stand where they stood and line up the rail."
+  ],
+  "then.2": [
+    "bo",
+    "The lights are on. …There are people dancing."
+  ],
+  "then.3": [
+    "mags",
+    "There always were. You just need something to look through."
+  ],
+  "roll.1": [
+    "mags",
+    "Five frames for the hotel. Three more in reserve, in case something turns up."
+  ],
+  "roll.2": [
+    "mags",
+    "It all goes at dawn. What do we keep?"
+  ],
+  "roll.done": [
+    "bo",
+    "That's the roll."
+  ],
+  "roll.clock": [
+    "mags",
+    "It's had a long day. Leave it be, or don't."
+  ],
+  "roll.desk": [
+    "mags",
+    "Ring it. You know you want to."
+  ],
+  "roll.desk2": [
+    "bo",
+    "…Nobody's coming."
+  ],
+  "roll.desk3": [
+    "mags",
+    "No. But it's nice to be asked."
+  ],
+  "roll.chan": [
+    "mags",
+    "All that glass, and somebody had to dust it. With a ladder. And a face on."
+  ],
+  "roll.piano": [
+    "mags",
+    "Go on, one note. Nobody to complain."
+  ],
+  "roll.piano2": [
+    "bo",
+    "It's flat."
+  ],
+  "roll.piano3": [
+    "mags",
+    "It's been rained on since spring. You'd be flat."
+  ],
+  "roll.bed": [
+    "mags",
+    "Somebody made that bed on the last day. Knowing."
+  ],
+  "roll.bed2": [
+    "bo",
+    "Who for?"
+  ],
+  "roll.bed3": [
+    "mags",
+    "Whoever was next."
+  ],
+  "roll.chair": [
+    "mags",
+    "All those nights, sat in that one chair."
+  ],
+  "roll.chair2": [
+    "bo",
+    "He left his coat."
+  ],
+  "roll.chair3": [
+    "mags",
+    "He'll be wanting that.",
+    2
+  ],
+  "roll.post": [
+    "mags",
+    "1931. They never draw the people who carried the bags."
+  ],
+  "roll.post2": [
+    "bo",
+    "Somebody's circled the roof. In pencil."
+  ],
+  "roll.chief": [
+    "mags",
+    "Oh, get him. Somebody should have one of him."
+  ],
+  "roll.chief2": [
+    "bo",
+    "What if he wakes up?"
+  ],
+  "roll.chief3": [
+    "mags",
+    "Then say sorry, and ask him about the old days."
+  ],
+  "wan.4": [
+    "bo",
+    "How do you pick?"
+  ],
+  "wan.5": [
+    "mags",
+    "You don't. You find out later what you couldn't leave."
+  ],
+  "wan.6": [
+    "bo",
+    "What would you keep?"
+  ],
+  "wan.7": [
+    "mags",
+    "I gave you my camera, didn't I?"
+  ],
+  "rm.key": [
+    "bo",
+    "312. It still fits."
+  ],
+  "rm.ledge": [
+    "bo",
+    "Eleven inches of ledge. I've slept on less."
+  ],
+  "rm.hole": [
+    "bo",
+    "One bulb still working. In the smallest room in the place."
+  ],
+  "pro.04.dog": [
+    "mags",
+    "That's Chief. Twenty years on the door, and no one's had the heart to tell him it's shut.",
+    1
+  ],
+  "pro.04.how": [
+    "mags",
+    "C for quiet feet. Stick to the left wall. If he wakes up, offer him a rice cake."
+  ],
+  "mag.1": [
+    "bo",
+    "Hold still."
+  ],
+  "mag.2": [
+    "mags",
+    "I was looking at something.",
+    3
+  ],
+  "mag.3": [
+    "mags",
+    "…Never mind. Go on. Take it.",
+    3
+  ],
+  "mag.4": [
+    "mags",
+    "Well, that's one spare gone. Have a look round. The stairs are past Chief, on the left."
+  ],
+  "pro.07.cold": [
+    "mags",
+    "Cold air, this far down? Something's breathing. Follow the pipes."
+  ],
+  "pro.07.see": [
+    "mags",
+    "…This shouldn't be here.",
+    3
+  ],
+  "pro.07.c1": [
+    "bo",
+    "♥  Mags? You all right?"
+  ],
+  "pro.07.c2": [
+    "bo",
+    "~  Secret wine cellar?"
+  ],
+  "pro.07.c3": [
+    "bo",
+    "■  What is it?"
+  ],
+  "pro.07.r1": [
+    "mags",
+    "I will be."
+  ],
+  "pro.07.r2": [
+    "mags",
+    "Look closer, featherhead.",
+    1
+  ],
+  "pro.07.r3": [
+    "mags",
+    "There, above the bolt.",
+    2
+  ],
+  "pro.07.seal": [
+    "mags",
+    "That's the Accord seal. Remember the promise in our schoolbooks? Nobody eats anybody. Why put it on a bolt?"
+  ],
+  "pro.07.mark": [
+    "mags",
+    "Pass me the chalk. Three toes and a heel. You see that anywhere, you'll know I got there first."
+  ],
+  "pro.07.shoot": [
+    "mags",
+    "Get the seal and my mark in the same picture."
+  ],
+  "pro.08.engines": [
+    "mags",
+    "Those are the wrecking engines. They said dawn! Bo, take the lift cables to the roof.",
+    3
+  ],
+  "pro.08.c1": [
+    "bo",
+    "♥  You're coming, though."
+  ],
+  "pro.08.c2": [
+    "bo",
+    "~  In together, out together, you said."
+  ],
+  "pro.08.c3": [
+    "bo",
+    "■  What about you?"
+  ],
+  "pro.08.r1": [
+    "mags",
+    "I promised, didn't I?"
+  ],
+  "pro.08.r2": [
+    "mags",
+    "I remember.",
+    1
+  ],
+  "pro.08.r3": [
+    "mags",
+    "There's another way out.",
+    2
+  ],
+  "pro.08.go": [
+    "mags",
+    "Chief's asleep by the stairs. I'm going back for him. Keep the film dry. See you at Ma's."
+  ],
+  "run.kept": [
+    "bo",
+    "Got that one."
+  ],
+  "run.lost": [
+    "bo",
+    "…Didn't get that one."
+  ],
+  "pro.09.wait": [
+    "bo",
+    "Mags?",
+    3
+  ],
+  "pro.09.van": [
+    "bo",
+    "Sterling-Holt. That's the name on the demolition notice. What's their van doing here already?"
+  ],
+  "c1.02.mags": [
+    "bo",
+    "There you are. Looking at something.",
+    3
+  ],
+  "lup.1": [
+    "bo",
+    "Two headlights in the glass. That's what she was looking at."
+  ],
+  "lup.2": [
+    "bo",
+    "She saw the van before I heard the engines. Why didn't she tell me?",
+    3
+  ],
+  "c1.02.want": [
+    "bo",
+    "Pick three for the paper. If I put a copy in Ma's window, Mags will be round to tell me what's wrong with it."
+  ],
+  "c1.02.leave": [
+    "bo",
+    "Develop the film in the darkroom, then lay out the issue at the desk."
+  ],
+  "zine.0.done": [
+    "bo",
+    "Issue Zero. Thirty copies and one stapler. Two dozen for the Lint Trap. Six for walls."
+  ],
+  "zine.0.next": [
+    "bo",
+    "I said I'd meet Mags downstairs. I'll bring her a copy."
+  ],
+  "c1.03.hello": [
+    "ma",
+    "You smell of brick dust. I put two cups out. Where is she?",
+    3
+  ],
+  "c1.03.c1": [
+    "bo",
+    "♥  I thought she'd be here."
+  ],
+  "c1.03.c2": [
+    "bo",
+    "~  Probably avoiding the bill."
+  ],
+  "c1.03.c3": [
+    "bo",
+    "■  I'm fine."
+  ],
+  "c1.03.r1": [
+    "ma",
+    "She'll turn up, love. She's got eleven teas on the tab. Nobody walks away from that."
+  ],
+  "c1.03.r2": [
+    "ma",
+    "Eleven teas! I'd hide as well. …She'll turn up.",
+    1
+  ],
+  "c1.03.r3": [
+    "ma",
+    "You've been fine since you were six. Sit.",
+    2
+  ],
+  "c1.03.gift": [
+    "ma",
+    "Two rice cakes. One's hers. If she's not back by tonight, it's yours."
+  ],
+  "c1.03.window": [
+    "ma",
+    "I've put your paper in my window. That's one they can't tear down."
+  ],
+  "ma.ball": [
+    "ma",
+    "I danced there. Once. Don't look at me like that."
+  ],
+  "ma.chief": [
+    "ma",
+    "Is that the old dog? He used to let us in when it rained."
+  ],
+  "ma.bed": [
+    "ma",
+    "I did beds, before the shop. That's a good corner, that."
+  ],
+  "ma.door": [
+    "ma",
+    "What's a door like that doing under a hotel?"
+  ],
+  "ma.any": [
+    "ma",
+    "Forty years I've walked past that place. I never saw that."
+  ],
+  "c1.03.wall": [
+    "ma",
+    "Six bare walls on this street. Start with one. Put it up where she'll see it."
+  ],
+  "c1.04.hi": [
+    "pip",
+    "You're back! Number four's still out. It was two socks, Bo. There was a second sock.",
+    1
+  ],
+  "c1.04.c1": [
+    "bo",
+    "♥  Has Mags been in?"
+  ],
+  "c1.04.c2": [
+    "bo",
+    "~  I brought you a logo."
+  ],
+  "c1.04.c3": [
+    "bo",
+    "■  Whose van is this?"
+  ],
+  "c1.04.r1": [
+    "pip",
+    "Not since you broke in yesterday. Is that a van? Give it here. Hold it to the light."
+  ],
+  "c1.04.r2": [
+    "pip",
+    "Most people bring biscuits. Give it here. Oh. Oh no.",
+    1
+  ],
+  "c1.04.r3": [
+    "pip",
+    "Okay, straight to it, we're being brave. Hold it to the light.",
+    2
+  ],
+  "c1.04.logo": [
+    "pip",
+    "Sterling-Holt. They bought the Perch. Last month they bought Halvorsen's tannery, too.",
+    2
+  ],
+  "c1.04.cam1": [
+    "pip",
+    "Hang on. That's Mags's camera."
+  ],
+  "c1.04.cam2": [
+    "bo",
+    "She gave it to me."
+  ],
+  "c1.04.cam3": [
+    "pip",
+    "Mags won't lend me a pencil. If she gave you this, she wants you to use it."
+  ],
+  "c1.04.brief": [
+    "pip",
+    "Try the tannery. Get the vats, the sale letter and whatever's underneath. If Mags has been there, look for her chalk."
+  ],
+  "op.06.skip": [
+    "pip",
+    "Good. Sensible. Go in quiet, then. Quieter than that."
+  ],
+  "ask.stall": [
+    "stall",
+    "…You're asking? Nobody asks. Go on, then. Get the stripes."
+  ],
+  "ask.ma": [
+    "ma",
+    "Now? I've flour on me. …Which side?"
+  ],
+  "ask.dee": [
+    "dee",
+    "Not the face, kid. Hands are fine. Get the hands."
+  ],
+  "c1.07.hello": [
+    "tomas",
+    "Mind the wet patch, bird. I know it's raining. Mind it anyway.",
+    1
+  ],
+  "c1.07.ask": [
+    "tomas",
+    "Thirty years I've heard somebody in those rafters. Take a picture, would you? I'd like to know who I've been saying goodnight to."
+  ],
+  "c1.07.c1": [
+    "bo",
+    "♥  I'll find your ghost."
+  ],
+  "c1.07.c2": [
+    "bo",
+    "~  Ghosts never hold still."
+  ],
+  "c1.07.c3": [
+    "bo",
+    "■  I'll find my own way in."
+  ],
+  "c1.07.r1": [
+    "tomas",
+    "Kind of you. Staff door'll be off the latch. Little gate, west of the big one."
+  ],
+  "c1.07.r2": [
+    "tomas",
+    "This one will. It's had practice. Staff door'll be off the latch. Little gate, west.",
+    1
+  ],
+  "c1.07.r3": [
+    "tomas",
+    "Canal, is it? Well. Offer stands. So do I, mostly.",
+    2
+  ],
+  "pump.valve": [
+    "bo",
+    "Loud, isn't it. Nobody's hearing me over that."
+  ],
+  "clk.8": [
+    "–",
+    "Two small clicks, into the dark."
+  ],
+  "clk.9": [
+    "bo",
+    "…Just the water."
+  ],
+  "out.way": [
+    "bo",
+    "Boots at the way I came in. I'll have to leave by another gate."
+  ],
+  "c1.19.bat": [
+    "tomas",
+    "A bat. Thirty years of goodnights to a bat. …Did it look well?"
+  ],
+  "c1.19.roll": [
+    "tomas",
+    "Here, a roll of film, twelve frames. The Halvorsen girls used to leave a window open for them."
+  ],
+  "ask.tom1": [
+    "bo",
+    "Can I take one of you?"
+  ],
+  "ask.tomas": [
+    "tomas",
+    "Of me? Hold on. I'll put the mop down. No. I'll keep the mop.",
+    1
+  ],
+  "ask.tom2": [
+    "tomas",
+    "Thirty years. Nobody ever wanted one with me in it."
+  ],
+  "c1.20.dev": [
+    "bo",
+    "Two doors. Same seal. Time for another issue."
+  ],
+  "lup.3": [
+    "bo",
+    "Scratches round the bolt. New ones. Somebody's already tried it."
+  ],
+  "lup.4": [
+    "bo",
+    "A plan under the papers. Two crosses. They knew about both doors."
+  ],
+  "zine.1.cov_was": [
+    "bo",
+    "The tannery on the front. Let them miss it first. Then let them get angry."
+  ],
+  "zine.1.cov_wants": [
+    "bo",
+    "Their name on the front. They put it on the gate. Seems fair."
+  ],
+  "zine.1.cov_under": [
+    "bo",
+    "The door on the front. If you know what it is, you know where I live."
+  ],
+  "zine.1.string": [
+    "bo",
+    "The two doors line up along the canal. Follow the water. All right, Mags."
+  ],
+  "ans.ball": [
+    "page",
+    "“We got married in that room.”"
+  ],
+  "ans.clock": [
+    "page",
+    "“I was late by that clock for nine years.”"
+  ],
+  "ans.desk": [
+    "page",
+    "“I rang it once for a laugh. He gave me a sweet.”"
+  ],
+  "ans.chan": [
+    "page",
+    "“I cleaned that. Four hundred and six pieces.”"
+  ],
+  "ans.piano": [
+    "page",
+    "“I learned on that piano. Badly.”"
+  ],
+  "ans.puddle": [
+    "page",
+    "“I can see the balcony. I had my first kiss up there.”"
+  ],
+  "ans.bed": [
+    "page",
+    "“That was my floor. I made that bed.”"
+  ],
+  "ans.chair": [
+    "page",
+    "“That's my dad's coat.”"
+  ],
+  "ans.post": [
+    "page",
+    "“My gran's in the crowd. Second hat from the left.”"
+  ],
+  "ans.chief": [
+    "page",
+    "“He let us in out of the rain. Every time.”"
+  ],
+  "ans.door": [
+    "page",
+    "“We had one of those in our cellar. They told us it was a boiler.”"
+  ],
+  "ans.van": [
+    "page",
+    "“Same van was outside ours. Monday.”"
+  ],
+  "tel.mags1": [
+    "bo",
+    "It's ringing. She hates this phone. She always lets it ring eight times."
+  ],
+  "tel.mags2": [
+    "bo",
+    "…Nine. Ten."
+  ],
+  "c1.21.cred": [
+    "letter",
+    "“Issue One made the rounds. A baker read it standing up. Mags would be proud.”  — Vesper"
+  ],
+  "c1.21.hoard": [
+    "letter",
+    "“You've got an eye for value. Partners?”  — Dee"
+  ],
+  "c1.21.neutral": [
+    "bo",
+    "Two issues. Two doors. One owl, running late."
+  ],
+  "c1.21.was": [
+    "bo",
+    "Someone's left a blue glove on the step. It fits with the one in the picture."
+  ],
+  "c1.21.wants": [
+    "bo",
+    "Somebody's drawn a moustache on the Sterling-Holt poster. It's a start."
+  ],
+  "c1.21.under": [
+    "bo",
+    "Four people have told Ma they've seen a door like that. Four."
+  ],
+  "wall.1": [
+    "bo",
+    "One for the wall. Not for selling."
+  ],
+  "c1.21.machine": [
+    "bo",
+    "A breath. Two small clicks. Then the line goes dead."
+  ],
+  "clk.10": [
+    "bo",
+    "…Worst noise in the world. Hello, Mags.",
+    3
+  ],
+  "clk.11": [
+    "bo",
+    "You owe Ma for eleven teas.",
+    3
+  ],
+  "c1.21.machine2": [
+    "bo",
+    "Twice in one day. She must be out of tea."
+  ],
+  "sun.paid1": [
+    "ma",
+    "All of it? On a Sunday? Look at you. Sit down, I'm getting the good biscuits."
+  ],
+  "sun.short1": [
+    "ma",
+    "I put in the rest. It's paid. Don't look in the till."
+  ],
+  "sun.short2": [
+    "bo",
+    "I looked in the till. There's a button in it."
+  ],
+  "sun.bo_paid": [
+    "bo",
+    "I paid them. With pictures of the thing they knocked down."
+  ],
+  "sun.bo_short": [
+    "bo",
+    "Ma paid them. In tea."
+  ],
+  "sun.stairs": [
+    "bo",
+    "Somebody's on my stairs."
+  ],
+  "c1.22.knock": [
+    "bo",
+    "Nobody knocks up here. They shout from the tea shop."
+  ],
+  "let.head": [
+    "letter",
+    "Dear Bo Crowman,"
+  ],
+  "let.was": [
+    "letter",
+    "We so enjoyed your little magazine. You made a ruin look loved."
+  ],
+  "let.wants": [
+    "letter",
+    "We so enjoyed your little magazine. You caught our good side."
+  ],
+  "let.under": [
+    "letter",
+    "We so enjoyed your little magazine. You have an eye for doors."
+  ],
+  "let.key": [
+    "letter",
+    "WE BELIEVE YOU HAVE SOMETHING OF OURS."
+  ],
+  "let.touch": [
+    "letter",
+    "We will be in touch."
+  ],
+  "let.sign": [
+    "letter",
+    "— A. Sterling-Holt"
+  ],
+  "let.ps_take": [
+    "letter",
+    "P.S. Keep the souvenirs. Bring the camera."
+  ],
+  "let.ps_leave": [
+    "letter",
+    "P.S. Do bring the camera."
+  ],
+  "let.photo": [
+    "bo",
+    "Inside the envelope, a picture of me. Tonight."
+  ],
+  "let.wall": [
+    "bo",
+    "That's the print I just hung. They can see right into my room.",
+    3
+  ],
+  "let.photo2": [
+    "bo",
+    "Good light. Square on."
+  ],
+  "let.photo3": [
+    "bo",
+    "Somebody in it."
+  ],
+  "let.photo4": [
+    "bo",
+    "Nobody asked.",
+    3
+  ],
+  "c1.22.last": [
+    "bo",
+    "No. It's mine.",
+    3
+  ],
+  "next.1": [
+    "bo",
+    "There. A pass on the dashboard. “Survey access. Saint Bramble's.”"
+  ],
+  "next.card": [
+    "card",
+    "Saint Bramble's Children's Hospital. Closed nineteen years."
+  ],
+  "roll.mags": [
+    "mags",
+    "One of me by the window before we go? I want to be in this one."
+  ],
+  "pro.08.ask": [
+    "mags",
+    "Go on. I'll take the stairs."
+  ],
+  "bell.key": [
+    "bo",
+    "One bell. No answer. And one key left on the hook. Room 312."
+  ],
+  "room.lock": [
+    "bo",
+    "312. The key might still be hanging behind reception."
+  ],
+  "lane.arrive": [
+    "bo",
+    "Halvorsen & Daughters. Twenty-five years shut. Someone's left a light on upstairs."
+  ],
+  "yard.alone": [
+    "bo",
+    "So. What do we keep, M… Right.",
+    3
+  ],
+  "vat.map": [
+    "bo",
+    "The vats are below me. The lamp's on in the office, down to the right."
+  ],
+  "vat.need": [
+    "bo",
+    "I need to know what used to be here. That picture under the mug in the office might help."
+  ],
+  "family.caption": [
+    "bo",
+    "Halvorsen & Daughters • The old dye floor"
+  ],
+  "family.turn": [
+    "bo",
+    "Same vats. If I stand on the middle walkway I can line this up."
+  ],
+  "office.letter": [
+    "bo",
+    "Bought outright, regardless of condition."
+  ],
+  "vat.hatch": [
+    "bo",
+    "Between the vats. A hatch they covered up."
+  ],
+  "vat.below": [
+    "bo",
+    "That ladder goes down to the pumps. Back to the west stairs."
+  ],
+  "pump.map": [
+    "bo",
+    "The pipes run north. I can hear water on the other side of the wall."
+  ],
+  "pump.need": [
+    "bo",
+    "I need the purchase letter and the view from the catwalks. No one's going to believe a door on its own."
+  ],
+  "pump.mark": [
+    "bo",
+    "Three toes and a heel. And under it, in her writing… “They're digging. Follow the water.”",
+    3
+  ],
+  "proof.compare": [
+    "bo",
+    "The hotel and the tannery. Same buyer. Same seal. Mags got here before me."
+  ],
+  "ans.mags": [
+    "bo",
+    "“She always sat by the window. Left the seat opposite free.”"
+  ],
+  "let.mine": [
+    "bo",
+    "“Something of ours.” They mean the camera.",
+    3
+  ],
+  "desk.reveal": [
+    "bo",
+    "They'll buy a roofless hotel and a dead tannery. They don't care what condition they're in. What do they want?",
+    2
+  ]
+}

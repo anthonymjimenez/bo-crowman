@@ -1,9 +1,10 @@
 function shiftIndex(delta) {
   if (!menu) return;
   const w = menu,
-    n = w.options?.length || (w.kind === "journal" ? tabs.length : w.roll?.length);
+    n = w.options?.length || w.roll?.length;
   if (!n) return;
   w.index = (w.index + delta + n) % n;
+  w.then = false;
   fx("tick");
 }
 function activate(index = menu?.index) {
@@ -17,34 +18,59 @@ function activate(index = menu?.index) {
     row[1]();
     return;
   }
-  if (w.kind === "journal") {
-    if (w.index === 3 && p.photos.length) return album(p.photos, () => journal(3));
-    return;
+  if (w.kind === "lens") return magnify();
+  if (w.kind === "desk") {
+    w.index = index;
+    return choosePrint();
   }
-  if (w.kind === "develop" && w.index < w.roll.length - 1) return shiftIndex(1);
-  if (w.kind === "album") return shiftIndex(1);
-  if (w.kind === "desk") return w.index === w.roll.length ? publish() : choosePrint();
+  if (w.kind === "cover") return publish();
+  if (w.kind === "album") {
+    if (w.pick) {
+      close();
+      return w.pick(w.roll[index]);
+    }
+    return shiftIndex(1);
+  }
   back();
 }
-function cycleZoom(dir = 1) {
-  aim.zoom = 1 + ((aim.zoom - 1 + dir + TUNE("photo.zoom_max")) % TUNE("photo.zoom_max"));
+function follow() {
+  if (!focus || p.hidden || flight || go || menu || aim) return;
+  navigateTo(focus, false);
 }
 function press(k) {
   if (menu) {
     if (menu.kind === "title" && k === "m") return recordPlayer(title);
-    const f = menu.kind === "encounter";
+    const f = menu.kind === "encounter",
+      grid = menu.kind === "desk";
+    if (
+      menu.kind === "lens" &&
+      ["arrowup", "arrowdown", "arrowleft", "arrowright", "a", "s", "w", "d"].includes(k)
+    )
+      return;
+    if (k === "t" && menu.kind === "album") {
+      menu.then = !menu.then;
+      return;
+    }
+    if (k === "p" && menu.kind === "desk") return finishDesk();
+    if (k === "p" && menu.kind === "bedroom") return activate(0);
+    if (k === "escape" && menu.kind === "title") return;
     if (k === "escape" || (k === "tab" && menu.kind === "journal")) back();
     else if (k === "p" && menu.kind === "spread") downloadIssue();
     else if (["e", "enter", " "].includes(k)) activate();
     else if (["arrowright", "d", "tab"].includes(k)) shiftIndex(1);
     else if (["arrowleft", "a"].includes(k)) shiftIndex(-1);
-    else if (["arrowup", "w"].includes(k)) shiftIndex(f ? -3 : -1);
-    else if (["arrowdown", "s"].includes(k)) shiftIndex(f ? 3 : 1);
+    else if (["arrowup", "w"].includes(k)) shiftIndex(grid ? -4 : f ? -3 : -1);
+    else if (["arrowdown", "s"].includes(k)) shiftIndex(grid ? 4 : f ? 3 : 1);
     else if (+k >= 1 && +k <= 9 && menu.options) activate(+k - 1);
     return;
   }
   if (!p || go) return;
   if (aim) {
+    if (aim.match) {
+      if ([" ", "enter", "e"].includes(k) && aim.locked) finishMatch();
+      else if (k === "t") steady();
+      return;
+    }
     if (["escape", "p"].includes(k)) {
       aim = null;
       keys.clear();
@@ -56,6 +82,8 @@ function press(k) {
     else if (k === "tab") cycleSubject();
     return;
   }
+  if (p.stage === "ending") return raiseCamera();
+  if (k === "x") return follow();
   if (k === "escape") return pause();
   if (k === "tab" || k === "j") return journal();
   if (k === "g") {
@@ -112,7 +140,7 @@ function bind() {
   addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
   addEventListener("blur", () => {
     keys.clear();
-    if (!menu && p && !go) pause();
+    if (!menu && p && !go && !aim) pause();
   });
   addEventListener("pagehide", () => {
     if (p && !go && !menu) save();
@@ -125,6 +153,7 @@ function bind() {
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
   canvas.addEventListener("pointermove", (e) => {
     const b = cursor(e);
+    if (menu?.kind === "lens") locate(mouse.x, mouse.y);
     if (menu && b?.i != null && menu.index !== b.i && e.pointerType !== "touch") menu.index = b.i;
     canvas.style.cursor = b ? "pointer" : aim ? "crosshair" : "default";
   });
@@ -132,7 +161,7 @@ function bind() {
     "wheel",
     (e) => {
       if (aim) cycleZoom(Math.sign(e.deltaY));
-      else if (menu?.roll) shiftIndex(Math.sign(e.deltaY));
+      else if (menu?.roll && menu.kind !== "contact") shiftIndex(Math.sign(e.deltaY));
     },
     { passive: true }
   );
@@ -146,6 +175,7 @@ function bind() {
       return;
     }
     if (b) {
+      buttons = [];
       b.fn();
       return;
     }
@@ -155,16 +185,23 @@ function bind() {
     }
     if (go) return;
     if (aim) {
-      if (Math.abs(mouse.x - 160) > 10 || Math.abs(mouse.y - 90) > 10) aimAtMouse(mouse.x, mouse.y);
       shoot();
       return;
     }
+    if (p.stage === "ending") return raiseCamera();
     const to = point((mouse.x + cam.x - 8) / 16, (mouse.y + cam.y - 10) / 16);
     if (p.hidden || dist(to, p) < 0.65) {
       interact();
       return;
     }
-    const o = interactive().find((a) => dist(a, to) < 0.95);
+    const o = interactive().find(
+      (a) =>
+        dist(a, to) < 0.95 ||
+        ("story,npc".includes(a.kind) &&
+          Math.abs(a.x - to.x) < 0.75 &&
+          a.y - to.y > 0 &&
+          a.y - to.y < 2.2)
+    );
     if (o && dist(p, o) < cfg.reach) return interact(o);
     const subject = candidates().find((a) => dist(a, to) < 1.4);
     if (subject && !o) return raiseCamera(subject);
@@ -173,7 +210,7 @@ function bind() {
 }
 function resize() {
   const k = Math.min(innerWidth / W, innerHeight / H);
-  const scale = k < 1 ? k : Math.floor(k);
+  const scale = k < 2 ? k : Math.floor(k);
   canvas.style.width = W * scale + "px";
   canvas.style.height = H * scale + "px";
 }

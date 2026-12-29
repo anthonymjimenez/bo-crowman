@@ -81,6 +81,7 @@ function show(w) {
   keys.clear();
   walk = [];
   buttons = [];
+  toast = null;
   menu = { index: 0, ...w };
 }
 function close() {
@@ -107,76 +108,161 @@ function optionMenu(title, options, back = () => {}) {
     )
   });
 }
-function talk(who, line, choices, pose = 0, after = null, cancel = false) {
-  const fn = after || (() => {});
+
+function talk(who, line, choices, pose = 0, after = null) {
+  const done = after || (() => {});
   show({
     kind: "talk",
     line,
     who,
     pose,
-    options: choices || [["Continue  ▸", fn]],
-    back: cancel ? () => {} : choices ? null : fn
+    options: choices || [["Continue", done]],
+    back: choices ? null : done
   });
+  voice(who);
 }
-function card(image, heading, line, after) {
-  show({ kind: "card", image, heading, line, back: after });
+function notice(title, lines, back) {
+  fx("paper");
+  show({ kind: "notice", title, lines, back });
 }
 function title() {
   p = null;
   m = null;
   aim = null;
+  guards = [];
+  go = null;
   toast = null;
-  let options = [];
-  if (saved?.version === 1) options.push(["Continue", resume]);
-  options.push(
-    [
-      "New game",
-      () =>
-        saved?.version === 1
-          ? optionMenu(
-              "Replace saved game?",
-              [
-                ["Keep my save", title],
-                ["Start over", newGame]
-              ],
-              title
-            )
-          : newGame()
-    ],
-    ["How to play", help],
-    ["Settings", settings],
-    ["Credits", credits]
-  );
-  show({ kind: "title", options });
-}
-function pause() {
-  if (!p || menu || go) return;
-  save();
-  optionMenu(
-    "Paused",
-    [
-      ["Resume", () => {}],
-      ["Field journal", () => journal()],
+  const start = () => newGame(false),
+    fresh = () =>
+      saved
+        ? optionMenu(
+            "Replace the current chapter?",
+            [
+              ["Keep my save", title],
+              ["Start again", start]
+            ],
+            title
+          )
+        : start();
+  show({
+    kind: "title",
+    options: [
+      ...(saved ? [[saved.finished ? "Epilogue" : "Continue", resume]] : []),
+      ["New game", fresh],
+      ["First look • Ballroom", () => newGame(true)],
       ["How to play", help],
       ["Settings", settings],
-      ...((inSpot() && !flag("demo")) || m.spot === "tannery"
-        ? [["Back to checkpoint", () => bail(false)]]
-        : []),
-      [
-        "Save and quit",
-        () => {
-          if (save()) title();
-        }
-      ]
-    ],
-    () => {}
-  );
+      ["Credits", credits]
+    ]
+  });
+}
+function pause() {
+  const ok = save();
+  show({
+    kind: "pause",
+    title: p.preview ? "Preview • No saving" : ok ? "Game saved" : "Storage unavailable",
+    back: () => {},
+    options: [
+      ["Resume", () => {}],
+      ["Journal", journal],
+      ["How to play", help],
+      ["Settings", settings],
+      ["Title screen", title]
+    ]
+  });
 }
 function help() {
-  show({ kind: "help", back: p ? pause : title });
+  show({
+    kind: "info",
+    title: "Field guide",
+    lines: [
+      "Walk with arrows or WASD. E to talk or use an object.",
+      "Follow gold dots. X walks the trail. G shows or hides it.",
+      "Space hops gaps. Hold Shift to run. C toggles sneak.",
+      "L lights your torch. F throws a pebble. Q calls out.",
+      "Find a star. P lifts the camera. Tab switches subjects.",
+      "Z zooms. F flashes. Enter takes the shot. P lowers it.",
+      "T or arrows line up a memory. Enter keeps both.",
+      "Tab opens your journal. Esc pauses and saves."
+    ],
+    back: p ? () => {} : title
+  });
 }
 function credits() {
-  show({ kind: "credits", back: title });
+  show({
+    kind: "info",
+    title: "Bo Crowman",
+    lines: [
+      "Crowbar Quarterly • Chapter One",
+      "An Anthony Jimenez game",
+      "Marrowgate and Featherfoot",
+      "Made for curious people with quiet feet.",
+      "",
+      "Bo Crowman v@@VERSION@@"
+    ],
+    back: title
+  });
+}
+function journal() {
+  const hint = objective()?.text || "The Nest";
+  optionMenu("Field journal", [
+    ["Next • " + hint, () => message(hint)],
+    ["Map • " + rooms[m.id], () => show({ kind: "map", back: journal })],
+    ["Photographs • " + p.photos.length, () => album(p.photos, journal), !p.photos.length],
+    ["Crowbar Quarterly", () => archive(journal), !p.issues.length],
+    [
+      "Case notes",
+      () =>
+        show({
+          kind: "info",
+          title: "What I know",
+          lines: [
+            !p.day && !flag("camera")
+              ? "Three parcels, then tea at Ma's."
+              : "Rent • " + p.marks + " of 120 Marks by Sunday.",
+            seen("hotel_01") ? "Mags gave me her camera. It pulls a little to the left." : "",
+            flag("mark") ? "The Accord seal and a chalk mark. Three toes and a heel." : "",
+            flag("demo") ? "Mags went to wake Chief. We were to meet at Ma's." : "",
+            flag("brief") ? "Sterling-Holt bought both buildings. Find three pictures." : "",
+            ...(flag("brief")
+              ? proof.map(
+                  (k, i) =>
+                    (seen(k) ? "★ " : "☆ ") +
+                    [
+                      "What it was • Vats from the catwalk",
+                      "Who wants it • Letter in the office",
+                      "What's underneath • Pump room door"
+                    ][i]
+                )
+              : []),
+            seen("tannery_08") ? "Her chalk says to follow the water." : ""
+          ].filter(Boolean),
+          back: journal
+        })
+    ],
+    [
+      "Bag • " + p.snacks + " rice cakes, " + p.pebbles + " pebbles",
+      () =>
+        show({
+          kind: "info",
+          title: "Satchel",
+          lines: [
+            p.marks + " Marks • " + p.film + " frames",
+            flag("key") ? "Room 312 key" : "",
+            ...Object.keys(p.items)
+              .filter((id) => p.items[id] === "take")
+              .map((id) => items[id].name),
+            flag("socks") ? "Odd socks" : "",
+            flag("glass") ? "Field glasses" : ""
+          ]
+            .filter(Boolean)
+            .slice(0, 9),
+          back: journal
+        })
+    ],
+    ["Controls", help],
+    ["Close", () => {}]
+  ]);
 }
 function settings(i = 0) {
   const adjust = (name, index) => () => {
@@ -194,7 +280,8 @@ function settings(i = 0) {
     ["Sound effects", "effects"],
     ["Guiding trail", "trail"],
     ["Slow camera", "slow"],
-    ["Stealth assist", "assistance"],
+    ["Character voices", "voices"],
+    ["Stealth and focus assist", "assistance"],
     ["Reduce flashes & shake", "flashSafe"]
   ].map(([label, k], a) => [
     label + "   " + (typeof prefs[k] === "boolean" ? (prefs[k] ? "On" : "Off") : prefs[k] + "%"),
@@ -223,10 +310,6 @@ function recordPlayer(leave = () => {}, index = 0) {
   ];
   show({ kind: "options", title: "Record player", listening: true, options, index, back: leave });
 }
-const tabs = ["Map", "Rumours", "Faces", "Photos", "Notes", "Gear"];
-function journal(index = 0) {
-  show({ kind: "journal", index, back: () => {} });
-}
 function option(x, y, w, h, i, isPaper = false) {
   const a = menu.options[i],
     on = i === menu.index;
@@ -248,90 +331,13 @@ function menuTitle() {
   textAt("Record player", 209, 166, paper, 0, "left", true);
   hit(157, 155, 115, 24, () => recordPlayer(title));
   let x = 29,
-    y = 85,
-    w = 121,
+    y = saved ? 70 : 82,
+    w = 126,
     h = menu.options.length * 14 + 8;
   block(x + 6, y + 2, w, h, black);
   sheet(x, y, w, h);
   menu.options.forEach((_, i) => option(x + 4, y + 4 + i * 14, w - 8, 13, i, true));
-  textAt("↑↓  Select     Enter  Play", x + 1, y + h + 5, paper, 0, "left", true);
-}
-function talkScreen() {
-  const w = menu,
-    who = {
-      bo: "Bo",
-      pip: "Pip",
-      mags: "Mags",
-      nightwatch: "Night Watch",
-      ma: "Ma",
-      dee: "Dee",
-      sleepydog: "Chief",
-      tomas: "Tomas"
-    }[w.who];
-  const y = 171 - (w.options.length * 13 + 47);
-  block(0, 0, 320, 180, "#06032348");
-  sheet(9, y, 302, 174 - y);
-  port(w.who, 15, y + 9, w.pose);
-  block(71, y - 6, measure(who, 1) + 15, 14, ink);
-  textAt(who, 78, y - 3, gold, 1);
-  wrap(w.line, 72, y + 12, 230);
-  for (let i = 0; i < w.options.length; i++) option(71, y + 45 + i * 13, 234, 12, i, true);
-  if (w.options.length === 1) hit(0, 0, 320, 180, () => activate(0));
-}
-function optionScreen() {
-  const w = menu,
-    hint = w.options[w.index]?.[3],
-    count = Math.min(hint ? 7 : 8, w.options.length);
-  const h = 35 + count * 15 + (hint ? 17 : 0),
-    y = r((180 - h) / 2);
-  block(0, 0, 320, 180, "#08061dab");
-  sheet(56, y, 208, h);
-  textAt(w.title, 160, y + 9, ink, 1, "center");
-  if (w.listening) {
-    drawRecordPlayer(71, y + 1);
-    sprite("prop_nest_record_crate", 221, y + 1);
-  }
-  let off = clamp(w.index - 3, 0, w.options.length - count);
-  for (let i = 0; i < count; i++) option(62, y + i * 15 + 22, 196, 14, i + off, true);
-  if (hint) textAt(hint, 160, y + h - 24, ink, 0, "center");
-  if (w.back) {
-    textAt("Esc  Back", 254, y + h - 10, ink, 0, "right");
-    hit(205, y + h - 13, 55, 13, back);
-  }
-  if (w.options.length > count) textAt(w.index + 1 + "/" + w.options.length, 63, y + h - 10, ink);
-}
-function drawInfo() {
-  const w = menu;
-  if (w.kind === "letter") {
-    sprite("17_letter", 0, 0);
-    return;
-  }
-  if (w.kind === "card") {
-    sprite(w.image, 0, 0);
-    block(0, 135, W, 45, "#100b27ed");
-    textAt(w.heading, 13, 144, gold, 1);
-    textAt(w.line, 13, 161, cream);
-    textAt("Enter ▸", 306, 158, pink, 0, "right");
-    return;
-  }
-  block(0, 0, W, H, black);
-  if (w.kind === "credits") {
-    sprite("social_320x180", 0, 0);
-    sheet(12, 85, 210, 89);
-    textAt("CROWBAR QUARTERLY", 23, 94, ink, 1);
-    wrap("A game about taking pictures and leaving things where you found them.", 23, 110, 179);
-    textAt("Music • Bojack Crowman / Marrowgate", 23, 134, ink);
-    textAt("AI-assisted art, writing, code & Marrowgate", 23, 145, ink);
-    textAt("Bo Crowman • v@@VERSION@@", 23, 157, ink);
-  } else {
-    textAt("FIELD GUIDE", 15, 10, gold, 1);
-    tips.forEach(([key, s], i) => {
-      let y = 30 + i * 26;
-      textAt(key, 15, y, mint);
-      wrap(s, 66, y, 238, cream);
-    });
-  }
-  textAt("Enter  Back", 308, 166, paper, 0, "right", true);
+  textAt("↑↓  Select     Enter  Play", x + 1, y + h + 3, paper, 0, "left", true);
 }
 function bar(x, y, w, v, color) {
   block(x, y, w, 4, plum);
@@ -339,7 +345,7 @@ function bar(x, y, w, v, color) {
 }
 function encounterScreen() {
   const f = menu,
-    shown = p.faces[f.guard.id] || (f.guard.id === "dee" && flag("metDee"));
+    shown = p.faces[f.guard.id] || flag("glass") || (f.guard.id === "dee" && flag("metDee"));
   block(0, 0, W, H, ink);
   textAt(f.guard.name, 9, 7, gold, 1);
   textAt("STANDOFF", 309, 7, red, 1, "right");
@@ -375,384 +381,627 @@ function encounterScreen() {
   ]);
   for (let i = 0; i < 6; i++) option(8 + (i % 3) * 102, 130 + Math.floor(i / 3) * 21, 99, 18, i);
 }
-function drawPrint(a, x, y, w, h) {
-  const im = printImage(a);
-  if (im.width) g.drawImage(im, x, y, w, h);
+
+function cutout(s, x, y, h = 20, center = false) {
+  const pieces = Array.from(s.toUpperCase()).map((c, i) => {
+    const key = c + "_" + (1 + ((i * 3 + c.charCodeAt(0)) % 4));
+    return { key, w: images[key] ? r((h * images[key].width) / images[key].height) : h * 0.38 };
+  });
+  if (center) x -= r(pieces.reduce((v, a) => v + a.w - 1, 0) / 2);
+  pieces.forEach(({ key, w }, i) => {
+    if (images[key]) sprite(key, x, y + (i % 3) - 1, w, h);
+    x += w - 1;
+  });
 }
-function photosScreen() {
+function grid(w = 320, h = 180, deep = false) {
+  block(0, 0, w, h, deep ? "#141028" : "#105459");
+  for (let x = 0; x < w; x += 8) block(x, 0, 1, h, "#9af9cc1c");
+  for (let y = 0; y < h; y += 8) block(0, y, w, 1, "#9af9cc1c");
+}
+function center(str, y, c = paper, f = 0) {
+  textAt(str, 160, y, c, f, "center", true);
+}
+function strip(str, y = 164, c = mint) {
+  const w = measure(str) + 18,
+    x = r(160 - w / 2);
+  block(x - 2, y - 1, w + 4, 15, black);
+  block(x, y, w, 13, "#164840");
+  edge(x + 1, y + 1, w - 2, 11, c);
+  center(str, y + 3, cream);
+}
+function footer(str, fn) {
+  block(0, 162, 320, 18, ink);
+  center(str, 167, paper);
+  if (fn) hit(0, 162, 320, 18, fn);
+}
+function heading(s) {
+  cutout(s, 160, 7, 19, true);
+}
+function shade(alpha = "#09051baa") {
+  block(0, 0, W, H, alpha);
+}
+function talkScreen() {
   const w = menu,
-    desk = w.kind === "desk",
-    dev = w.kind === "develop";
-  const i = clamp(w.index, 0, w.roll.length - 1),
-    a = w.roll[i];
-  block(0, 0, W, H, dev ? "#290e1f" : ink);
-  if (dev) sprite("scene_d_darkroom_red", 0, 0);
-  block(0, 0, W, H, dev ? "#27041cc9" : "#0e082633");
-  textAt(desk ? "ISSUE #" + p.issues.length : dev ? "DARKROOM" : w.name, 10, 8, gold, 1);
-  textAt(i + 1 + " / " + w.roll.length, 308, 8, paper, 0, "right");
-  sheet(12, 27, 140, 119);
-  drawPrint(a, 19, 34, 126, 84);
-  textAt(a.caption, 19, 124, ink);
-  textAt("★".repeat(a.stars), 19, 135, "#a74039");
-  textAt(a.score + " pts", 145, 135, ink, 0, "right");
-  if (desk) {
-    let stats = issueValue(w.selected);
-    textAt("Crowbar Quarterly", 166, 31, mint, 1);
-    textAt("First print is the cover", 166, 45, cream);
-    for (let j = 0; j < issueSlots(); j++) {
-      const x = 166 + (j % 3) * 45,
-        y = 58 + Math.floor(j / 3) * 32;
-      edge(x, y, 40, 28, j === 0 ? gold : lav);
-      if (w.selected[j] != null) drawPrint(p.photos[w.selected[j]], x + 1, y + 1, 38, 26);
-      else textAt(j === 0 ? "Cover" : String(j + 1), x + 20, y + 11, lav, 0, "center");
-    }
-    const ready = w.selected.length === issueSlots();
-    textAt(w.selected.length + " / " + issueSlots() + " prints", 166, 124, cream);
-    textAt(stats.pay + " Marks", 305, 124, gold, 0, "right");
-    if (stats.notes) textAt("Includes " + stats.notes + " for notes", 166, 136, mint);
-    const label = w.selected.includes(p.photos.indexOf(a)) ? "Remove" : "Use print";
-    photoButton(
-      92,
-      label,
-      () => {
-        w.index = i;
-        choosePrint();
-      },
-      w.index < w.roll.length
-    );
-    if (ready) photoButton(169, "Publish", publish, w.index === w.roll.length);
-  } else {
-    textAt(a.issue != null ? "In issue #" + a.issue : "Film print", 169, 32, mint, 1);
-    wrap(subjects[a.id]?.description || a.name, 169, 51, 135, cream);
-    if (a.terms) {
-      textAt("Base   Frame   Light", 169, 109, gold);
-      textAt(
-        a.terms[0] + "     ×" + a.terms[1].toFixed(2) + "    ×" + a.terms[2].toFixed(2),
-        169,
-        121,
-        paper
-      );
-    }
-    photoButton(92, dev && i === w.roll.length - 1 ? "Done" : "Next", () => activate(), true);
+    choice = w.options.length > 1,
+    y = choice ? 92 : 132;
+  const name = names[w.who] || w.who;
+  const art = images["portrait_" + w.who] ? w.who : "bo";
+  port(art, 10, y - 4 - (choice ? 4 : 0), Math.min(4, w.pose));
+  sprite(choice ? "sheet_choice" : "sheet_talk", 63, y);
+  block(67, y - 6, measure(name, 1) + 12, 11, ink);
+  textAt(name, 72, y - 4, gold, 1);
+  wrap(w.line, 72, y + 9, 231, ink, 9);
+  if (choice) w.options.forEach((a, i) => option(69, y + 39 + i * 13, 237, 12, i, true));
+  else {
+    textAt("▸", 303, y + 29, "#884457");
+    hit(0, 0, 320, 180, () => activate());
   }
-  photoButton(11, "←  →", () => shiftIndex(1));
-  photoButton(247, dev ? "Skip" : "Back", back);
-  hit(10, 24, 69, 116, () => shiftIndex(-1));
-  hit(80, 24, 74, 116, () => shiftIndex(1));
 }
-function photoButton(x, s, fn, on = false) {
-  block(x, 155, 66, 16, on ? gold : plum);
-  textAt(s, x + 33, 160, on ? ink : paper, 0, "center");
-  hit(x, 155, 66, 16, fn);
-}
-function journalScreen() {
-  const idx = menu.index;
-  block(0, 0, 320, 180, ink);
-  for (let i = 0; i < tabs.length; i++) {
-    let x = 7 + i * 51;
-    block(x, 8, 50, 15, i === idx ? paper : plum);
-    textAt(tabs[i], x + 25, 13, i === idx ? ink : cream, 0, "center");
-    hit(x, 5, 50, 18, () => journal(i));
+function optionScreen() {
+  const w = menu;
+  shade();
+  const start = clamp(w.index - 5, 0, Math.max(0, w.options.length - 9)),
+    shown = w.options.slice(start, start + 9);
+  const h = shown.length * 14 + 23,
+    y = r(90 - h / 2);
+  sheet(37, y, 246, h);
+  tag(w.title, 160, y - 5, gold);
+  shown.forEach((_, i) => option(43, y + 13 + i * 14, 234, 13, start + i, true));
+  if (w.listening) strip(w.options[0][3]);
+  if (w.back) {
+    tag("Esc", 297, 8);
+    hit(278, 0, 42, 30, back);
   }
-  sheet(7, 24, 306, 141);
-  let x = 18,
-    y = 34;
-  function row(s, color = ink) {
-    if (y < 147) y = wrap(s, x, y, 280, color, 10) + 4;
-  }
-  if (!idx) {
-    const [width, height] = m.size_tiles,
-      k = Math.min(5, Math.floor(175 / width), Math.floor(117 / height)),
-      l = 94 - r((k * width) / 2),
-      u = 94 - r((k * height) / 2);
-    block(l - 3, u - 3, k * width + 6, k * height + 6, black);
-    for (let j = 0; j < height; j++)
-      for (let i = 0; i < width; i++)
-        block(
-          l + i * k,
-          u + j * k,
-          k,
-          k,
-          free(i, j)
-            ? m.dark[j][i] === "1"
-              ? "#3a3159"
-              : "#705681"
-            : cell(i, j) === "#"
-              ? "#271e39"
-              : ink
-        );
-    for (let o of [...m.markers, ...m.connections])
-      if (o.kind === "subject" || o.kind === "exit" || items[o.id] || o.kind === "cp")
-        block(
-          l + o.x * k,
-          u + o.y * k,
-          k,
-          k,
-          items[o.id] ? pink : o.kind === "subject" ? mint : gold
-        );
-    block(l + p.x * k - 1, u + p.y * k - 1, k + 2, k + 2, red);
-    block(l + p.x * k, u + p.y * k, k, k, cream);
-    textAt(rooms[m.id], 188, 38, ink);
-    wrap(focus.text, 188, 53, 110, "#862743");
-    [
-      ["You", red],
-      ["Exits and rest", gold],
-      ["Photos", mint],
-      ["Items", pink]
-    ].forEach(([s, c], j) => {
-      block(188, 94 + j * 13, 8, 8, ink);
-      block(189, 95 + j * 13, 6, 6, c);
-      textAt(s, 201, 95 + j * 13, ink);
-    });
-  } else if (idx === 1) {
-    row(focus.text, "#9a3146");
-    row(
-      flag("prologue")
-        ? "Rust and Salvage • Trace Mags's mark from the hotel to the tannery."
-        : "The Gilded Perch • Record the hotel before dawn. Stay close to Mags."
-    );
-    if (flag("staff"))
-      row(
-        seen("tannery.sub.09")
-          ? "Night Shift • Show Tomas the bat photo."
-          : "Night Shift • Find the ghost above the vats."
-      );
-    row(p.issues.length + " issues published. " + unspent().length + " unused prints on hand.");
-  } else if (idx === 2) {
-    if (!Object.keys(p.faces).length) row("Photograph a guard to see patrol routes and traits.");
-    for (let id of Object.keys(p.faces)) {
-      const a = DB.guards.find((o) => o.id === id),
-        opp = DB.opponents.find((o) => o.id === a.standoff_opponent);
-      row(
-        a.name +
-          "  •  " +
-          (opp ? opp.traits.replaceAll(";", " · ").replaceAll("_", " ") : "Office lookout")
-      );
-    }
-  } else if (idx === 3) {
-    row(p.photos.length + " frames • Enter to inspect");
-    p.photos.slice(-10).forEach((a, i) => {
-      let x = 16 + (i % 5) * 58,
-        y = 51 + Math.floor(i / 5) * 51;
-      drawPrint(a, x, y, 54, 36);
-      textAt("★".repeat(a.stars) + (a.issue != null ? " #" + a.issue : ""), x, y + 39, ink);
-    });
-    hit(10, 28, 300, 130, () => activate());
-  } else if (idx === 4) {
-    if (seen(hDoor)) row("The hotel • An Accord seal older than the building.");
-    if (seen(tDoor)) row("The tannery • They're digging. Follow the water.");
-    if (!p.notes.length && !seen(hDoor)) row("Read letters and notices to keep notes here.");
-    for (let id of p.notes.slice(-3).reverse()) row(notes[id]);
-  } else {
-    row("Cred " + p.cred + "   •   Hoard " + p.hoard + "   •   " + p.marks + " Marks", "#92234b");
-    row("Rice cakes " + p.snacks + "     Pebbles " + p.pebbles + "     Film " + p.film);
-    row(p.gear.map((id) => upgrades[id].name).join(", ") || "Camera, field journal and flashlight");
-    row(
-      "In the bag • " +
-        (Object.keys(p.items)
-          .filter((id) => p.items[id] === "take" && !p.sold.includes(id))
-          .map((id) => items[id].name)
-          .join(", ") || "Empty")
-    );
-  }
-  textAt("←  →   Tabs", 10, 171, paper);
-  textAt("Esc  Close", 310, 171, paper, 0, "right");
-  hit(240, 165, 80, 15, back);
 }
 function hud() {
-  const nerve = r(p.nerve);
-  if (aim) return viewfinder();
-  if (go) return;
-  panel(5, 5, 65, 17);
-  textAt("♥ " + nerve, 11, 11, nerve < 30 ? red : pink);
-  textAt("Nerve", 63, 11, paper, 0, "right");
-  bar(8, 19, 59, p.nerve / 100, pink);
-  if (p.stamina < 99) bar(8, 24, 59, p.stamina / 100, mint);
-  panel(248, 5, 48, 17);
-  anchored("icon_film_roll", 259, 21);
-  textAt(p.film + "/24", 291, 11, p.film <= 4 ? red : cream, 0, "right");
-  panel(298, 5, 17, 17);
-  for (let i = 0; i < 3; i++) block(303, 10 + 3 * i, 7, 1, paper);
-  hit(296, 0, 24, 26, pause);
-  hit(246, 0, 50, 26, () => raiseCamera());
-  hit(0, 0, 71, 25, () => journal());
-  if (tick < 3.4 && m.id !== "hotel.lobby") tag(rooms[m.id], 160, 7, paper);
-  if (debug) tag([m.id, ...position(p), light(p), p.mode].join(" "), 160, 27, blue);
-  let near = nearby()[0],
-    guide = focus?.text;
-  let state = p.hidden ? "E  Leave hiding" : near ? "E  " + label(near) : null;
-  if (p.cool > 9.5) state = "CAW!";
-  if (p.sneak && !p.sprint && !p.hidden) tag("SNEAK", 26, 30, mint);
-  if (inSpot() && guards.length) tag(p.torch ? "Torch" : light(p), 286, 30, p.torch ? gold : lav);
-  if (toast?.end > t) state = toast.text;
-  if (state) tag(state, 160, 143, mint);
-  if (guide) {
-    const dest = route[Math.min(1, route.length - 1)] || focus;
-    const a = dest.x - p.x,
-      b = dest.y - p.y;
-    const arrow =
-      Math.hypot(a, b) < 0.7
-        ? ""
-        : Math.abs(a) > Math.abs(b)
-          ? a < 0
-            ? "←  "
-            : "→  "
-          : b < 0
-            ? "↑  "
-            : "↓  ";
-    tag(arrow + guide, 160, 162, gold);
+  if (!p || go) return;
+  const q = nearby()[0],
+    a = candidates()[0],
+    goal = focus?.text;
+  const main = p.hidden
+    ? "E • Leave cover"
+    : q
+      ? "E • " + label(q)
+      : a
+        ? "P • " + caption[a.id]
+        : goal;
+  const tip = toast?.end > t ? toast.text : null;
+  if (main) {
+    strip(main);
+    hit(20, 162, 300, 18, () => (p.hidden || q ? interact() : a ? raiseCamera() : follow()));
+    if (tip && tip !== goal && tip !== main) tag(tip, 160, 143, gold);
+    else if (
+      (q || a) &&
+      goal &&
+      main !== goal &&
+      (!q || dist(q, focus) > 1.9) &&
+      (!a || dist(a, focus) > 3)
+    ) {
+      tag(goal, 160, 143, gold);
+      hit(0, 141, 320, 19, follow);
+    } else if (!a && !q && route.length > 2) {
+      tag("X  Walk", 290, 143, mint);
+      hit(263, 140, 55, 20, follow);
+    }
   }
-  tag("Tab", 20, 162, paper);
-  hit(0, 154, 46, 26, () => journal());
-  tag("P", 302, 162, mint);
-  hit(279, 154, 41, 26, () => raiseCamera());
-  if (state) hit(51, 141, 218, 16, () => interact());
-  if (printCard?.end > t) {
-    let a = printCard.photo;
-    if (printCard.flash && !prefs.flashSafe && printCard.end - t > 2.9)
-      block(0, 0, 320, 180, "#fffdefab");
-    sheet(243, 46, 70, 69);
-    drawPrint(a, 247, 50, 62, 41);
-    textAt("★".repeat(a.stars), 248, 95, ink);
-    textAt(a.score, 308, 95, ink, 0, "right");
-    textAt(a.faces.length ? "Face memory" : "On film", 248, 105, ink);
+  if (aim) return;
+  if (p.day && m.spot === "hubs") {
+    const s = flag("receipt") ? "RENT PAID" : p.marks + " / 120";
+    block(219, 4, 96, 14, paper);
+    textAt("RENT", 224, 7, "#bc2950", 1);
+    textAt(s, 310, 8, ink, 0, "right");
+  } else if (flag("camera")) tag(!p.day && !p.film ? "Reserve" : p.film + " left", 290, 5, gold);
+  else tag("Thursday • " + p.marks + " Marks", 56, 5, paper);
+  if (guards.length || p.sneak || p.stamina < 90 || p.nerve < 95) {
+    block(5, 5, 87, 23, ink);
+    textAt(p.sneak && !p.sprint ? "QUIET" : "NERVE", 10, 8, p.sneak ? mint : paper);
+    bar(44, 10, 42, p.nerve / 100, mint);
+    textAt("WINGS", 10, 18, cream);
+    bar(44, 20, 42, p.stamina / TUNE("stamina.max"), gold);
   }
+  if (inSpot() || isHome()) hit(0, 0, 85, 25, pause);
+  if (trainPassing() && (street() || m.spot === "tannery"))
+    tag("Train • " + Math.ceil(52 - p.train), 160, 6, blue);
+  if (debug) tag(position(p).join(","), 160, 24);
 }
 function viewfinder() {
-  const o = targetInFrame(),
-    fw = cfg.frameW,
-    fh = cfg.frameH,
-    x = (320 - fw) / 2,
-    y = (180 - fh) / 2;
-  for (const rect of [
-    [0, 0, W, y],
-    [0, y + fh, W, y],
-    [0, y, x, fh],
-    [x + fw, y, x, fh]
-  ])
-    block(...rect, "#09062099");
-  for (let i of [0, 1])
-    for (let j of [0, 1]) {
-      let a = x + i * fw,
-        b = y + j * fh;
-      block(a - 10 * i, b, 11, 1, cream);
-      block(a, b - 10 * j, 1, 11, cream);
+  const a = aim;
+  if (a.match) return matchView();
+  const first = a.id === "hotel_01",
+    pic = selectedPic(a);
+  block(0, 0, 320, 180, black);
+  drawPrint({ ...a, pic }, 0, 0, 320, 180);
+  if (first) {
+    for (let i = 0; i < 36; i++)
+      block(85 + ((i * 37) % 100), (i * 23 + t * 76) % 157, 1, 2 + (i % 3), "#b8deff83");
+    if (a.timer < 0.23)
+      shade(
+        "#07051b" +
+          Math.max(0, r(240 - a.timer * 1000))
+            .toString(16)
+            .padStart(2, "0")
+      );
+    if (!prefs.flashSafe && a.timer >= 3 && a.timer < 3.16) shade("#e6f4ff60");
+    if (a.timer < 5) {
+      hit(0, 0, 320, 180, shoot);
+      return;
     }
-  g.setLineDash([1, 3]);
-  for (let q = 1; q < 3; q++) {
-    line(x + (fw * q) / 3, y, x + (fw * q) / 3, y + fh, "#ffffff69");
-    line(x, y + (fh * q) / 3, x + fw, y + (fh * q) / 3, "#ffffff69");
   }
-  g.setLineDash([]);
-  block(157, 90, 7, 1, cream);
-  block(160, 87, 1, 7, cream);
-  tag("Z  ×" + aim.zoom, 33, 10, paper);
-  tag("F  Flash " + (aim.flash ? "on" : "off"), 266, 10, gold);
-  tag(o ? o.tier + " • " + o.name : "Free frame", 160, 30, o ? mint : cream);
-  tag(
-    toast?.end > t ? toast.text : "Aim  ↑↓←→     Tab  Cycle     Enter  Shoot     Esc  Lower",
-    160,
-    158,
-    paper
+  corners(10, 9, 300, 141);
+  if (!first) {
+    tag("Z ×" + a.zoom, 31, 12);
+    hit(0, 0, 58, 30, () => cycleZoom());
+    tag(a.flash ? "Flash" : "F • Off", 285, 12, a.flash ? gold : paper);
+    hit(262, 0, 58, 30, () => {
+      a.flash = !a.flash;
+    });
+  }
+  const labels = ["Frame", "Size", "Light", "Someone"];
+  const on = [
+    Math.abs(a.dx) < 10 && Math.abs(a.dy) < 6,
+    a.zoom === 2 || pic === a.id || first,
+    light(p) !== "dark" || a.flash || first,
+    people.includes(a.id) ||
+      pic === "hotel_01_mags" ||
+      ["hotel_07", "hotel_12", "tannery_06", "tannery_04", "tannery_09"].includes(a.id)
+  ];
+  labels.forEach((s, i) => {
+    sprite(on[i] ? "chip_on" : "chip_off", 42 + i * 59, 151);
+    textAt(s, 71 + i * 59, 154, on[i] ? ink : lav, 0, "center");
+  });
+  block(0, 164, 320, 16, ink);
+  center(
+    first && a.timer > 8 && a.timer < 15
+      ? "Mags • " + script("pro.03.teach")
+      : caption[a.id] + "   •   Enter to shoot",
+    168,
+    first ? paper : mint
   );
-  if (o?.tier === "Story") tag("Story • free", 160, 138, gold);
-  hit(0, 0, 70, 27, () => cycleZoom());
-  hit(214, 0, 106, 27, () => {
-    aim.flash = !aim.flash;
-  });
-  hit(237, 151, 83, 29, () => {
-    aim = null;
-  });
-  hit(70, 151, 62, 29, cycleSubject);
+  hit(0, 0, 320, 180, shoot);
 }
-function render() {
-  g = ctx;
-  buttons = [];
-  if (p) {
-    drawWorld();
-    if (!menu) hud();
+function corners(x, y, w, h) {
+  for (const i of [0, 1])
+    for (const j of [0, 1]) {
+      block(x + (w - 13) * i, y + (h - 1) * j, 13, 1, cream);
+      block(x + (w - 1) * i, y + (h - 13) * j, 1, 13, cream);
+    }
+}
+function matchView() {
+  const a = aim,
+    [now, then, hint] = matches[a.id];
+  sprite(now, 0, 0);
+  g.save();
+  g.globalAlpha = a.locked ? 1 : 0.52;
+  sprite(then, a.dx, a.dy);
+  g.restore();
+  if (!a.locked) {
+    corners(13 + a.dx, 14 + a.dy, 294, 133);
+    const ref =
+      a.id === "hotel_01"
+        ? "photo_opening_night"
+        : a.id === "tannery_01"
+          ? "photo_halvorsen"
+          : "letter_photo";
+    block(5, 103, 78, 55, ink);
+    block(6, 104, 76, 53, paper);
+    sprite(ref, 8, 106, 72, 48);
+    sprite("tape_mint", 29, 101, 27, 7);
+
+    const x = 160 + a.dx,
+      y = 87 + a.dy;
+    edge(154, 81, 13, 13, mint);
+    block(x - 4, y, 9, 1, paper);
+    block(x, y - 4, 1, 9, paper);
+    tag(hint, 160, 7);
+    footer("Arrows to align   •   T to steady the picture", steady);
+    hit(0, 0, 320, 161, () => moveAim(mouse.x - 160, mouse.y - 87));
+  } else {
+    strip(
+      a.id === "nest_03_look_back" ? "Two lights.   Enter • Shoot" : "In focus   Enter • Keep both"
+    );
+    hit(0, 0, 320, 180, finishMatch);
   }
-  if (!menu) return;
-  switch (menu.kind) {
-    case "title":
-      menuTitle();
-      break;
-    case "talk":
-      talkScreen();
-      break;
-    case "options":
-      optionScreen();
-      break;
-    case "encounter":
-      encounterScreen();
-      break;
-    case "album":
-    case "develop":
-    case "desk":
-      photosScreen();
-      break;
-    case "journal":
-      journalScreen();
-      break;
-    case "spread":
-      spreadScreen(menu);
-      break;
-    default:
-      drawInfo();
-  }
+}
+function steady() {
+  if (aim?.match) moveAim(-aim.dx, -aim.dy);
 }
 
-// A completed issue is assembled from the player's own saved exposures.
+function photoGrid(w) {
+  grid(320, 180, w.kind === "contact");
+  const desk = w.kind === "desk";
+  cutout(desk ? "ISSUE " + w.n : "CONTACT", 9, 5, 17);
+  const all = desk
+    ? w.roll
+    : w.roll.concat(
+        (p.day === 1 ? hotelList : [])
+          .filter((id) => !seen(id))
+          .map((id) => ({ missing: true, id }))
+      );
+  const start = desk ? 12 * Math.floor(w.index / 12) : 0,
+    items = all.slice(start, start + (desk ? 12 : 16));
+  items.forEach((a, i) => {
+    const x = 9 + (i % 4) * 77,
+      y = 24 + Math.floor(i / 4) * (desk ? 41 : 34),
+      idx = i + start,
+      selected = w.selection?.indexOf(a.id) ?? -1;
+    if (desk && idx === w.index) block(x - 2, y - 2, 70, 42, gold);
+    if (a.missing) {
+      sprite("snapshot_blank", x, y, 66, 31);
+      textAt(caption[a.id], x + 33, y + 12, lav, 0, "center");
+      return;
+    }
+    drawPrint(a, x, y, 66, desk ? 38 : 31);
+    if (selected >= 0) {
+      block(x + 1, y + 1, 10, 10, pink);
+      textAt(selected + 1, x + 6, y + 3, ink, 0, "center");
+    }
+    if (desk) hit(x, y, 66, 38, () => activate(idx), idx);
+  });
+  const status = desk
+    ? w.n
+      ? "3 clues • Up to 3 more"
+      : "Pick three • " + w.selection.length + "/3"
+    : "Developed • " + w.roll.length + " prints";
+  textAt(status, 311, 10, paper, 0, "right", true);
+  if (desk) {
+    const pic = w.roll[w.index];
+    const msg =
+      toast?.end > t
+        ? toast.text
+        : pic
+          ? caption[pic.id] + (w.n && proof.includes(pic.id) ? " • Required" : " • Enter selects")
+          : "";
+    textAt(msg, 9, 152, mint, 0, "left", true);
+    if (w.selection.length >= 3) {
+      tag("P • Cover", 282, 150, gold);
+      hit(242, 150, 78, 30, finishDesk);
+    }
+    footer("← →  Browse   •   Enter  Pin   •   Esc  Back", back);
+  } else
+    footer(
+      p.day === 1
+        ? "Blank frames are what I left behind.   ▸"
+        : "Four walls. Two doors. Same seal.   ▸",
+      back
+    );
+}
+function bigPrint(w) {
+  const a = w.roll[w.index];
+  grid();
+  const picking = w.kind === "cover";
+  const x = 48,
+    y = 19;
+  block(x + 3, y + 4, 224, 136, black);
+  block(x, y, 224, 136, paper);
+  drawPrint(a, x + 5, y + 5, 214, 120, w.then);
+  sprite("tape_pink", 66, 16);
+  sprite("tape_mint", 224, 15);
+  textAt(caption[a.id], x + 8, 145, ink);
+  textAt("★".repeat(a.stars || 3), x + 215, 145, ink, 0, "right");
+  tag(
+    (picking ? "Choose your cover" : w.pick ? "Hang a print" : w.then ? "THEN" : "PRINTS") +
+      " • " +
+      (w.index + 1) +
+      "/" +
+      w.roll.length,
+    160,
+    3,
+    gold
+  );
+  textAt("←", 23, 81, paper, 0, "center");
+  textAt("→", 295, 81, paper, 0, "center");
+  hit(0, 0, 48, 160, () => shiftIndex(-1));
+  hit(272, 0, 48, 160, () => shiftIndex(1));
+  footer(
+    picking
+      ? "Enter • Print this cover    Esc • Edit"
+      : w.pick
+        ? "Enter • Pin this one"
+        : a.then
+          ? "T • Then and now    Esc • Back"
+          : "← →   Browse    Esc • Back",
+    picking || w.pick ? () => activate() : back
+  );
+  hit(48, 15, 224, 142, () => activate());
+}
+function lensScreen(w) {
+  drawPrint(w.a, 0, 0, 320, 180);
+  const [x, y, name] = clues[w.clue];
+  shade("#09051655");
+  const lx = w.lx,
+    ly = w.ly;
+  g.save();
+  g.beginPath();
+  g.arc(lx, ly, 40, 0, PI * 2);
+  g.clip();
+  drawPrint(w.a, -lx, -ly, 640, 360);
+  if (w.clue === "lights")
+    for (const d of [-14, 14]) {
+      const xx = 2 * x - lx + d,
+        yy = 2 * y - ly;
+      glow(xx, yy, 13, gold, 0.72);
+      oval(xx, yy, 4, 3, paper);
+    }
+  if (w.clue === "pass") {
+    block(2 * x - lx - 21, 2 * y - ly - 14, 42, 25, paper);
+    textAt("SURVEY", 2 * x - lx, 2 * y - ly - 11, ink, 0, "center");
+    textAt("BRAMBLE", 2 * x - lx, 2 * y - ly, ink, 0, "center");
+  }
+  if (w.clue === "plan") sprite("plan_two_crosses", 2 * x - lx - 32, 2 * y - ly - 18, 64, 38);
+  g.restore();
+  g.strokeStyle = w.found ? mint : gold;
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(lx, ly, 40, 0, PI * 2);
+  g.stroke();
+  g.lineWidth = 1;
+  if (!w.found) edge(x - 6, y - 6, 12, 12, gold);
+  footer(w.found ? "Enter • Look closer" : "Move the lens   •   " + name, magnify);
+  hit(0, 0, 320, 162, () => {
+    locate(mouse.x, mouse.y);
+    if (w.found) magnify();
+  });
+}
+function printedCover(issue, x, y, width) {
+  g.save();
+  g.translate(x, y);
+  g.scale(width / 144, width / 144);
+  const c = issue.n ? mint : pink;
+  block(2, 3, 144, 200, black);
+  block(0, 0, 144, 200, paper);
+  for (let i = 0; i < 400; i++) block((i * 97) % 144, (i * i * 17) % 200, 1, 1, "#59363812");
+  block(4, 4, 136, 19, ink);
+  textAt("MARROWGATE", 8, 10, c);
+  textAt("NO. 0" + issue.n, 135, 10, paper, 0, "right");
+  cutout("CROWBAR", 72, 27, 24, true);
+  textAt("Q U A R T E R L Y", 72, 55, ink, 1, "center");
+  const a = photo(issue.cover);
+  block(4, 69, 136, 82, ink);
+  drawPrint(a, 6, 71, 132, 78);
+  sprite("tape_mint", 9, 65);
+  sprite("tape_pink", 110, 146);
+  textAt(caption[a.id], 72, 157, ink, 1, "center");
+  block(5, 171, 134, 24, ink);
+  textAt(issue.n ? "FOLLOW THE WATER" : "THE GILDED PERCH", 72, 174, c, 0, "center");
+  textAt("Photographs by Bo Crowman", 72, 184, paper, 0, "center");
+  g.restore();
+}
 function spreadScreen(w) {
-  block(0, 0, W, H, "#17102a");
-  const issue = p.issues[w.number];
-  const a = issue.images.map((src) => p.photos.find((v) => v.src === src));
-  sheet(11, 10, 145, 146);
-  sheet(157, 10, 152, 146);
-  textAt("CROWBAR", 21, 19, ink, 1);
-  textAt("QUARTERLY", 21, 30, "#a92d53", 1);
-  block(114, 17, 34, 20, ink);
-  textAt("#" + w.number, 131, 23, paper, 1, "center");
-  edge(18, 43, 131, 89, ink);
-  drawPrint(a[0], 20, 45, 127, 85);
-  block(24, 41, 20, 5, "#fea05fbb");
-  block(119, 126, 23, 5, "#ff9facad");
-  textAt(w.number ? "RUST AND SALVAGE" : "THE GILDED PERCH", 83, 139, ink, 1, "center");
-  textAt("MARROWGATE", 167, 18, ink, 1);
-  textAt("BY BO", 298, 18, "#912652", 1, "right");
-  for (let j = 1; j < a.length; j++) {
-    const x = 166 + ((j - 1) % 2) * 69,
-      y = 32 + Math.floor((j - 1) / 2) * 39;
-    block(x, y, 64, 37, ink);
-    drawPrint(a[j], x + 2, y + 2, 60, 33);
-    if (!w.number) wrap(a[j].caption, x + 1, y + 41, 62, ink);
-  }
-  if (w.number) {
-    textAt("Two doors.", 238, 114, ink);
-    textAt("One mark.", 238, 125, ink);
-    textAt("Find the water.", 238, 136, "#923256");
+  const issue = w.issue;
+  grid();
+  if (w.kind === "wall" || w.index === 0) {
+    printedCover(issue, 22, 7, 107);
+    sprite("tape_yellow", 66, 4);
+    sprite("sheet_tall", 151, 9);
+    sprite("tape_pink", 204, 5);
+    if (w.kind === "wall") {
+      textAt(flag("answer") && issue.n === 0 ? "In pencil" : "On the wall", 165, 25, ink, 1);
+      wrap(w.line, 165, 53, 124, ink, 12);
+      sprite("stamp_you_were_there", 185, 117);
+    } else {
+      textAt(issue.n ? "ISSUE ONE" : "ISSUE ZERO", 165, 26, ink, 1);
+      let y = 48;
+      for (const id of issue.page) {
+        textAt(caption[id], 165, y, ink);
+        y += 11;
+      }
+      textAt("Sales  +" + issue.earnings + " Marks", 165, 122, "#a9254c");
+    }
+  } else if (w.index === 1) {
+    const n = issue.page.length;
+    issue.page.forEach((id, i) => {
+      const x = 18 + (i % 3) * 98,
+        y = n > 3 ? 11 + Math.floor(i / 3) * 73 : 44;
+      sprite("snapshot", x, y, 91, 70);
+      drawPrint(photo(id), x + 5, y + 5, 78, 44);
+      textAt(caption[id], x + 44, y + 53, ink, 0, "center");
+      sprite(i % 2 ? "tape_pink" : "tape_yellow", x + 35, y - 3);
+    });
   } else {
-    textAt("LAST NIGHT AT THE PERCH", 166, 102, "#8b2550");
-    wrap("By morning only the rain was left. These frames are for Mags.", 166, 114, 131, ink, 10);
-    if (issue.post.length) textAt("Left in place • " + issue.post.length, 166, 142, ink);
+    const a = photo(issue.n ? "tannery_01" : "hotel_01");
+    heading("THEN AND NOW");
+    block(6, 36, 308, 115, paper);
+    drawPrint(a, 10, 40, 149, 84, true);
+    drawPrint(a, 161, 40, 145, 84);
+    textAt(issue.n ? "Halvorsen & Daughters" : "Opening night • 1931", 18, 133, ink);
+    textAt(issue.n ? "A ladder to a sealed door" : "Thursday • Last night", 169, 133, ink);
   }
-  block(19, 164, 60, 13, "#ffffff13");
-  textAt("Save PNG", 49, 168, mint, 0, "center");
-  textAt("+" + issue.pay + " Marks    +3 Cred", 163, 168, gold, 0, "center");
-  textAt("Enter  ▸", 295, 168, paper, 0, "right");
-  hit(10, 160, 80, 20, downloadIssue);
-  hit(91, 160, 229, 20, back);
+  if (w.kind === "wall") footer("Enter • Back to the street", back);
+  else {
+    footer("P  Save PNG      ← →  Pages      Esc  Done");
+    hit(0, 162, 115, 18, downloadIssue);
+    hit(116, 162, 96, 18, () => shiftIndex(1));
+    hit(215, 162, 105, 18, back);
+    hit(0, 0, 320, 161, () => shiftIndex(1));
+  }
 }
 function downloadIssue() {
-  const out = document.createElement("canvas"),
-    k = 5;
-  out.width = 320 * k;
-  out.height = 161 * k;
-  const a = out.getContext("2d");
-  a.imageSmoothingEnabled = false;
-  a.drawImage(canvas, 0, 0, 320, 161, 0, 0, out.width, out.height);
+  const out = document.createElement("canvas");
+  out.width = 1152;
+  out.height = 1600;
+  const previous = g;
+  g = out.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  try {
+    g.scale(4, 4);
+    grid(288, 400);
+    const issue = menu.issue;
+    printedCover(issue, 72, 8, 144);
+    sprite("tape_yellow", 124, 3, 40, 12);
+    const a = photo(issue.n ? "tannery_01" : "hotel_01");
+    block(6, 216, 276, 76, paper);
+    drawPrint(a, 8, 218, 135, 72, true);
+    drawPrint(a, 145, 218, 135, 72);
+    tag("THEN", 31, 273);
+    tag("NOW", 258, 273);
+    issue.page.forEach((id, i) => {
+      let x = 8 + (i % 3) * 92,
+        y = 300 + Math.floor(i / 3) * 49;
+      block(x, y, 88, 47, paper);
+      drawPrint(photo(id), x + 2, y + 2, 84, 34);
+      textAt(caption[id], x + 44, y + 38, ink, 0, "center");
+    });
+    if (issue.page.length <= 3) {
+      cutout("ROOKERY ROW", 144, 358, 16, true);
+      textAt("CROWBAR QUARTERLY   •   PRINTED UPSTAIRS AT MA'S", 144, 382, paper, 0, "center");
+    }
+  } finally {
+    g = previous;
+  }
   const link = document.createElement("a");
   link.href = out.toDataURL();
-  link.download = "Crowbar Quarterly - Issue " + menu.number + ".png";
+  link.download = "Crowbar Quarterly - Issue " + menu.issue.n + ".png";
   link.click();
+}
+function render() {
+  buttons = [];
+  g = ctx;
+  const w = menu;
+  if (aim && !w) return viewfinder();
+  if (p) drawWorld();
+  else sprite("social_320x180", 0, 0);
+  if (p && t - p.flash < 0.15 && !prefs.flashSafe) shade("#fff4db66");
+  if (!w) {
+    if (p) hud();
+    return;
+  }
+  switch (w.kind) {
+    case "title":
+      return menuTitle();
+    case "talk":
+      return talkScreen();
+    case "map":
+      return mapScreen();
+    case "encounter":
+      return encounterScreen();
+    case "options":
+    case "pause":
+      return optionScreen();
+    case "chapter":
+      if (street()) {
+        sprite(
+          p.day === 3 ? "street_sunday_empty" : "street_thursday_empty",
+          -r(100 + Math.sin(t * 0.1) * 82),
+          -16
+        );
+        part("train_7_el_with_train", r(330 - ((t * 140) % 1070)), -16, 0, 0, 704, 57);
+        drizzle(74);
+        shade("#10092288");
+      } else block(0, 0, 320, 180, black);
+      if (w.title) cutout(w.title, 160, 52, 26, true);
+      center(w.line, 91, cream);
+      center(w.sub, 106, gold);
+      center("Enter  ▸", 153, mint);
+      break;
+    case "still": {
+      const im = images[w.pic];
+      if (im.width < 300) {
+        grid(320, 180, true);
+        sprite(w.pic, 160 - im.width / 2, 75 - im.height / 2);
+        sprite("tape_yellow", 146, 72 - im.height / 2);
+      } else if (im.width > 320) sprite(w.pic, -244, -20);
+      else sprite(w.pic, 0, 0);
+      if (w.pic === "letter_photo" && p.hung) {
+        drawPrint(photo(p.hung), 165, 63, 25, 16);
+        block(165, 63, 25, 16, "#77778d70");
+      }
+      if (measure(w.line) > 300) {
+        block(0, 152, 320, 28, ink);
+        wrap(w.line, 9, 157, 302, cream, 10);
+      } else footer(w.line + "  ▸");
+      break;
+    }
+    case "notice":
+    case "letter": {
+      shade();
+      const letter = w.kind === "letter";
+      sprite("sterling_holt_sheet", 65, 31);
+      if (!letter) {
+        block(65, 31, 188, 12, ink);
+        textAt(w.title, 72, 33, paper, 1);
+        w.lines.forEach((s, i) => textAt(s, 78, 55 + i * 17, ink));
+      } else {
+        let y = 48;
+        for (const id of [
+          "let.head",
+          "let." + w.theme,
+          "let.key",
+          "let.touch",
+          "let.sign",
+          p.hoard ? "let.ps_take" : "let.ps_leave"
+        ])
+          y = wrap(script(id), 74, y, 170, ink, 9) + 3;
+      }
+      strip("Enter • Continue");
+      break;
+    }
+    case "info":
+      grid(320, 180, true);
+      sheet(14, 20, 292, 138);
+      tag(w.title, 160, 14, gold);
+      {
+        let y = 36;
+        for (const s of w.lines) y = wrap(s, 23, y, 275, ink, 10) + 3;
+      }
+      footer("Enter • Back");
+      break;
+    case "object":
+    case "bedroom": {
+      grid(320, 180, true);
+      if (w.pic) sprite(w.pic, 13, 12);
+      else {
+        const im = images[w.icon] ? w.icon : "icon_field_journal";
+        sprite("sheet_note", 13, 50);
+        sprite(im, 47, 62, 48, 48);
+      }
+      tag(w.title, 227, 28, gold);
+      if (w.line) wrap(w.line, 154, 48, 150, paper, 10);
+      w.options.forEach((a, i) => option(154, 102 + i * 20, 152, 17, i));
+      return;
+    }
+    case "contact":
+    case "desk":
+      return photoGrid(w);
+    case "album":
+    case "cover":
+      return bigPrint(w);
+    case "lens":
+      return lensScreen(w);
+    case "compare":
+      grid();
+      heading("EVIDENCE");
+      drawPrint(w.a, 6, 40, 152, 86);
+      drawPrint(w.b, 162, 40, 152, 86);
+      strip(w.title);
+      break;
+    case "spread":
+    case "wall":
+      return spreadScreen(w);
+  }
+  hit(0, 0, 320, 180, back);
+}
+
+function mapScreen() {
+  grid(320, 180, true);
+  center(rooms[m.id], 6, gold, 1);
+  const [cols, rows] = m.size_tiles,
+    k = Math.min(6, 285 / cols, 117 / rows),
+    x = 160 - (cols * k) / 2,
+    y = 78 - (rows * k) / 2;
+  const dot = (o, c, size) => {
+    const w = Math.max(2, r(size * k));
+    block(x + (o.x + 0.5) * k - w / 2, y + (o.y + 0.5) * k - w / 2, w, w, c);
+  };
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++)
+      block(x + i * k, y + j * k, Math.ceil(k), Math.ceil(k), free(i, j) ? "#524262" : "#20162d");
+  for (const q of route) dot(q, gold, 0.35);
+  for (const q of interactive()) if (["exit", "story", "npc"].includes(q.kind)) dot(q, mint, 0.8);
+  for (const q of scenes()) if (!seen(q.id)) dot(q, gold, 0.75);
+  for (const q of guards) if (!q.dismissed) dot(q, red, 1.1);
+  dot(p, black, 1.8);
+  dot(p, cream, 1.1);
+  center("White • Bo     Gold • Photos     Green • Places", 145, mint);
+  footer("Enter • Field journal", back);
+  hit(0, 0, 320, 162, back);
 }

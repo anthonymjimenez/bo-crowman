@@ -1,81 +1,77 @@
-[![Bo Crowman on the rooftops of Marrowgate. Sneak. Snap. Publish.](art/key-art/banner_960x240.png)](https://anthonymjimenez.github.io/bo-crowman/)
+[![Bo Crowman on the rooftops of Marrowgate](art/key-art/banner_960x240.png)](https://anthonymjimenez.github.io/bo-crowman/)
 
 # Bo Crowman
 
-**[Play in your browser](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.1.2](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.1.2) · [Report a bug](https://github.com/anthonymjimenez/bo-crowman/issues/new)
+**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.2.0](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.2.0) · [Finish a v0.1.2 save](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/)
 
-The Gilded Perch Hotel comes down at dawn. Tonight, Bo and Mags are sneaking in for one last roll of film. Somewhere below the ballroom, they find a door older than the hotel.
+Three parcels left. Rent is due Sunday. By dawn, the Gilded Perch will be gone.
 
-You play Bo, a crow who photographs the places Marrowgate is about to lose. Get past the night watch, choose what to take or leave, and turn your photographs into *Crowbar Quarterly*.
+Bo is a courier. Mags has a camera and a plan. If they can get inside the hotel tonight, they might sell enough copies of *Crowbar Quarterly* to keep Bo in his flat.
 
-## Your first night
+[![Rookery Row in the rain](media/row.png)](https://anthonymjimenez.github.io/bo-crowman/) [![The Gilded Perch through the viewfinder](media/first.png)](https://anthonymjimenez.github.io/bo-crowman/)
 
-Open the game on a desktop or laptop in Chrome or Firefox. Select **New game** and press **Enter**. To play offline, download [Bo-Crowman-v0.1.2.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.1.2/Bo-Crowman-v0.1.2.html) and open it in your browser.
+## Start here
 
-Follow the gold trail through the gate. At the broken floor, line up with the three yellow arrows, face up and tap **Space**. Inside the ballroom, press **P** to raise your camera. Story photographs always work, even on an empty roll.
+Open the game on a computer in Chrome or Firefox. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
 
-| Action | Controls |
+Short on time? **First look • Ballroom** puts you beside Mags. Press **P** and give the room a few seconds. The preview has no autosave, so you can try it without affecting a playthrough.
+
+| Action | Keys |
 | --- | --- |
-| Open the record player from the title screen | M or click the turntable |
-| Walk | WASD, arrow keys or click a destination |
-| Interact or confirm | E or Enter |
-| Sneak, run, hop | C, hold Shift, Space |
-| Peek | Hold Alt and a direction |
-| Raise or lower the camera | P or right click |
-| Aim, cycle subjects, zoom | Arrow keys, Tab, Z |
-| Take a photo | Enter or left click |
-| Flashlight, caw, throw a pebble, eat | L, Q, F, R |
-| Toggle flash while framing | F |
-| Open the journal or toggle the trail | Tab or G |
-| Pause or go back | Esc |
+| Walk, follow the trail, show or hide it | Arrows or WASD, X, G |
+| Talk, use something, confirm | E or Enter |
+| Hop a gap, run, sneak | Space with a direction, hold Shift, C |
+| Look ahead, use the torch | Hold Alt and a direction, L |
+| Caw, throw a pebble, eat a rice cake | Q, F, R |
+| Raise or lower the camera | P |
+| Change subjects, zoom where available, toggle flash | Tab, Z, F |
+| Take a picture | Enter or click |
+| Align two pictures, steady them, confirm | Arrows, T, Enter |
+| Inspect a print with the lens | Arrows or pointer, then Enter |
+| Open the journal, map and prints | Tab |
+| Pause, save, go back | Esc |
+| Open the record player from the title | M |
 
-**Saving** uses one slot in your browser. Choose **Esc → Save and quit** before leaving. Return to the same address and browser profile to continue. The online and offline copies have separate saves. Clearing site data can erase progress.
+## Make a paper
 
-## Soundtrack
+Your first picture teaches you how to hold an old photo up to the same place today. After that you have five frames to spend at the hotel. Three extra shots stay in reserve for the story. You can head downstairs early. The contact sheet will show the pictures you left behind.
 
-*Marrowgate* plays on the title screen and during regular exploration. Press **C** to sneak past the ballroom dog or the tannery patrols and *Bojack Crowman* fades in. Stop sneaking or leave the guarded room and *Marrowgate* returns.
+Develop your film on the left side of the Nest. At the desk, choose three prints and decide which belongs on the front. Paste a copy on Rookery Row. Remember where you left it.
 
-To switch off the sneak track, open **Settings → Record player** and turn **Sneak music** off. You can also press **M** on the title screen or use the turntable at the Nest. **Lift needle** mutes all music and **Drop needle** restores your previous volume.
+In Issue One, keep the three pieces of evidence together. Add up to three other prints, then press **P** to choose the cover. On a finished issue **P** saves a 1152 × 1600 PNG. Browse the pages with the arrows. You can return to published issues from the journal.
 
-## What's in v0.1.2
+![A printed copy of Crowbar Quarterly](media/issue-zero.png)
 
-The prologue and Chapter 1, *Rust and Salvage*, span 13 maps. You can enter the hotel two ways and the tannery four ways. Photograph a guard to learn their patrol, or use evidence to talk your way out of a Standoff.
+## Sound and saves
 
-Back at the Nest, develop your film and put together two issues of *Crowbar Quarterly*. Your first selection becomes the cover. Choose **Save PNG** on the finished spread to keep a copy.
+*Marrowgate* plays around town. *Featherfoot* is the original *Bojack Crowman* game mix. It fades in when Bo sneaks in a guarded room and fades out when he stops, runs, hides, opens the camera or leaves. The record player lets you switch this track off. Settings also control voices, effects, reduced flashes, camera speed and assistance.
 
-<details>
-<summary>See an issue exported from the game · contains prologue clues</summary>
+The game saves in the current browser. Use Esc before closing. Online and offline copies have separate saves. This chapter has its own save slot. For a game started online in v0.1.2, open the [previous build](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/) in the same browser and profile.
 
-![Issue zero of Crowbar Quarterly, with the Gilded Perch ballroom on the cover](media/issue-zero.png)
+For offline play, download [Bo-Crowman-v0.2.0.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.2.0/Bo-Crowman-v0.2.0.html). The single file includes the game, pictures, fonts and audio.
 
-</details>
+## Build and test
 
-This prototype is designed for keyboard and mouse. Dialogue, companion movement and climbing are still being refined. AI tools assisted with art, writing, programming and the track *Marrowgate*.
-
-## Build from source
-
-The game runs on a 320 × 180 HTML canvas with JavaScript and native browser audio. Python 3.10 or newer packages the game with its standard library.
+Python 3.10 or newer builds the game with the standard library. The browser runs the JavaScript on a 320 × 180 canvas.
 
 ```sh
 git clone https://github.com/anthonymjimenez/bo-crowman.git
 cd bo-crowman
 python3 build.py
+node tests/offline.cjs
 ```
 
-Open `Play Bo Crowman.html` locally. The build also produces `Bo Crowman - web.zip` for static hosting and `site/` for the [GitHub Pages branch](https://github.com/anthonymjimenez/bo-crowman/tree/gh-pages).
+The build creates `Play Bo Crowman.html`, `Bo Crowman - web.zip` and `site/`. The [Pages branch](https://github.com/anthonymjimenez/bo-crowman/tree/gh-pages) also retains the previous build under `v0.1.2/`.
 
-| Path | Contents |
+| Files | What to edit |
 | --- | --- |
-| [scripts/](scripts/) | Movement, guard behavior, story, photography, publishing and rendering |
-| [audio/](audio/) | Game mixes of *Bojack Crowman* and *Marrowgate* |
-| [data/](data/) | Subjects, items, opponents, equipment and tuning values |
-| [art/level-maps/data/](art/level-maps/data/) | Floor plans, connections, lighting and patrol routes |
-| [tests/](tests/) | Simulated and browser playthroughs |
+| [data/chapter.json](data/chapter.json) | Speaker, dialogue and optional portrait expression, keyed by scene |
+| [art/new-art/](art/new-art/) | Camera views, street layers, rooms, paper pieces and lettering |
+| [art/level-maps/data/](art/level-maps/data/) | Floor plans, lighting and patrols |
+| [scripts/](scripts/) | Playable route, photography, print layout, encounters and rendering |
+| [audio/](audio/) and [data/clips.txt](data/clips.txt) | Game mixes, source takes and clips selected for the build |
+| [tests/](tests/) | Route simulation, real keyboard, audio and PNG checks |
 
-## Test a build
+The offline simulation uses Node 20 or newer. It covers the chapter, photo choices, routes, rent outcomes and save recovery. Run `node tests/browser.cjs` with Playwright and Chrome installed. Run `node tests/firefox.cjs` with Firefox installed. Set `FIREFOX` to its executable if needed. Set `STILLS` to a directory to capture scenes during the Chrome test.
 
-Run `node tests/offline.cjs` with Node 20 or newer after building. The simulation checks the story route, all entrances, save recovery, both issues, Standoffs, sneak music and ending conditions.
-
-For the browser checks, run `node tests/browser.cjs` with Playwright and Google Chrome installed. Run `node tests/firefox.cjs` with Firefox installed. Both tests check playback, transitions and muting. Set `FIREFOX` to the executable path if it differs from the default macOS location.
-
-When reporting a problem, include the browser, room, last action and what happened. A screenshot of the field journal map helps locate the exact spot.
+[Report a bug](https://github.com/anthonymjimenez/bo-crowman/issues/new) with the room, last action, expected result and browser.

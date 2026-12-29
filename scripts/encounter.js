@@ -27,6 +27,7 @@ function startEncounter(guard, success) {
     cfg.standFleeMin +
       cfg.standFleeBonus * m.connections.filter((a) => dist(a, p) < cfg.standFleeRange).length
   );
+  voice(f.portrait);
   show(f);
 }
 function endEncounter(f, outcome, special) {
@@ -63,14 +64,20 @@ function attempt(f, action, evidence) {
     if (!evidence) {
       const choices = p.photos
         .filter((a, i, arr) => arr.findIndex((b) => a.id === b.id) === i)
-        .sort((a, b) => +!!subjects[b.id]?.evidence_tag - +!!subjects[a.id]?.evidence_tag);
+        .sort(
+          (a, b) =>
+            +!!subjects[b.id.replace("_", ".sub.")]?.evidence_tag -
+            +!!subjects[a.id.replace("_", ".sub.")]?.evidence_tag
+        );
       return optionMenu(
         "Show evidence",
-        choices.map((a) => [a.caption, () => attempt(f, action, a)]),
+        choices.map((a) => [caption[a.id], () => attempt(f, action, a)]),
         () => show(f)
       );
     }
-    accepted = !!f.opp.weakness_tags && subjects[evidence.id]?.evidence_tag === f.opp.weakness_tags;
+    accepted =
+      !!f.opp.weakness_tags &&
+      subjects[evidence.id.replace("_", ".sub.")]?.evidence_tag === f.opp.weakness_tags;
     if (accepted) special = "evidence_win";
     else feedback = "That's a nice photo. What's it got to do with me?";
   }

@@ -19,7 +19,8 @@ node_modules/
 /docs/
 /audio/*
 !/audio/Marrowgate.mp3
-!/audio/Bojack Crowman.mp3
+!/audio/Featherfoot.mp3
+!/audio/new-sound/
 /art/_generator/
 /art/mockups/
 /art/**/_previews/

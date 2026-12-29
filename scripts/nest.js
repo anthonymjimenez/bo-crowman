@@ -1,375 +1,390 @@
-function issueSlots() {
-  return p.issues.length
-    ? TUNE("zine.photo_slots") + TUNE("zine.cover_slots")
-    : TUNE("zine.issue0.photo_slots");
+const coverLines = {
+  hotel_01: "ball",
+  hotel_02: "chan",
+  hotel_03: "clock",
+  hotel_04: "desk",
+  hotel_05: "piano",
+  hotel_06: "door",
+  hotel_07: "mags",
+  hotel_08: "puddle",
+  hotel_09: "van",
+  hotel_10: "bed",
+  hotel_11: "chair",
+  hotel_12: "chief",
+  hotel_13: "post",
+  tannery_01: "was",
+  tannery_07: "wants",
+  tannery_08: "under"
+};
+const rollFor = (n) =>
+  p.photos.filter((a) => (n === 0 ? a.day === 0 : a.day !== 0 && a.id !== "nest_03_look_back"));
+function station(id) {
+  if (id === "records") return recordPlayer();
+  if (id === "album") return album();
+  if (id === "film") return develop();
+  if (id === "desk") return booked() || p.day === 3 ? archive() : desk();
+  if (id === "phone") {
+    if (p.day !== 2 || !flag("answer")) return message("No new messages");
+    fx("VOX_phone_clicks");
+    p.flags.call = true;
+    done();
+    return say("c1.21.machine clk.10 clk.11");
+  }
+  if (id === "wall") {
+    if (!p.photos.length) return;
+    if (!p.hung && p.day === 2 && flag("answer"))
+      return say("wall.1", () =>
+        album(
+          p.photos,
+          () => {},
+          (a) => {
+            p.hung = a.id;
+            fx("pin_print");
+            done(null, "Pinned • " + caption[a.id]);
+          }
+        )
+      );
+    if (p.hung) return still(photo(p.hung).pic, "One for the wall • " + caption[p.hung], () => {});
+    return album();
+  }
+  if (id === "window")
+    return p.day === 3 && flag("receipt")
+      ? ending()
+      : still(p.day === 3 ? "nest_01_c" : "nest_01_a", "Marrowgate • From my window", () => {});
+  if (id === "rest") {
+    if (p.day === 2 && p.hung && flag("call")) return sunday();
+    message(objective().text);
+  }
 }
 function develop() {
-  let roll = p.photos.filter((a) => !a.ready);
-  if (!roll.length) return album();
-  for (const a of roll) a.ready = true;
-  save();
-  const after = () => {
-    if (!p.issues.length)
-      talk(
-        "bo",
-        "Sterling-Holt. The van belonged to them. If I put these pictures in Crowbar Quarterly, maybe somebody will know why.",
-        null,
-        3
-      );
-    else if (flag("returned")) talk("bo", "Two doors. Same seal. Time for another issue.");
-  };
-  show({ kind: "develop", roll, index: 0, back: after });
-}
-function desk() {
-  if (p.issues.length === 2) return archive();
-  if (p.issues.length === 1 && !flag("returned"))
-    return talk("bo", "Next issue needs a lead. The van, the tannery, that symbol over the door…");
-  let roll = unspent().filter((a) => a.ready);
-  if (roll.length < issueSlots())
-    return talk(
-      "bo",
-      unspent().length >= issueSlots()
-        ? "I need to develop the film first. The darkroom is on the left."
-        : "I need " +
-            (issueSlots() - roll.length) +
-            " more developed prints. Extras count. P raises the camera here, too."
-    );
-  show({ kind: "desk", index: 0, roll, selected: [], back: () => {} });
-}
-function choosePrint() {
-  let w = menu,
-    i = p.photos.indexOf(w.roll[w.index]);
-  if (w.selected.includes(i)) w.selected.splice(w.selected.indexOf(i), 1);
-  else if (w.selected.length < issueSlots()) w.selected.push(i);
-  if (w.selected.length === issueSlots()) w.index = w.roll.length;
-  else w.index = (w.index + 1) % w.roll.length;
-}
-function publish() {
-  let indices = menu.selected,
-    issue = p.issues.length;
-  if (indices.length !== issueSlots() || indices.some((i) => p.photos[i].issue != null)) return;
-  let stats = issueValue(indices);
-  p.issues.push({ images: indices.map((i) => p.photos[i].src), ...stats, post: p.post });
-  indices.forEach((i) => (p.photos[i].issue = issue));
-  p.post = [];
-  p.marks += stats.pay;
-  p.cred += TUNE("zine.cred_per_issue");
-  event("publish", stats.pay);
-  save();
+  if (booked() || p.day === 3 || flag("develop" + p.day)) return album();
+  const n = p.day - 1,
+    roll = rollFor(n);
+  fx("darkroom_slosh");
   show({
-    kind: "spread",
-    number: issue,
-    back: () =>
-      talk(
-        "bo",
-        "Crowbar Quarterly #" +
-          issue +
-          " • " +
-          stats.pay +
-          " Marks and 3 Cred. " +
-          (issue
-            ? "I ran a red thread between the doors. The string goes straight through the canal."
-            : "Pip left a note on the counter. Same company just bought Halvorsen Tannery. Time to visit the Lint Trap."),
-        null,
-        1
-      )
+    kind: "contact",
+    roll,
+    index: 0,
+    back: () => {
+      for (const a of roll) a.ready = true;
+      const finish = () => {
+        p.flags["develop" + p.day] = true;
+        done(null, "Zine desk • Right of the darkroom");
+      };
+      if (n === 0)
+        return say("c1.02.mags", () =>
+          inspect(photo("hotel_07"), "lights", () => say("lup.1 lup.2 c1.02.want", finish))
+        );
+      compare("hotel_06", "tannery_08", "Two doors. Same seal.", () => say("c1.20.dev", finish));
+    }
   });
 }
-function archive() {
-  if (!p.issues.length) return talk("bo", "A whole shelf for one issue. I like my odds.");
+function compare(a, b, title, back) {
+  show({ kind: "compare", a: photo(a), b: photo(b), title, back });
+}
+function album(roll = p.photos, back = () => {}, pick = null) {
+  if (!roll.length) {
+    message("No photographs yet");
+    return back();
+  }
+  show({ kind: "album", roll, back, pick });
+}
+function archive(back = () => {}) {
+  if (!p.issues.length) {
+    message("No issues yet");
+    return back();
+  }
   optionMenu(
     "Crowbar Quarterly",
-    p.issues.map((a, i) => [
-      "Issue #" + i + " • " + a.pay + " Marks",
-      () => show({ kind: "spread", number: i, back: archive })
-    ])
+    p.issues.map((issue, n) => [
+      "Issue " + (n ? "One" : "Zero") + " • " + caption[issue.cover],
+      () => spread(issue, back)
+    ]),
+    back
   );
 }
-function album(roll = p.photos, back = () => {}, name = "Contact sheet") {
-  if (!roll.length) return message("No prints yet");
-  show({ kind: "album", roll, back, name, index: 0 });
+function desk() {
+  if (!flag("develop" + p.day)) return say("c1.02.leave");
+  const n = p.day - 1;
+  const roll = rollFor(n);
+  const choices = n
+    ? [
+        ...proof,
+        ...roll.filter((a) => people.includes(a.id)).map((a) => a.id),
+        ...roll.filter((a) => !people.includes(a.id) && !proof.includes(a.id)).map((a) => a.id)
+      ]
+    : roll.map((a) => a.id);
+  show({
+    kind: "desk",
+    n,
+    roll: choices.map(photo),
+    selection: n ? [...proof] : [],
+    back: () => {}
+  });
 }
-function station(index) {
-  switch (index) {
-    case 1:
-      return develop();
-    case 2:
-      return album(p.photos.filter((a) => a.ready));
-    case 3:
-      return desk();
-    case 4:
-      return journal(4);
-    case 5:
-      return rest();
-    case 7:
-      return album(
-        p.photos.filter((o) => o.ready),
-        () => {},
-        "Gallery wall"
-      );
-    case 8:
-    case 16:
-      return journal(5);
-    case 9:
-    case 23:
-      return talk("bo", p.letter || "Just a coupon for tea. Ma, I live upstairs.");
-    case 10:
-      return talk(
-        "bo",
-        p.variant
-          ? "A breath. Two small clicks. Then the line goes dead. …Mags?"
-          : "Pip left a message. “Bo, come by the shop. I've got something for that camera.”",
-        null,
-        3
-      );
-    case 11:
-      return recordPlayer();
-    case 12: {
-      const count = Math.min(p.tin, TUNE("inventory.snack_cap") - p.snacks);
-      p.snacks += count;
-      p.tin -= count;
-      heal(20);
-      save();
-      return message("Tea • " + p.snacks + " snacks packed");
+function choosePrint() {
+  const w = menu,
+    a = w.roll[w.index];
+  if (!a) return finishDesk();
+  const s = w.selection,
+    i = s.indexOf(a.id);
+  if (w.n && proof.includes(a.id)) {
+    message("The three clues stay together");
+    return;
+  }
+  if (i >= 0) s.splice(i, 1);
+  else if (s.length < (w.n ? 6 : 3)) s.push(a.id);
+  else return message("Remove a print before adding another");
+  fx("pin_print");
+  if (!w.n && s.length === 3) finishDesk();
+}
+function finishDesk() {
+  const w = menu;
+  if (w.selection.length < 3) return message("Choose three prints");
+  const cover = w.selection
+    .filter((id) => coverLines[id] && (!w.n || proof.includes(id)))
+    .map(photo);
+  show({ kind: "cover", roll: cover, selection: [...w.selection], back: () => show(w) });
+}
+function publish() {
+  const w = menu,
+    n = p.issues.length,
+    cover = w.roll[w.index].id;
+  const page = [cover, ...w.selection.filter((id) => id !== cover)];
+  const earnings = (n ? 33 : 26) + page.reduce((v, id) => v + photo(id).stars * 2, 0);
+  const issue = { n, page, cover, earnings, theme: coverLines[cover] };
+  p.issues.push(issue);
+  p.marks += earnings;
+  event("publish");
+  done();
+  spread(issue, () => {
+    if (!n) return say("zine.0.done zine.0.next");
+    say("zine.1.cov_" + issue.theme + " zine.1.string");
+  });
+}
+function spread(issue, back) {
+  show({ kind: "spread", issue, roll: [0, 1, 2], back });
+}
+function paste(id) {
+  const old = p.walls.find((w) => w.id === id);
+  if (old) {
+    const issue = p.issues[old.issue];
+    if (old.issue === 0 && p.day >= 2) {
+      p.flags.answer = true;
+      done();
+      return show({
+        kind: "wall",
+        issue,
+        line: script("ans." + issue.theme),
+        back: () => say("c1.21." + lastIssue().theme)
+      });
     }
-    case 13:
-      if (flag("gift") && !p.items["shiny.08"])
-        return chooseItem({ id: "shiny.08", kind: "shiny", x: 24, y: 4 });
-      if (flag("fed")) return message("Pecks will find it at dawn");
-      if (!p.snacks) return message("An empty feeder • try Ma's");
-      return talk("bo", "Something for Pecks?", [
-        [
-          "Leave a rice cake",
-          () => {
-            p.snacks--;
-            p.flags.fed = true;
-            save();
-          }
-        ],
-        ["Maybe later", () => {}]
-      ]);
-    case 14:
-    case 21:
-      p.flags.water = true;
-      save();
-      return message("Watered • a new leaf is uncurling");
-    case 15:
-      return journal();
-    case 17:
-      return talk(
-        "bo",
-        "One of the button eyes came loose. Mags sewed it on upside down. Looks better that way.",
-        null,
-        1
+    return show({ kind: "wall", issue, line: "Still here. Still dry.", back: () => {} });
+  }
+  if (p.day === 1 && p.walls.length >= 5) return message("Save a wall for the next issue");
+
+  p.walls.push({ issue: p.issues.length - 1, id });
+  fx("paste_brush");
+  done();
+  show({
+    kind: "wall",
+    issue: lastIssue(),
+    line: "Fresh paste • " + p.walls.length + " of 6 walls",
+    back: () => {}
+  });
+}
+function teaShop() {
+  if (p.day === 3) {
+    if (flag("receipt")) return say("sun.stairs");
+    const paid = p.marks >= 120;
+    p.paid = paid;
+    return say(paid ? "sun.paid1" : "sun.short1 sun.short2", () => {
+      p.marks = Math.max(0, p.marks - 120);
+      p.flags.receipt = true;
+      fx("coins");
+      done();
+      notice(
+        "Receipt",
+        ["Rookery Row • Top floor", "120 Marks • PAID", "Your new owner", "STERLING-HOLT"],
+        () => say((paid ? "sun.bo_paid" : "sun.bo_short") + " sun.stairs")
       );
-    case 18:
-    case 20:
-      return raiseCamera();
+    });
   }
-}
-function variant() {
-  if (p.cred > p.hoard && p.cred >= TUNE("standing.v1.vesper_letter_cred_min")) return "cred";
-  if (p.hoard > p.cred && p.hoard >= TUNE("standing.v1.dee_partner_hoard_min")) return "hoard";
-  return "neutral";
-}
-function rest() {
-  restock();
-  if (flag("fed") && !p.items["shiny.08"]) p.flags.gift = true;
-  if (p.issues.length < 2) {
-    save();
-    return card("scene_a_dawn_wake", "DAWN", "Fresh film • Nerve restored", () => {});
-  }
-  if (!p.variant) {
-    p.variant = variant();
-    p.letter = {
-      cred: "“Issue One made the rounds. Mags would be proud.”  — Vesper",
-      hoard: "“You've got an eye for value. Partners?”  — Dee",
-      neutral: "Two issues. Two doors. One owl short."
-    }[p.variant];
-    save();
-    return card("scene_b_evening_cosy", "EVENING", "The first readers", () =>
-      talk("bo", p.letter + "  The answering machine is blinking.")
+  if (!flag("tea")) {
+    const theme = p.issues[0].theme;
+    return reply("c1.03", "c1.03.hello", () =>
+      say(
+        "ma." +
+          (["ball", "bed", "chief", "door"].includes(theme) ? theme : "any") +
+          " c1.03.gift c1.03.window c1.03.wall",
+        () => {
+          p.snacks += 2;
+          p.flags.tea = true;
+          done(null, "Paste a copy • Look for a bare wall");
+        }
+      )
     );
   }
-  save();
-  card(
-    { cred: "scene_g1_code_leaning", hoard: "scene_g2_hoard_leaning" }[p.variant] ||
-      "scene_f_cliffhanger",
-    "THREE KNOCKS",
-    "An envelope slides under the door.",
-    ending
-  );
-  fx("knock");
+  return optionMenu("Ma's Tea • " + p.marks + " Marks", [
+    [
+      "Rice cake • 2 Marks",
+      () => {
+        p.snacks++;
+        p.marks -= 2;
+        done(null, "Still warm");
+      },
+      p.marks < 2
+    ],
+    ["Ask for a picture", () => say("ask.ma", () => raiseCamera("row_03"))],
+    ["Head back out", () => {}]
+  ]);
 }
-function ending() {
-  p.finished = true;
-  save();
-  show({ kind: "letter", back: credits });
-}
-function buy(item) {
-  if (p.gear.includes(item.id) || p.marks < +item.cost) return;
-  p.marks -= +item.cost;
-  p.gear.push(item.id);
-  for (let change of item.effects.split(";")) {
-    const [key, v] = change.split("=");
-    p.boost[key] = Number(v);
-  }
-  save();
-  talk(
-    "pip",
-    item.name + ". Try it out before you go. The tannery's east, past the last streetlight.",
-    null,
-    1
+function pip() {
+  if (flag("brief")) return shop();
+  if (!flag("tea") || !pasted()) return message("Meet Ma and paste a copy first");
+  still("hotel_09", "I put the picture of the van on Pip's counter.", () =>
+    reply("c1.04", "c1.04.hi", () =>
+      say("c1.04.logo c1.04.cam1 c1.04.cam2 c1.04.cam3 c1.04.brief", () => {
+        p.flags.brief = true;
+        done();
+        shop();
+      })
+    )
   );
 }
 function shop() {
-  if (p.gear.length >= p.issues.length) {
-    return talk("pip", "Fresh film? Ten Marks for twelve shots.", [
-      [
-        "Buy a roll • 10",
-        () => {
-          p.marks -= 10;
-          p.film += TUNE("film.roll_item_shots");
-          save();
-        },
-        p.marks < 10
-      ],
-      ["Leave", () => {}]
-    ]);
-  }
-  const available = DB.upgrades.filter((a) => !p.gear.includes(a.id));
-  optionMenu(
-    "Pip's bench • " + p.marks + " Marks",
-    available.map((a) => [
-      a.name + " • " + a.cost,
-      () => buy(a),
-      p.marks < +a.cost,
-      a.description.replace("->", "→")
-    ]),
-    () => {}
-  );
-}
-function teaShop() {
-  if (!flag("tea")) {
-    p.flags.tea = true;
-    const n = p.snacks + TUNE("economy.ma_gift_snacks");
-    p.snacks = Math.min(n, TUNE("inventory.snack_cap"));
-    p.tin = n - p.snacks;
-    save();
-    return talk(
-      "ma",
-      "Two rice cakes. One for you and one for… well. Take them both. I'll keep the kettle on.",
-      null,
-      2
-    );
-  }
-  talk("ma", "Still warm.", [
+  const buy = (id, cost, tip) => {
+    p.marks -= cost;
+    p.flags[id] = true;
+    if (id === "film") p.film += 12;
+    fx("coins");
+    done(null, tip);
+  };
+  optionMenu("Pip's shelf • " + p.marks + " Marks", [
     [
-      "Rice cake • 5 Marks",
-      () => {
-        p.marks -= 5;
-        p.snacks++;
-        save();
-      },
-      p.marks < 5 || p.snacks >= TUNE("inventory.snack_cap")
+      "Odd socks • Quiet feet • 8",
+      () => buy("socks", 8, "Soft landings • Quieter steps"),
+      flag("socks") || p.marks < 8
     ],
-    ["See you, Ma.", () => {}]
+    ["Film • 12 frames • 10", () => buy("film", 10, "Twelve extra frames"), p.marks < 10],
+    [
+      "Field glasses • Patrol paths • 12",
+      () => buy("glass", 12, "Patrol paths revealed"),
+      flag("glass") || p.marks < 12
+    ],
+    ["Save it for the rent", () => say("op.06.skip")]
   ]);
+}
+function ask(id) {
+  const pose = () => {
+    p.flags["ask." + id] = true;
+    save();
+    raiseCamera({ tomas: "lane_01_tomas", dee: "lane_02_dee", stall: "row_04_stall" }[id]);
+  };
+  say((id === "tomas" ? "ask.tom1 " : "") + "ask." + id, pose);
 }
 function tomas() {
-  p.flags.metTomas = true;
-  save();
-  if (seen("tannery.sub.09") && flag("staff") && !flag("reward")) {
+  if (flag("staff") && seen("tannery_09") && !flag("reward")) {
     p.flags.reward = true;
-    p.film += TUNE("film.roll_item_shots");
-    save();
-    return talk(
-      "tomas",
-      "A bat! Thirty years I kept a light on for a ghost. Keep this roll, kid. Twelve frames.",
-      null,
-      1
+    p.film += 12;
+    done();
+    return still(photo("tannery_09").pic, "Thirty years in the rafters.", () =>
+      say("c1.19.bat c1.19.roll")
     );
   }
-  if (flag("staff"))
-    return talk(
-      "tomas",
-      "The little gate west of the big one. Stay left. The stairs down are behind the lockers."
+  if (!flag("metTomas")) {
+    return say("c1.07.hello", () =>
+      reply("c1.07", "c1.07.ask", () => {
+        p.flags.metTomas = true;
+        p.flags.staff = !p.choices.includes("c1.07.c3");
+        done();
+        optionMenu("Tomas", [
+          ["Ask for a portrait", () => ask("tomas")],
+          ["Go to the yard", () => {}]
+        ]);
+      })
     );
-  talk(
-    "tomas",
-    "Been hearing a ghost in the rafters. Bring me a picture and I'll tell the night shift. I'll leave the staff door off the latch.",
+  }
+  optionMenu("Tomas", [
+    ["Ask for a portrait", () => ask("tomas")],
     [
-      [
-        "♥  I'll look for your ghost.",
-        () => {
-          p.flags.staff = true;
-          save();
-          message("Staff gate open • west of the main gate");
-        }
-      ],
-      ["■  I'll take the canal.", () => {}]
-    ]
+      "I'll find that ghost",
+      () => {
+        p.flags.staff = true;
+        done();
+        say("c1.07.r1");
+      }
+    ],
+    ["Goodnight", () => {}]
+  ]);
+}
+function distractGuards(o) {
+  const soundName = {
+    radio: "radio_races_loop",
+    valve: "valve_turn",
+    flood: "bulb_buzz_loop",
+    reel: "floor_creak"
+  }[o.id];
+  fx(soundName);
+  p.flags[o.id] = true;
+  for (const guard of guards) {
+    guard.distracted = tick + 8;
+    guard.bearing = Math.atan2(o.y - guard.y, o.x - guard.x);
+    guard.alert = 0;
+  }
+  if (o.id === "valve")
+    return still(trainPassing() ? "pump_train" : "pump_valve", script("pump.valve"), () => {});
+  message("They're looking away • Eight seconds");
+}
+function sunday() {
+  p.day = 3;
+  p.stage = "sunday";
+  enter("rookery_row", 14, 15);
+  chapter("Sunday", "Rent day.", "Seven windows have gone dark.", () => {});
+}
+function ending() {
+  p.stage = "ending";
+  save();
+  fx("knock");
+  say("c1.22.knock", () =>
+    show({
+      kind: "letter",
+      theme: lastIssue().theme,
+      back: () =>
+        still("letter_photo", script("let.photo"), () =>
+          say("let.wall let.photo2 let.photo3 let.photo4", () => {
+            message("P • Look back through the window", 6);
+          })
+        )
+    })
   );
 }
-function meetDee(exiting, pass = () => {}) {
-  const sales = Object.keys(p.items).filter(
-    (id) => items[id].sell_value > 0 && p.items[id] === "take" && !p.sold.includes(id)
+function lastShot() {
+  const a = { id: "nest_03_look_back", pic: "nest_03_street", stars: 5, day: 3, ready: true };
+  p.photos.push(a);
+  still("nest_03_gone", "By the time I lower the camera, the car is gone.", () =>
+    say("let.mine c1.22.last", () =>
+      inspect(a, "pass", () =>
+        say("next.1", () => {
+          p.finished = true;
+          p.stage = "complete";
+          save();
+          finale();
+        })
+      )
+    )
   );
-  const finish = () => {
-    p.flags[exiting ? "exitDee" : "metDee"] = true;
-    pass();
-    save();
-  };
-  const deal = () => {
-    p.flags.deal = true;
-    finish();
-  };
-  let options = sales.map((id) => [
-    "Sell " + items[id].name + " • " + items[id].sell_value,
-    () => {
-      p.sold.push(id);
-      p.marks += +items[id].sell_value;
-      deal();
-    }
-  ]);
-  if (exiting && flag("deal")) {
-    if (seen("tannery.sub.07"))
-      options.push([
-        "Show the purchase letter",
-        () => {
-          finish();
-          talk(
-            "dee",
-            "Regardless of condition? They don't care what we strip. They want what's under it.",
-            null,
-            4
-          );
-        }
-      ]);
-    options.push(["See you around.", finish]);
-  } else {
-    if (!exiting && p.snacks)
-      options.push([
-        "Trade a rice cake",
-        () => {
-          p.snacks--;
-          deal();
-        }
-      ]);
-    options.push(
+}
+function finale() {
+  still("next_01_bramble", script("next.card"), () =>
+    optionMenu(
+      "End of Chapter One",
       [
-        "Talk your way through",
-        () => startEncounter({ id: "dee", opponent: "opp.dee", name: "Dee" }, finish)
+        ["Read your issues", () => archive(finale)],
+        ["All photographs", () => album(p.photos, finale)],
+        ["Title screen", title]
       ],
-      ["Step back", () => {}]
-    );
-  }
-  talk(
-    "dee",
-    exiting
-      ? "Heading out? Let's see what you found."
-      : "A camera. That's new. What did you bring for the Pickers?",
-    options,
-    3
+      title
+    )
   );
 }

@@ -97,8 +97,12 @@ function paintMap() {
     d = "tannery_lane",
     l = "lint_trap";
   block(-128, -128, floorCanvas.width, floorCanvas.height, black);
+  if (street) {
+    g = ctx;
+    return;
+  }
   if (isHome()) {
-    sprite("scene_loft_panorama_evening", 0, 0);
+    sprite(p.day === 1 ? "nest_morning" : p.day === 2 ? "nest_dusk" : "nest_night", 0, 0);
     g = ctx;
     return;
   }
@@ -289,16 +293,6 @@ function paintMap() {
     oval(183, 467, 4, 4, ink);
     oval(210, 467, 4, 4, ink);
   }
-  if (street) {
-    for (let i = 0; i < 44; i += 3) if (i < 6 || i > 23) tile(c, 0, 0, i * 16, 48, 3, 4);
-    anchored("prop_rookery_row_tea_shop_front", 157, 119);
-    anchored("prop_rookery_row_laundromat_front_lint_trap", 344, 119);
-    for (let i = 0; i < 6; i++)
-      anchored("prop_rookery_row_crow_perched", 219 + i * 17, 217 + Math.sin(i) * 2);
-    line(198, 217, 452, 219, black, 2);
-    prop("prop_rookery_row_power_pole", 456, 247, true);
-    glow(347, 104, 82, pink, 0.28);
-  }
   if (m.id === "nest_perch") {
     anchored("prop_perch_water_tank", 278, 128);
     anchored("prop_perch_clothesline", 195, 110);
@@ -329,6 +323,7 @@ function paintMap() {
     anchored("prop_tannery_lane_vantage_ladder", 183, 113);
     anchored("prop_tannery_sign_halvorsen", 300, 4);
   }
+  dressRoom();
   for (let o of m.props) {
     const [x, y, u, v] = o.rect,
       X = (x + u + 1) * 8,
@@ -377,7 +372,8 @@ function paintMap() {
       }
       continue;
     }
-    if (key) prop("prop_" + key, X, Y, true);
+    if (o.kind === "bed" && m.id === "hotel.upper") prop("bed_made", X, Y, true);
+    else if (key) prop("prop_" + key, X, Y, true);
   }
   block(-110, -100, cols * T + 220, rows * T + 210, "#100a3022");
   g = ctx;
@@ -459,7 +455,15 @@ function boSprite(x, y) {
       : Math.sin((PI * flight.elapsed) / flight.duration) * 15;
   }
   actor(
-    isHome() && sheet === "idle" ? "nest_idle" : "bo_" + sheet,
+    !flag("camera") && images["bo_" + sheet + "_nocamera"]
+      ? "bo_" +
+          sheet +
+          (["stall", "pell", "pip", "gap"].includes(p.stage) && ["walk", "idle"].includes(sheet)
+            ? "_parcel"
+            : "_nocamera")
+      : isHome() && sheet === "idle"
+        ? "nest_idle"
+        : "bo_" + sheet,
     x,
     y,
     p.face,
@@ -516,16 +520,34 @@ function drawWorld(hud = true) {
   block(0, 0, W, H, black);
   const x0 = r(cam.x) + (shake > 0 && !prefs.flashSafe ? r(Math.sin(t * 97) * 2) : 0),
     y0 = r(cam.y);
-  const zoom = aim?.zoom || 1;
+  const zoom = 1;
   g.save();
   g.translate(W / 2, H / 2);
   g.scale(zoom, zoom);
   g.translate(-W / 2 - x0, -H / 2 - y0);
-  g.drawImage(floorCanvas, -128, -128);
+  if (street()) drawRow();
+  else g.drawImage(floorCanvas, -128, -128);
   const X = p.x * T + 8,
     Y = 14 + p.y * T;
   if (m.id === "hotel.lobby") {
     facade();
+    if (p.y > 19) {
+      for (const [key, x, y] of [
+        ["car_red", 201, 425],
+        ["taxi", 436, 425],
+        ["barrier", 222, 372],
+        ["barrier", 408, 343],
+        ["news", 438, 384]
+      ])
+        anchored(key, x, y);
+      for (const [x, y] of [
+        [235, 391],
+        [342, 394]
+      ]) {
+        oval(x, y, 29, 4, "#191934");
+        block(x - 14, y, 18, 1, "#859bcb");
+      }
+    }
     if (p.y > 18) {
       for (let x of [205, 369]) {
         for (let i = 0; i < 23; i++) {
@@ -547,6 +569,7 @@ function drawWorld(hud = true) {
     }
   }
   if (m.id === "hotel.ballroom") {
+    ballroomPool();
     g.fillStyle = "#abbfff26";
     g.beginPath();
     g.moveTo(372, 52);
@@ -554,25 +577,28 @@ function drawWorld(hud = true) {
     g.lineTo(440, 324);
     g.lineTo(338, 324);
     g.fill();
-    glow(391, 298, 85, "#9bbdff", 0.42);
+    glow(391, 298, 133, "#9bbdff", 0.44);
     anchored("prop_hotel_chandelier", 264, 176);
     for (let i = 0; i < 46; i++)
       block(350 + ((i * 61) % 80), 106 + ((i * 23 + t * 83) % 205), 1, 3, "#a6bdea80");
   }
   if (m.id === "tannery.catwalks") actor("critter_bat_hang", 392, 34, undefined, 5);
   if (isHome()) {
-    drawRecordPlayer(190, 77);
-    actor("pecks_peck", 393, 68, undefined, 4);
-    if (flag("gift") && !p.items["shiny.08"]) anchored("icon_foil_star", 385, 68);
-    if (flag("water")) anchored("prop_nest_plant_flower", 406, 108);
-    if (p.issues.length) anchored("prop_nest_zine_archive_" + p.issues.length, 173, 95);
-    anchored(
-      "prop_nest_pinboard_s" + (p.issues.length === 2 ? 3 : flag("returned") ? 2 : p.issues.length),
-      135,
-      65
-    );
-    let wall = p.photos.filter((a) => a.ready).slice(-6);
-    wall.forEach((a, i) => drawPrint(a, 191 + (i % 3) * 28, 26 + Math.floor(i / 3) * 24, 20, 15));
+    drawRecordPlayer(224, 106);
+    actor("pecks_peck", 391, 72, undefined, 4);
+    if (p.issues.length) anchored("prop_nest_zine_archive_" + p.issues.length, 178, 95);
+    p.photos
+      .filter((a) => a.ready)
+      .slice(-4)
+      .forEach((a, i) => {
+        block(106 + i * 16, 29 + (i % 2) * 3, 15, 11, paper);
+        drawPrint(a, 107 + i * 16, 30 + (i % 2) * 3, 13, 8);
+      });
+    if (p.hung) {
+      block(323, 62, 43, 31, paper);
+      drawPrint(photo(p.hung), 325, 64, 39, 24);
+      sprite("tape_pink", 334, 59, 14, 5);
+    }
     if (p.x < 6) glow(47, 87, 87, "#ff3032", 0.32);
   }
   for (const [i, l] of m.lights.entries())
@@ -605,7 +631,7 @@ function drawWorld(hud = true) {
   }
   if (p.torch) beam(p, Math.atan2(p.face.y, p.face.x), 0.77, 8, "#fff2ac");
   for (const a of guards) {
-    if (!a.sleeping && !a.dismissed)
+    if (!a.sleeping && !a.dismissed && !(a.distracted > tick))
       beam(
         a,
         a.bearing,
@@ -613,7 +639,7 @@ function drawWorld(hud = true) {
         a.range,
         a.state === "Spotted" ? red : a.state === "Patrol" ? "#ffdf97" : "#ffaa45"
       );
-    if ((debug || p.faces[a.id]) && a.waypoints.length > 1) {
+    if ((debug || flag("glass") || p.faces[a.id]) && a.waypoints.length > 1) {
       g.setLineDash([1, 4]);
       for (let i = 0; i < a.waypoints.length; i++) {
         let u = a.waypoints[i],
@@ -669,11 +695,23 @@ function drawWorld(hud = true) {
       }
     });
   }
-  if (!p.hidden && hud && !aim) add(p, boSprite);
+  if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
+  if (street()) {
+    add({ x: 10, y: 14.7 }, (x, y) => actor("ma_idle", x, y));
+    add({ x: 38, y: 14.7 }, (x, y) => actor("picker_raccoon_idle", x, y));
+    add({ x: 18, y: 14.7 }, (x, y) => actor("critter_pigeon_idle", x, y));
+    add({ x: 31, y: 15 }, (x, y) => actor("ambient_cat_idle", x, y));
+    add({ x: 7, y: 15 }, (x, y) => actor("critter_rat_idle", x, y));
+    if (!p.day) add({ x: 25, y: 15.6 }, (x, y) => actor("ambient_courier_idle", x, y));
+  }
+  for (const o of special[m.id] || []) {
+    const key = o.id === "radio" ? "boombox" : o.id;
+    if (["boombox", "reel", "flood"].includes(key)) add(o, (x, y) => anchored(key, x, y));
+  }
   if (companion)
     add(companion, (x, y) =>
       actor(
-        companion.walk ? "mags_walk" : "mags_idle",
+        (companion.walk ? "mags_walk" : "mags_idle") + (flag("camera") ? "" : "_camera"),
         x,
         y,
         companion.face,
@@ -689,18 +727,11 @@ function drawWorld(hud = true) {
     }
   for (let a of list.sort((a, b) => a.y - b.y))
     if (Math.abs(a.x - x0 - 160) < 235 && a.y >= y0 && a.y < y0 + 335) a.draw();
-  if (m.id === "tannery_lane" || m.id === "rookery_row") {
-    let lane = m.id === "tannery_lane";
-    for (const [x, y, c] of lane
-      ? [
-          [274, 162, gold],
-          [130, 120, "#ff832c"]
-        ]
-      : [
-          [154, 135, gold],
-          [336, 135, pink],
-          [385, 138, mint]
-        ]) {
+  if (m.id === "tannery_lane") {
+    for (const [x, y, c] of [
+      [274, 162, gold],
+      [130, 120, "#ff832c"]
+    ]) {
       glow(x, y, 38, c, 0.29);
       for (let j = 0; j < 33; j++)
         block(
@@ -724,27 +755,18 @@ function drawWorld(hud = true) {
     }
     if (o.kind === "sprop" && hud && !aim)
       anchored("prop_nest_mail_letter", o.x * 16 + 8, o.y * 16 + 10);
-    if (items[o.id] && !p.items[o.id] && (o.id !== "shiny.08" || flag("gift"))) {
+    if (
+      o.id !== "tannery.item.02" &&
+      items[o.id] &&
+      !p.items[o.id] &&
+      (o.id !== "shiny.08" || flag("gift"))
+    ) {
       let asset = items[o.id].icon.slice(0, -4);
       anchored(images[asset] ? asset : "icon_field_journal", o.x * 16 + 8, o.y * 16 + 14);
     }
   }
   if (hud && !aim && !go) worldLabels();
   g.restore();
-  // The balcony looks across the room. Change to the supplied side view while framing that vista.
-  if (aim && targetInFrame()?.id === "hotel.sub.01") {
-    g.save();
-    g.translate(160 + (24 - aim.x) * T * zoom, 90 + (18 - aim.y) * T * zoom);
-    g.scale(0.67 * zoom, 0.67 * zoom);
-    block(-640, -360, 1280, 720, black);
-    sprite("scene_ballroom_reveal", -120, -63);
-    for (let n = 0; n < 47; n++) {
-      const v = (n * 31 + 96 * t) % 152;
-      block(8 + ((n * 53) % 72) - v * 0.08, v - 63, 1, 3, "#acc5ff77");
-    }
-    glow(48, 65, 48, "#accaff", 0.22);
-    g.restore();
-  }
   if (
     m.id === "rookery_row" ||
     m.id === "tannery_lane" ||
@@ -760,64 +782,294 @@ function drawWorld(hud = true) {
   g.fillStyle = vignette;
   g.fillRect(0, 0, W, H);
 }
-function worldLabels() {
-  if (menu && menu.kind !== "pause") return;
-  for (const a of guards) {
-    let x = a.x * 16 + 8,
-      y = a.y * 16 - 42;
-    if (a.sleeping || a.dismissed) textAt("z z", x, y + 3, blue, 0, "center", true);
-    else if (a.state !== "Patrol") {
-      part(
-        "alert_bubbles",
-        x - 8,
-        y - 4,
-        16 * ({ Curious: 0, Search: 1, Spotted: 2, Lost: 3 }[a.state] || 0),
-        0,
-        16,
-        16
+
+function drawRow() {
+  const night = p.day === 3 ? "sunday" : "thursday";
+  const passing = trainPassing();
+  for (const l of ["1_sky", "2_far", "3_street", "4_signs"])
+    sprite(passing && l === "3_street" ? "train_3_street_lit" : night + "_" + l, 0, 0);
+  sprite("thursday_7_el", 0, 0);
+  if (passing) part("train_7_el_with_train", r(704 - 176 * (p.train - 44)), 0, 0, 0, 704, 57);
+  sprite("fire_escape", 18, 164);
+  sprite("stall", 583, 185);
+  sprite("bags", 450, 224);
+  sprite("news", 289, 223);
+  sprite("phone", 657, 185);
+  if (p.stage === "gap") sprite("sign_closed_sock", 333, 206, 53, 24);
+  if (p.day === 3) {
+    actor("clipboard_a_idle", 516, 245);
+    actor("clipboard_b_idle", 458, 244);
+  }
+  for (const w of p.walls) {
+    const at = walls[w.id],
+      x = at.x * 16 - 3;
+    block(x, 196, 23, 31, paper);
+    drawPrint(photo(p.issues[w.issue].cover), x + 1, 202, 21, 18);
+    textAt("CQ" + w.issue, x + 3, 196, ink);
+    sprite("tape_mint", x + 4, 194, 13, 5);
+  }
+  sprite(night + "_6_cars", 0, 19);
+  for (const [x, y, c] of [
+    [151, 225, gold],
+    [384, 211, pink],
+    [612, 228, mint]
+  ]) {
+    glow(x, y, 63, c, 0.18 + 0.05 * Math.sin(t * 2));
+    for (let j = 0; j < 25; j++)
+      block(
+        x - 22 + ((j * 29) % 49),
+        265 + ((j * 19) % 41),
+        1 + (j % 8),
+        1,
+        c + (j % 2 ? "54" : "30")
       );
-      block(x - 12, y + 11, 24, 3, black);
-      block(x - 11, y + 12, a.alert * 0.22, 1, a.state === "Spotted" ? red : gold);
-    }
-    if (debug) tag(a.state + " " + r(a.alert), x, y - 10, cream);
   }
-  const showAll = m.id === "tannery_lane";
-  for (let o of interactive()) {
-    if (o.kind === "lamp" || o.kind === "locker" || o.kind === "sprop" || o.kind === "cp") continue;
-    if (o.kind === "npc" && !signs[o.id]) continue;
-    if (o.kind === "interact" && isHome() && ![1, 3, 5, 11].includes(+o.id.slice(-2))) continue;
-    let x = o.x * 16 + 8,
-      y = o.y * 16 - (o.kind === "npc" ? 34 : 0);
-    let c = o.kind === "exit" ? gold : o.kind === "npc" ? mint : pink;
-    if (
-      (o.id === focus?.id ||
-        (showAll && o.kind === "exit") ||
-        (o.kind === "exit" && dist(p, o) < 6)) &&
-      x > cam.x + 36 &&
-      x < cam.x + 284 &&
-      dist(p, o) > 1.9
-    ) {
-      let name = label(o);
-      if (m.id === "tannery_lane" && o.id !== "t.west") name = name.split(" ")[0];
-      tag(name, x, y - (isHome() ? 28 : 16), c);
+}
+function worldLabels() {
+  if (menu) return;
+  for (const guard of guards) {
+    if (guard.dismissed) continue;
+    const x = guard.x * 16 + 8,
+      y = guard.y * 16 - 35;
+    if (guard.sleeping) textAt("z Z", x, y + Math.sin(t * 3) * 2, paper, 0, "center", true);
+    else if (guard.alert > 0) {
+      bar(x - 12, y, 24, guard.alert / 100, guard.alert >= 85 ? red : gold);
+      textAt(guard.state, x, y - 10, cream, 0, "center", true);
     }
-    textAt("↓", x, y - 5 + Math.sin(t * 4) * 2, c, 0, "center", true);
   }
-  for (let o of candidates()) {
-    if (o.state) continue;
-    let x = o.x * 16 + 8,
-      y = o.y * 16 + 1;
-    const f = Math.floor(t * 7) % 4;
-    part("sparkle", x - 5, y - 6, 10 * f, 0, 10, 10);
-    if (
-      !seen(o.id) &&
-      x - cam.x > 53 &&
-      x - cam.x < 267 &&
-      dist(o, p) > 1.5 &&
-      dist(o, p) < 6.5 &&
-      o.id !== "hotel.sub.07" &&
-      o.id !== "nest.sub.02"
-    )
-      tag("P  " + o.caption.replace("[PH] ", ""), x, y - 17, o.tier === "Story" ? gold : mint);
+  for (const o of interactive()) {
+    const active = o.id === focus?.id && dist(o, focus) < 0.6,
+      near = dist(p, o) < cfg.reach;
+    if (!active && !near && !["exit", "story"].includes(o.kind)) continue;
+    const x = o.x * 16 + 8,
+      y = o.y * 16 - (o.kind === "npc" || street() ? 27 : 7);
+    if ((active || (o.kind === "exit" && dist(p, o) < 5)) && !near)
+      tag(label(o), x, y - 12, active ? mint : gold);
+    else if (!near) {
+      block(x - 2, y - 2, 5, 5, ink);
+      block(x - 1, y - 1, 3, 3, mint);
+    }
+  }
+  for (const o of scenes()) {
+    if (seen(o.id) || (!p.film && !protectedShots.includes(o.id))) continue;
+    const x = o.x * 16 + 8,
+      y = o.y * 16 - 4 + Math.sin(o.x + t * 3) * 2;
+    glow(x, y, 10, gold, 0.55);
+    textAt("★", x, y - 4, gold, 0, "center", true);
+  }
+}
+
+// Hand-place the street kit against the walkable floor. Large foreground items
+// use prop() so Bo can walk behind them without disappearing.
+function dressRoom() {
+  const set = (...pieces) => pieces.forEach(([key, x, y]) => prop(key, x, y, true));
+  const puddles = (...pts) =>
+    pts.forEach(([x, y, w, c]) => {
+      oval(x, y, w, 6, "#15152b");
+      oval(x, y, w - 1, 5, c + "55");
+      for (let j = 0; j < 11; j++)
+        block(
+          x - w * 0.7 + ((31 * j) % (w * 1.4)),
+          y - 3 + ((j * 5) % 7),
+          1 + (j % 5),
+          1,
+          c + "98"
+        );
+    });
+  if (m.id === "hotel.lobby") {
+    set(
+      ["bags", 212, 234],
+      ["cart", 348, 244],
+      ["barrier", 151, 253],
+      ["prop_hotel_armchair_torn", 320, 76],
+      ["bags", 484, 87]
+    );
+    for (const [x, y] of [
+      [150, 67],
+      [249, 176],
+      [436, 94],
+      [584, 187]
+    ])
+      glow(x, y, 63, "#ffba63", 0.24);
+    for (const x of [225, 302]) block(x, 185, 1, 144, "#edaa59");
+    part("hotel_01_open", 235, -42, 126, 18, 51, 43);
+    anchored("prop_hotel_potted_dead_palm", 210, 31);
+  }
+  if (m.id === "hotel.ballroom") {
+    for (const x of [185, 312, 507, 609]) {
+      anchored("prop_hotel_chandelier", x, 58);
+      glow(x, 45, 44, gold, 0.37);
+    }
+    set(
+      ["prop_hotel_armchair_torn", 232, 378],
+      ["bags", 296, 410],
+      ["barrier", 492, 312],
+      ["prop_hotel_potted_dead_palm", 188, 441],
+      ["prop_hotel_potted_dead_palm", 558, 469],
+      ["prop_hotel_rubble", 462, 447],
+      ["radio_table", 78, 260]
+    );
+    for (let i = 0; i < 12; i++) anchored("prop_hotel_balcony_railing", 147 + 43 * i, 499);
+    for (let x of [292, 495]) {
+      anchored("prop_hotel_chandelier", x, 432);
+      glow(x, 408, 67, gold, 0.42);
+    }
+    for (let y = 401; y < 489; y += 16) {
+      tile("hotel", 3, 3, 352, y);
+      tile("hotel", 4, 3, 368, y);
+    }
+    glow(364, 470, 128, "#9da6ff", 0.28);
+  }
+  if (m.id === "hotel.upper") {
+    set(
+      ["calendar", 584, 260],
+      ["window_open", 500, 245],
+      ["porter_uniform", 633, 266],
+      ["porter_chair", 566, 286],
+      ["radio_table", 611, 280],
+      ["bedside", 464, 276],
+      ["suitcase", 544, 439],
+      ["bulb", 596, 254],
+      ["postcard", 500, 421],
+      ["ceiling_down", 564, 235],
+      ["hole_in_floor", 594, 280],
+      ["dish", 298, 270],
+      ["ac", 225, 316],
+      ["washing", 121, 254]
+    );
+    glow(506, 262, 69, blue, 0.29);
+    glow(600, 260, 49, gold, 0.42);
+  }
+  if (m.id === "nest_perch") {
+    set(
+      ["dish", 63, 130],
+      ["ac", 35, 154],
+      ["drumfire", 264, 147],
+      ["tvs", 88, 170],
+      ["prop_hotel_potted_dead_palm", 300, 172]
+    );
+    glow(264, 125, 65, "#fd7631", 0.5);
+  }
+  if (m.id === "lint_trap") {
+    set(["vending", 32, 144], ["tvs", 212, 113], ["boombox", 157, 155], ["washing", 192, 31]);
+    glow(95, 47, 83, mint, 0.22);
+    glow(234, 75, 70, "#ff9560", 0.36);
+  }
+  if (m.id === "tannery_lane") {
+    set(
+      ["bags", 86, 163],
+      ["car_blue", 336, 192],
+      ["drumfire", 339, 150],
+      ["barrier", 224, 86],
+      ["flood", 183, 104],
+      ["posters", 298, 61],
+      ["bags", 422, 154],
+      ["news", 17, 190]
+    );
+    puddles([150, 174, 34, blue], [285, 139, 45, mint]);
+    glow(324, 117, 62, "#ff8752", 0.54);
+    glow(163, 80, 94, paper, 0.4);
+    textAt("KEEP CLEAR", 200, 101, "#ec975e");
+  }
+  if (m.id === "tannery.yard") {
+    set(
+      ["barrier", 151, 538],
+      ["drums", 247, 528],
+      ["bags", 112, 446],
+      ["flood", 230, 429],
+      ["pallets", 118, 345],
+      ["reel", 201, 349],
+      ["drums", 340, 417],
+      ["cart", 508, 471],
+      ["drums", 565, 505],
+      ["barrier", 688, 483],
+      ["bags", 884, 539],
+      ["pallets", 818, 373],
+      ["drumfire", 771, 275],
+      ["flood", 851, 361],
+      ["posters", 318, 235],
+      ["signal", 416, 224],
+      ["flood", 108, 212],
+      ["drums", 93, 96]
+    );
+    puddles(
+      [188, 408, 42, blue],
+      [201, 561, 21, blue],
+      [368, 525, 63, mint],
+      [769, 396, 71, blue],
+      [615, 455, 42, blue],
+      [260, 295, 61, mint],
+      [91, 238, 42, blue]
+    );
+    for (const [x, y, c] of [
+      [210, 423, cream],
+      [135, 353, gold],
+      [414, 509, blue],
+      [758, 315, "#ff9846"],
+      [701, 493, paper],
+      [844, 352, paper]
+    ])
+      glow(x, y, 110, c, 0.26);
+    textAt("ZONE A", 210, 372, "#cb7963", 1);
+  }
+  if (m.id === "tannery.vathall" || m.id === "tannery.catwalks") {
+    for (let i = 0; i < 8; i++) {
+      const x = 96 + i * 66,
+        y = 25 + (i % 2) * 43;
+      anchored("prop_tannery_chain_hook", x, y);
+      glow(x, y + 43, 61, [blue, pink, mint][i % 3], 0.16);
+    }
+    glow(108, 433, 110, "#7e9bff", 0.34);
+    set(
+      ["drums", 170, 414],
+      ["flood", 566, 205],
+      ["reel", 597, 345],
+      ["bags", 509, 445],
+      ["prop_tannery_pallet", 70, 392]
+    );
+    puddles([455, 401, 47, blue], [420, 295, 45, pink], [94, 235, 28, mint]);
+  }
+  if (m.id.endsWith("basement")) {
+    const x = m.spot === "hotel" ? 408 : 328;
+    set(
+      ["flood", x + 87, 94],
+      ["barrier", x + 63, 134],
+      ["drums", x - 97, 89],
+      ["reel", x - 47, 126],
+      ["bags", 98, 67],
+      ["grate", 258, 143]
+    );
+    for (let i = 0; i < 6; i++)
+      for (let j = 0; j < 5; j++) block(x - 113 + j * 54 + i * 3, 92 + i * 2, 4, 1, "#efaa4755");
+    puddles([x, 89, 40, mint], [141, 129, 38, blue], [318, 217, 62, mint], [464, 244, 33, blue]);
+    glow(x, 50, 105, "#71c9cf", 0.4);
+    glow(x + 82, 88, 84, paper, 0.28);
+    if (m.spot === "tannery") {
+      part("pump_still", 64, 48, 0, 44, 86, 110);
+      glow(96, 93, 59, mint, 0.18);
+    }
+  }
+}
+function ballroomPool() {
+  // Reflect the balcony in the dance floor, with a light ripple as the rain lands.
+  g.save();
+  g.beginPath();
+  g.ellipse(389, 342, 98, 42, 0, 0, PI * 2);
+  g.clip();
+  const im = images.hotel_08;
+  for (let i = 0; i < 84; i += 2) {
+    const wobble = prefs.flashSafe ? 0 : Math.sin(i * 0.28 + t * 3);
+    g.drawImage(im, 29, 13 + i * 1.8, 260, 4, 289 + r(wobble), 300 + i, 200, 2);
+  }
+  g.restore();
+  for (let i = 0; i < 12; i++) {
+    const x = 342 + ((i * 73) % 100),
+      y = 318 + ((i * 43) % 47),
+      k = (i * 0.23 + t * 1.1) % 1;
+    g.strokeStyle = "rgba(224,244,255," + (0.68 - k * 0.63) + ")";
+    g.lineWidth = 1;
+    g.beginPath();
+    g.ellipse(x, y, k * 11, k * 4, 0, 0, PI * 2);
+    g.stroke();
   }
 }

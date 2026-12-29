@@ -1,49 +1,62 @@
-// Run inside the test copy only. Exercise actual paths, collisions, menus and saves.
-function playtest() {
+// Use the packaged game code and the actual foot collider, including hops and patrols.
+function playtest(snap = () => {}) {
   const results = [];
-  let book;
-  function check(test, msg) {
+  const check = (test, label) => {
     if (!test)
       throw Error(
-        msg +
-          " at " +
+        label +
+          " " +
           JSON.stringify([
             m?.id,
+            p?.stage,
             p?.x,
             p?.y,
             menu?.kind,
             menu?.line,
+            aim?.id,
             focus?.text,
             nearby().map((o) => o.id)
           ])
       );
+  };
+  function capture(n) {
+    render();
+    snap(n);
   }
   function skip() {
-    for (let i = 0; i < 12 && menu; i++) {
+    for (let i = 0; i < 40 && menu; i++) {
       render();
-      if (menu.kind === "encounter") activate(0);
-      else if (menu.kind === "develop" || menu.kind === "card" || menu.kind === "spread") back();
-      else if (menu.kind === "talk") activate(0);
-      else break;
+      const kind = menu.kind;
+      if (kind === "encounter" || kind === "talk") activate(0);
+      else if (
+        ["still", "chapter", "compare", "notice", "letter", "wall", "spread", "contact"].includes(
+          kind
+        )
+      )
+        back();
+      else if (kind === "lens") {
+        magnify();
+        magnify();
+      } else break;
     }
   }
   function visit(dest) {
-    const goal = typeof dest === "string" ? interactive().find((a) => a.id === dest) : dest;
+    const goal = typeof dest === "string" ? interactive().find((o) => o.id === dest) : dest;
     check(goal, "No marker " + dest);
     for (
       let tries = 0;
-      tries < 8 && dist(p, goal) > (typeof dest === "string" ? 1.4 : 0.26);
+      tries < 12 && dist(p, goal) > (typeof dest === "string" ? 1.5 : 0.3);
       tries++
     ) {
       skip();
       navigateTo(goal, false);
-      for (let i = 0; i < 60 * 52 && (walk.length || flight); i++) {
+      for (let j = 0; j < 3600 && (walk.length || flight); j++) {
         if (menu) break;
         update(1 / 60);
       }
     }
     skip();
-    check(dist(p, goal) < 1.7, "Could not reach " + JSON.stringify(goal));
+    check(dist(p, goal) < 1.86, "Cannot reach " + JSON.stringify(goal));
     render();
     if (typeof dest === "string") interact(goal);
   }
@@ -51,222 +64,302 @@ function playtest() {
     visit(id);
     skip();
     check(m.id === room, id + " did not lead to " + room);
-    results.push(id);
   }
-  function shootAt(x, y, id) {
+  function pic(x, y, id, wait = 0) {
     visit(point(x, y));
-    raiseCamera();
-    render();
-    check(aim, "No camera");
-    if (id && targetInFrame()?.id !== id) {
-      press("tab");
-      render();
-    }
-    if (id) check(targetInFrame()?.id === id, "Expected " + id + " got " + targetInFrame()?.id);
-    shoot();
+    check(
+      candidates().some((o) => o.id === id),
+      "Missing " + id + " at " + JSON.stringify(candidates())
+    );
+    capture("at_" + id);
+    press("p");
+    for (let i = 0; i < 8 && aim && aim.id !== id; i++) press("tab");
     skip();
+    check(aim?.id === id, "Expected " + id);
+    if (wait) {
+      updateAim(0.5);
+      capture("first");
+      updateAim(wait - 0.5);
+    }
+    capture(id);
+    press("enter");
+    skip();
+    check(seen(id), "No photo of " + id);
+  }
+  function align() {
+    check(aim?.match, "No alignment puzzle");
     render();
+    press("enter");
+    check(aim && !aim.locked, "Accepted a misaligned frame");
+    moveAim(-aim.dx, -aim.dy);
+    check(aim.locked, "Alignment did not snap");
+    render();
+    press("enter");
+    skip();
   }
   function issue(n) {
-    visit("nest.obj.01");
+    visit("film");
+    capture("film" + n);
     skip();
-    visit("nest.obj.03");
-    check(menu?.kind === "desk", "Can't open desk");
-    for (let i = 0; i < issueSlots(); i++) {
-      render();
-      activate();
+    visit("desk");
+    check(menu.kind === "desk", "Desk");
+    capture("desk" + n);
+    if (!n) {
+      activate(0);
+      activate(1);
+      activate(2);
+    } else {
+      activate(3);
+      press("p");
+      shiftIndex(2);
     }
-    render();
+    check(menu.kind === "cover", "Cover");
+    capture("cover" + n);
     activate();
+    check(lastIssue().page.length === 3 + n, "Wrong page count");
+    capture("zine" + n);
+    shiftIndex(1);
+    render();
+    shiftIndex(1);
+    render();
     skip();
-    check(p.issues.length === n, "Issue not published");
-    results.push("Issue " + (n - 1) + " paid " + p.issues.at(-1).pay);
+    results.push("Issue " + n + " paid " + lastIssue().earnings);
   }
   title();
+  capture("title");
   check(scoreName() === "Marrowgate", "Title music");
-  press("m");
-  check(menu?.listening, "Title record player");
-  back();
-  check(menu?.kind === "title", "Back to title");
   newGame();
+  capture("intro");
   skip();
-  check(scoreName() === "Marrowgate", "Hotel music");
-  press("c");
-  check(p.sneak && scoreName() === "Marrowgate", "Unguarded lobby");
-  press("c");
+  capture("row");
+  visit("stall");
+  capture("stall");
+  skip();
+  visit("pell");
+  capture("pell");
+  skip();
+  press(" ");
+  skip();
+  visit("pip");
+  skip();
+  visit("gap");
+  skip();
+  visit("ma");
+  skip();
+  check(p.marks === 12 && p.stage === "west", "The rent");
+  pass("west", "hotel.lobby");
+  capture("lobby");
   visit(point(18, 17));
   visit(point(15, 12));
+  capture("gap");
   visit(point(15, 8));
-  check(p.y < 10, "No hop");
+  check(p.y < 10, "Hop");
   pass("l.doors", "hotel.ballroom");
-  shootAt(24, 21, "hotel.sub.01");
-  check(scoreName() === "Marrowgate", "Walking in the ballroom");
+  capture("ballroom");
+  pic(24, 20, "hotel_01", 8.3);
+  check(photo("hotel_01").pic === "hotel_01_mags", "Mags missed her cue");
+  resume();
+  check(aim?.match, "Resume lost match");
+  capture("match");
+  align();
   press("c");
-  check(scoreName() === "Bojack Crowman", "Sneaking past the dog");
-  press("p");
-  check(aim && scoreName() === "Marrowgate", "Viewfinder");
-  press("p");
+  check(scoreName() === "Featherfoot", "Sneak music missing");
   press("escape");
-  check(scoreName() === "Marrowgate", "Pause during sneak");
+  check(scoreName() === "Marrowgate", "Leak");
   back();
-  check(scoreName() === "Bojack Crowman", "Resume sneaking");
+  press("c");
+  pic(27, 22, "hotel_07");
+  pic(16, 9, "hotel_02");
+  pic(34, 23, "hotel_05");
+  pic(21, 21, "hotel_08");
+  pass("b.doors", "hotel.lobby");
+  pic(13, 1, "hotel_03");
+  visit("bell");
+  skip();
+  pass("l.shaft", "hotel.upper");
+  visit("312");
+  skip();
+  capture("bedroom");
+  check(menu?.kind === "bedroom", "Closed room");
+  activate();
+  check(aim?.id === "hotel_10", "Missed bedroom");
+  render();
+  press("enter");
+  skip();
+  check(seen("hotel_10") && p.film === 0, "Five frames");
+  pass("u.shaft", "hotel.lobby");
+  pass("l.doors", "hotel.ballroom");
+  press("c");
   visit(point(7, 9));
   visit(point(2, 9));
   visit(point(2, 20));
-  pass("b.stairs", "hotel.subbasement");
-  check(p.sneak && scoreName() === "Marrowgate", "Sneak cue leaked out of the ballroom");
-  p.film = 0;
-  shootAt(25, 3, hDoor);
-  check(seen(hDoor), "Free iron door shot");
+  visit("b.stairs");
+  render();
+  activate();
+  skip();
+  check(m.id === "hotel.subbasement" && scoreName() === "Marrowgate", "Basement");
+  pic(25, 3, "hotel_06");
   pass("s.shaft", "hotel.upper");
+  pic(12, 26, "hotel_09");
   visit("u.glide");
   for (let i = 0; i < 100; i++) update(1 / 60);
   skip();
-  check(m.id === "nest_loft" && p.photos.length === 3 && seen(van), "Missing van frame");
-  check(scoreName() === "Marrowgate", "Nest music");
-  visit("nest.obj.11");
-  check(menu?.listening, "Cannot open record player");
-  activate(0);
-  check(!prefs.sneakMusic && scoreName() === "Marrowgate", "Sneak music switch");
-  const volume = prefs.music;
-  activate(1);
-  check(!prefs.music, "Needle lifted");
-  activate(1);
-  check(prefs.music === volume, "Record volume restored");
-  activate(0);
-  back();
-  check(scoreName() === "Marrowgate", "Return to automatic music");
-  results.push("Record player");
-  issue(1);
-  save();
-  resume();
-  check(p.issues.length === 1 && p.photos[2].src.length > 200, "Continue failed");
+  check(isHome() && p.photos.length === 9, "Hotel escape");
+  capture("friday");
+  issue(0);
   pass("n.door", "rookery_row");
-  pass("r.lint", "lint_trap");
-  visit("npc.pip");
-  render();
-  activate(2);
+  visit("ma");
   skip();
-  check(p.gear.length === 1, "Gear not bought");
+  visit("wall4");
+  skip();
+  pass("pip", "lint_trap");
+  capture("lint");
+  visit("npc.pip");
+  skip();
+  capture("shop");
+  activate(0);
+  skip();
+  check(flag("brief"), "No brief");
   pass("lt.door", "rookery_row");
-  shootAt(21, 8);
-  shootAt(9, 8);
-  pass("r.east", "tannery_lane");
+  pass("east", "tannery_lane");
+  capture("lane");
   visit("npc.tomas");
   skip();
-  check(flag("staff"), "Staff not open");
+  capture("tomas");
+  activate(0);
+  skip();
+  check(flag("staff") && aim?.id === "lane_01_tomas", "Portrait");
+  updateAim(3);
+  shoot();
+  skip();
   pass("t.wicket", "tannery.yard");
-  check(scoreName() === "Marrowgate", "Walking in the tannery");
-  press("c");
-  check(scoreName() === "Bojack Crowman", "Sneaking in the tannery");
+  capture("yard");
+  if (!p.sneak) press("c");
   pass("y.staff", "tannery.vathall");
-  shootAt(5, 21);
+  pass("v.stairs_up", "tannery.catwalks");
+  capture("cats");
+  visit("family");
+  skip();
+  pic(34, 24, "tannery_07");
+  pic(21, 12, "tannery_01");
+  resume();
+  align();
+  pass("c.stairs", "tannery.vathall");
   pass("v.stairs_down", "tannery.basement");
-  check(scoreName() === "Marrowgate", "Unguarded basement");
-  shootAt(13, 20, "tannery.sub.04");
-  shootAt(20, 3, tDoor);
-  check(flag("shift"), "Shift change");
-  shootAt(20, 4, tDoor);
+  pic(20, 3, "tannery_08");
   pass("b.culvert", "tannery.yard");
   pass("y.tow", "tannery_lane");
   pass("t.west", "rookery_row");
-  pass("r.nest", "nest_loft");
-  issue(2);
-  visit("nest.obj.05");
+  pass("home", "nest_loft");
+  issue(1);
+  pass("n.door", "rookery_row");
+  visit("wall1");
   skip();
-  check(p.variant === "neutral", "Wrong variant");
-  visit("nest.obj.05");
+  visit("wall4");
+  capture("reply");
+  check(menu.line === script("ans.ball"), "Wrong reply");
   skip();
-  check(p.finished && menu.kind === "letter", "No ending");
-  results.push("Finished");
-  book = structuredClone(p);
-  const reset = () => {
-    title();
-    newGame();
-    skip();
-  };
-  reset();
-  pass("l.pipe", "hotel.upper");
-  pass("u.shaft", "hotel.lobby");
-  pass("l.doors", "hotel.ballroom");
-  // A noise close to the hotel dog wakes him. A rice cake ends the Standoff.
-  p.x = 4;
-  p.y = 14;
-  distract(true);
-  update(1 / 60);
-  render();
-  check(menu?.kind === "encounter", "Dog didn't wake");
-  activate(3);
-  activate(0);
+  pass("home", "nest_loft");
+  visit("wall");
   skip();
-  check(guards[0].dismissed && p.snacks === 0, "Dog refused snack");
-  press("c");
-  check(p.sneak && scoreName() === "Marrowgate", "Calmed dog");
-  const yard = () => {
-    enter("tannery_lane", 6, 9);
-    skip();
-    p.sneak = true;
-  };
-  yard();
-  visit("t.wicket");
-  check(m.id === "tannery_lane", "Unlatched too early");
-  pass("t.race", "tannery.yard");
-  pass("y.culvert", "tannery.basement");
-  pass("b.up", "tannery.vathall");
-  pass("v.stairs_up", "tannery.catwalks");
-  // Independent routes, from the playable side of the fence.
-  yard();
-  pass("t.gate", "tannery.yard");
-  pass("y.flue", "tannery.catwalks");
-  pass("c.stairs", "tannery.vathall");
-  pass("v.drain", "tannery.basement");
-  yard();
-  pass("t.hole", "tannery.yard");
-  check(flag("metDee"), "No Dee resolution");
-  pass("y.load", "tannery.vathall");
-  pass("v.stairs_down", "tannery.basement");
-  results.push("All entrances");
-  reset();
-  enter("tannery.vathall", 11, 11);
-  skip();
-  let guard = guards[0];
-  guard.bearing = 0;
-  check(visible(guard), "Line of sight missing");
-  noise(p, 4);
-  update(1 / 60);
-  check(guard.alert >= 35, "No guard reaction");
-  startEncounter(guard);
-  skip();
-  check(guard.grace > 0 && p.nerve > 0, "Talk-only loss");
-  enter("tannery.catwalks", 32, 25);
-  skip();
-  shootAt(32, 25, "tannery.sub.06");
-  enter("tannery.vathall", 11, 11);
-  skip();
-  guard = guards[0];
-  startEncounter(guard);
-  render();
-  activate(2);
-  activate(0);
-  skip();
-  check(guard.grace > 0 && log.at(-1)[2] === "Standoff ended", "Evidence loss");
-  results.push("Watch and evidence");
-  reset();
-  enter("hotel.lobby", 27, 7);
-  skip();
-  visit("hotel.item.01");
   activate(1);
-  check(p.hoard === 2 && p.items["hotel.item.01"] === "take", "Taking a keepsake");
-  damage(100);
-  check(!p.hoard && !p.items["hotel.item.01"], "Bail did not roll back inventory");
-  p.cred = 10;
-  p.hoard = 10;
-  check(variant() === "neutral", "Tie");
-  p.cred++;
-  check(variant() === "cred", "Cred");
-  p.hoard += 2;
-  check(variant() === "hoard", "Hoard");
-  results.push("Bail and variants");
-  p = book;
+  visit("phone");
+  skip();
+  check(p.hung === "hotel_07" && flag("call"), "Personal wall");
+  visit("rest");
+  skip();
+  capture("sunday");
+  visit("ma");
+  skip();
+  check(flag("receipt"), "Rent");
+  visit("home");
+  render();
+  activate();
+  capture("letter");
+  activate();
+  capture("window");
+  skip();
+  press("p");
+  capture("last");
+  align();
+  check(p.finished, "Ending failed");
+  capture("done");
+  results.push("Sunday and Saint Bramble's");
+  check(!("flash" in saved), "Saved a frame clock");
+  const safe = saved;
+  const final = structuredClone(p);
+  for (const [route, exit] of Object.entries(gateOut)) {
+    const [name, room, x, y] = links[route];
+    p = structuredClone(final);
+    p.preview = true;
+    p.route = route;
+    p.day = 1;
+    p.flags.staff = route === "t.wicket";
+    enter(room, x, y, true);
+    const ok = (id) => {
+      const a = marker(id),
+        q = pathTo(p, a, 1.4);
+      return dist(q.at(-1) || p, a) < 1.85;
+    };
+    check(ok(exit), route + " missing exit");
+    check(
+      ok(route === "t.race" ? "y.culvert" : route === "t.wicket" ? "y.staff" : "y.load"),
+      route + " blocked entry"
+    );
+    check(
+      ok(route === "t.gate" ? "y.picker" : "y.lane") || route === "t.race",
+      route + " blocked alternate exit"
+    );
+  }
+  results.push("Four tannery routes");
+  enter("hotel.ballroom", 4, 13, true);
+  startEncounter(guards[0]);
+  render();
+  check(menu.kind === "encounter" && menu.options.length === 6, "Chief standoff");
+  endEncounter(menu, "win");
+  skip();
+  check(guards[0].dismissed, "Chief was not dismissed");
+  p.flags["ask.tomas"] = false;
+  p.photos = p.photos.filter((a) => a.id !== "lane_01_tomas");
+  enter("tannery_lane", 9, 7, true);
+  raiseCamera("lane_01_tomas");
+  check(!aim, "Consent bypass");
+  p.day = 3;
+  p.marks = 11;
+  p.flags.receipt = false;
+  enter("rookery_row", 10, 15, true);
+  interact(place("ma"));
+  skip();
+  check(flag("receipt") && !p.paid && p.marks === 0, "Short-rent path");
+  results.push("Standoff, consent and short rent");
+  enter("hotel.lobby", 18, 24, true);
+  const pipe = marker("l.pipe");
+  check(dist(pathTo(p, pipe, 1.4).at(-1), pipe) < 1.85, "Hotel pipe");
+  for (const [id, room] of Object.entries(maps)) {
+    const q = room.connections[0];
+    enter(id, q?.x || 8, q?.y || 8, true);
+    render();
+    mapScreen();
+  }
+  for (const [id, theme] of Object.entries(coverLines)) {
+    if (id.startsWith("hotel")) check(script("ans." + theme), "Missing cover reply");
+    else check(script("let." + theme), "Missing letter");
+  }
+  results.push("Both hotel entrances, all maps and cover replies");
+  title();
+  newGame(true);
+  skip();
+  press("p");
+  updateAim(0.45);
+  shoot();
+  skip();
+  align();
+  check(
+    photo("hotel_01").pic === "hotel_01" && saved === safe,
+    "Preview overwrote save or missed early frame"
+  );
+  resume();
+  check(p.finished, "Resume epilogue");
+  spread(p.issues[0], title);
   return results;
 }
