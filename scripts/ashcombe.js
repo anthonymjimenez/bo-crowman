@@ -33,7 +33,7 @@ function meetChief() {
   );
 }
 function fridayTea() {
-  sceneMusic("Two Cups");
+  sceneMusic("tea");
   const theme = p.issues[0].theme;
   reply("c1.03", "c1.03.hello", () => {
     const seat = p.choices.includes("c1.03.c1") ? "think.seat " : "";
@@ -50,7 +50,7 @@ function fridayTea() {
         "friday.bo friday.m friday.b2 friday.m2 " +
         cover +
         (theme === "mags" ? " cover.mags" : "") +
-        " seed.mags2",
+        " seed.mags2 fri.bus fri.answer fri.price fri.sick fri.photo fri.contra fri.tower fri.change fri.no fri.kit",
       () =>
         playMoment(
           "pages",
@@ -172,10 +172,9 @@ function ashArrival(id) {
       message("C • Sneak   Recesses hide you   E • Hall halfway", 5)
     );
   if (id === "ashcombe.tower") {
-    sceneMusic("Two Cups");
     fx("VOX_mags_clicks_near");
     return still("ashcombe_12", "The east face", () =>
-      say("ash.m1 ash.b1 ash.m2 ash.why ash.yes ash.hurt ash.sorry ash.gift ash.guilt", () => {
+      clockTea(() => {
         delete p.pendingArrival;
         done();
       })
@@ -276,7 +275,7 @@ function ashPhoto(id) {
 }
 function leaveAshcombe() {
   if (!seen("ashcombe_13")) return say("ash.early");
-  say("ash.gate ash.home", () => {
+  say("ash.gate ash.home union.gate", () => {
     p.day = 3;
     p.stage = "sunday";
     enter("nest_loft", 21, 8);
@@ -294,9 +293,7 @@ function developMarch() {
     back: () =>
       still("ashcombe_14", "Last March • 9   10   11", () =>
         say("ash.dev ash.twelve", () => {
-          p.stage = "twelve";
-          save();
-          startMatch("frame12");
+          memoryScene(0);
         })
       )
   });
@@ -305,6 +302,7 @@ function marchView(city) {
   return "marchSky" + city.pic.slice("ashcombe_13".length);
 }
 function finishTwelve() {
+  sceneMusic("skyline");
   const city = photo("ashcombe_13");
   city.then = marchView(city);
   if (!seen("frame12"))
@@ -324,7 +322,7 @@ function finishTwelve() {
     back: () =>
       say("ash.look", () => {
         p.flags.develop3 = true;
-        done("sunday", "Issue Two • Keep both skylines");
+        done("sunday", "Take the prints to Kit • Union Rooms");
       })
   });
 }
@@ -385,18 +383,7 @@ function rentDay() {
     fx("coins");
     done("rent");
   }
-  receipt(() =>
-    say(
-      (p.paid ? "sun.paid1 sun.bo_paid ma.month" : "sun.bo_short sun.short2 ma.apron") +
-        " ma.staples ma.keep ma.hard ma.hand ma.pocket",
-      () =>
-        playMoment(
-          "straighten",
-          () => say(p.paid ? "ma.paper" : "ma.short", () => done("pawn", "East • Pawn & Loan")),
-          2.2
-        )
-    )
-  );
+  receipt(weddingOffer);
 }
 function receipt(next) {
   notice(
@@ -411,19 +398,24 @@ function receipt(next) {
   );
 }
 function pawnWindow() {
-  if (p.day === 3 && !flag("receipt")) return message("Pay the rent first");
+  if (p.day === 3 && !flag("receipt"))
+    return message(booked() ? "Pay the rent first" : "Union Rooms • Next door");
   if (!p.day) {
     p.flags.windowSeen = true;
     return still("pawnClosed", "Pawn & Loan   •   40 Marks, unclaimed", () =>
       say("think.pawn", () => done())
     );
   }
-  if (sound.scene?.name !== "Frame Twelve") sceneMusic("Frame Twelve");
   still("pawnOpen", script("pawn.open"), () =>
-    say("pawn.think", () => {
-      p.finished = true;
-      done("complete");
-      finale();
-    })
+    say(
+      "pawn.think " +
+        ["bell.called", "bell.chips", "bell.wait"][p.wedding - 1] +
+        " pawn.after pawn.answer pawn.pair pawn.thursday pawn.thursday2",
+      () => {
+        p.finished = true;
+        done("complete");
+        finale();
+      }
+    )
   );
 }

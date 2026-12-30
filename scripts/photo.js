@@ -186,8 +186,7 @@ function moveAim(dx, dy) {
   if (a.match && Math.abs(a.dx) <= snap && Math.abs(a.dy) <= snap) {
     a.dx = a.dy = 0;
     a.locked = true;
-    if (a.id === "frame12") sceneMusic("Frame Twelve");
-    else fx("then_lock");
+    fx("then_lock");
     keys.clear();
   }
 }

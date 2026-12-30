@@ -2,7 +2,7 @@
 const sound = {
   ctx: null,
   buffers: new Map(),
-  offsets: new Map(),
+  scene: null,
   wanted: null,
   current: null,
   level: 0
@@ -18,115 +18,140 @@ function startSound() {
   }
   if (sound.ctx.state !== "running" && !document.hidden) sound.ctx.resume().catch(() => {});
 }
-// The two roaming records resume in place. Story cues start on a downbeat, once per scene.
-const roaming = new Set(["Marrowgate", "Featherfoot"]);
+// The four supplied records are the entire score. Each cue plays a finite
+// phrase, then returns to the room. Walking and stealth never select music.
 const chapterRecords = ["The Press", "Two Cups", "The Round", "Frame Twelve"];
+const cues = {
+  deliveries: { name: "The Round", mix: 0.84 },
+  posting: { name: "The Round", offset: 65.828571 / 3, mix: 0.78 },
+  orders: { name: "The Round", offset: (65.828571 * 2) / 3, mix: 0.82 },
+  dance: { name: "Two Cups", length: 12.17017 },
+  tea: { name: "Two Cups", mix: 0.9 },
+  tower: { name: "Two Cups", offset: 12.17017, mix: 0.8 },
+  club: { name: "The Press", mix: 0.49 },
+  layout: { name: "The Press", mix: 0.71, passes: 2 },
+  skyline: { name: "Frame Twelve", mix: 0.91 },
+  reflection: { name: "Frame Twelve", offset: 11.294127, mix: 1.16 }
+};
 function warmRecord(name) {
   if (!sound.buffers.has(name)) sound.buffers.set(name, decodeRecord(name));
   return sound.buffers.get(name);
 }
-function sceneMusic(name) {
-  if (!sound.ctx || !prefs.music || p?.preview) return;
-  sound.scene = { name, room: m.id };
+function sceneMusic(key) {
+  if (!prefs.music || !p || p.preview) return;
+  sound.scene = { ...cues[key], key, room: m.id };
 }
-function pressMusic() {
-  return (
-    p &&
-    p.day < 3 &&
-    (["desk", "cover"].includes(menu?.kind) || (menu?.kind === "spread" && menu.fresh))
-  );
-}
-function scoreName() {
-  // C stays toggled between rooms, even when there is nobody to sneak past.
-  const sneaking = prefs.sneakMusic && p?.sneak && !p.sprint && !p.hidden && !menu && !aim && !go;
-  if (sneaking && guards.some((g) => !g.dismissed)) return "Featherfoot";
+function scoreCue() {
+  if (!prefs.music) return null;
   if (menu?.audition) return menu.audition;
-  if (pressMusic()) return "The Press";
-  return sound.scene?.name || "Marrowgate";
+  if (!p || !sound.scene || sound.scene.room !== m?.id || menu?.kind === "memory") return null;
+  return sound.scene;
 }
 async function decodeRecord(name) {
-  // The data URL is inside the offline file. Decode each record only on first use.
   const data = await fetch(DB.music[name] || DB.clips[name]);
   return sound.ctx.decodeAudioData(await data.arrayBuffer());
 }
-async function cueRecord(name) {
-  sound.wanted = name;
-  if (sound.current?.name === name) return;
+function fadeRecord(current) {
+  if (!current) return;
+  const now = sound.ctx.currentTime,
+    end = now + (prefs.music ? 0.55 : 0.06);
+  const { gain, source } = current,
+    value = gain.value;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(value, now);
+  gain.linearRampToValueAtTime(0, end);
+  source.stop(end);
+}
+function finishCue(cue) {
+  if (sound.scene === cue) sound.scene = null;
+  if (menu?.audition === cue) {
+    menu.audition = null;
+    for (const row of menu.options) row[3] = "Side finished • Select a track";
+  }
+}
+async function cueRecord(cue) {
+  sound.wanted = cue;
   let buffer;
-  try {
-    buffer = await warmRecord(name);
-  } catch (err) {
-    console.warn("Could not play " + name, err);
-    return;
+  if (cue) {
+    try {
+      buffer = await warmRecord(cue.name);
+    } catch (err) {
+      console.warn("Could not play " + cue.name, err);
+      finishCue(cue);
+      return;
+    }
+    // A different selection may have overtaken async decoding.
+    if (sound.wanted !== cue || scoreCue() !== cue) return;
   }
-  // A quick room change or a second selection can overtake decoding.
-  if (sound.wanted !== name || sound.current?.name === name) return;
-  const { ctx, current } = sound,
+  const outgoing = sound.current;
+  sound.current = null;
+  fadeRecord(outgoing);
+  if (!cue) return;
+  const { ctx } = sound,
     now = ctx.currentTime,
-    end = now + (current ? TUNE("audio.layer_crossfade") : 0.12),
-    offset = roaming.has(name) ? sound.offsets.get(name) || 0 : 0,
-    source = ctx.createBufferSource(),
-    fader = ctx.createGain();
+    start = now + 0.009;
+  const source = ctx.createBufferSource(),
+    fader = ctx.createGain(),
+    gain = fader.gain;
+  const offset = cue.offset || 0;
   source.buffer = buffer;
-  source.loop = roaming.has(name) || name === "The Press";
-  if (name === "The Press") source.loopEnd = Math.min(12, buffer.duration);
   source.connect(fader).connect(sound.music);
-  fader.gain.setValueAtTime(0, now);
-  const onset = name === "Frame Twelve" || name === "The Press" ? now + 0.022 : end;
-  fader.gain.linearRampToValueAtTime(1, onset);
-  source.start(now, offset);
-  if (current) {
-    // Resume each record in place when the player switches in and out of sneak.
-    if (roaming.has(current.name))
-      sound.offsets.set(current.name, (end - current.started) % current.source.buffer.duration);
-    const value = current.gain.value;
-    current.gain.cancelScheduledValues(now);
-    current.gain.setValueAtTime(value, now);
-    current.gain.linearRampToValueAtTime(0, end);
-    current.source.stop(end);
+  const pass = Math.min(buffer.duration - offset, cue.length || (cue.passes ? 12 : Infinity));
+  const span = pass * (cue.passes || 1);
+  if (cue.passes > 1) {
+    source.loop = true;
+    source.loopStart = offset;
+    source.loopEnd = offset + pass;
   }
-  sound.current = {
-    name,
-    source,
-    gain: fader.gain,
-    started: now - offset,
-    until: source.loop ? Infinity : now + buffer.duration - 0.34
+  const level = cue.mix || 1;
+  gain.setValueAtTime(0, now);
+  gain.linearRampToValueAtTime(level, start + (outgoing ? 0.24 : 0.012));
+  if (cue.passes > 1) {
+    // Let the machine settle under the player's second look at the cover.
+    gain.setValueAtTime(level, start + pass - 0.5);
+    gain.linearRampToValueAtTime(level * 0.62, start + pass + 0.45);
+  }
+  gain.setValueAtTime(
+    cue.passes > 1 ? level * 0.62 : level,
+    start + span - (cue.key ? 1.05 : 0.12)
+  );
+  gain.linearRampToValueAtTime(0, start + span);
+  source.onended = () => {
+    source.disconnect();
+    fader.disconnect();
+    if (sound.current?.source !== source) return;
+    sound.current = null;
+    sound.wanted = null;
+    finishCue(cue);
   };
-  if (sound.scene?.name === name) sound.scene.until = sound.current.until;
+  source.start(start, offset, span);
+  sound.current = { cue, name: cue.name, source, gain, started: start, offset, span };
 }
 function updateMusic() {
   if (!sound.ctx) return;
   ambience();
-  const clock = sound.ctx.currentTime;
   if (
     sound.scene &&
-    (!prefs.music || !p || sound.scene.room !== m?.id || clock >= sound.scene.until)
+    (!p || !prefs.music || sound.scene.room !== m?.id || menu?.kind === "memory" || menu?.audition)
   )
     sound.scene = null;
-  if (menu?.audition && sound.current?.name === menu.audition && clock >= sound.current.until) {
-    menu.audition = null;
-    menu.options[0][3] = "Side finished • Select a track";
-  }
-  const name = scoreName();
-  if ((prefs.music || sound.wanted) && name !== sound.wanted) cueRecord(name);
-  const reveal =
-    name === "Frame Twelve" &&
-    (aim?.id === "frame12" ||
-      menu?.kind === "dissolve" ||
-      menu?.id === "ash.look" ||
-      menu?.pic === "pawnOpen" ||
-      p?.finished);
-  const quiet =
-    !reveal && !pressMusic() && (aim || (menu && menu.kind !== "title" && !menu.listening));
-  const silence =
-    !reveal &&
-    ((p && (t - p.flash < 0.27 || ["develop", "phone", "goodbye"].includes(moment()))) ||
-      aim?.match);
+  const cue = scoreCue();
+  if (cue !== sound.wanted) cueRecord(cue);
+  const foreground =
+    menu?.listening ||
+    moment() === "waltz" ||
+    ["desk", "cover", "imprint", "spread", "dissolve"].includes(menu?.kind) ||
+    ["skyline", "reflection"].includes(cue?.key);
+  const underSpeech = !foreground && (aim || menu);
+  const pauseForSound =
+    !foreground && (aim?.match || ["develop", "phone", "goodbye"].includes(moment()));
   const level =
-    (silence ? 0 : prefs.music / 230) * (quiet ? 10 ** (TUNE("audio.duck_db") / 20) : 1);
+    (pauseForSound ? 0 : prefs.music / 145) *
+    (underSpeech ? 10 ** (TUNE("audio.duck_db") / 20) : 1);
   if (level !== sound.level) {
+    const at = sound.ctx.currentTime;
+    sound.music.gain.setTargetAtTime(level, at, level < sound.level ? 0.055 : 0.17);
     sound.level = level;
-    sound.music.gain.setTargetAtTime(level, sound.ctx.currentTime, 0.06);
   }
 }
 
@@ -137,7 +162,7 @@ function clipName(key) {
       if (DB.clips[name + suffix]) return name + suffix;
     }
 }
-async function playClip(key, volume = 0.55, loop = false) {
+async function playClip(key, volume = 0.55, loop = false, cut = null) {
   const name = clipName(key),
     c = sound.ctx;
   if (!c || !name || !volume) return;
@@ -150,7 +175,17 @@ async function playClip(key, volume = 0.55, loop = false) {
     src.loop = loop;
     src.connect(gain).connect(c.destination);
     gain.gain.value = volume;
-    src.start();
+    if (cut) {
+      const at = c.currentTime + (cut.delay || 0);
+      const end = at + cut.length;
+      if (cut.in) {
+        gain.gain.setValueAtTime(0, at);
+        gain.gain.linearRampToValueAtTime(volume, at + cut.in);
+      }
+      gain.gain.setValueAtTime(volume, end - (cut.out || 0.03));
+      gain.gain.linearRampToValueAtTime(0, end);
+      src.start(at, cut.from || 0, cut.length);
+    } else src.start();
     return { src, gain };
   } catch {
     return null;
@@ -179,7 +214,9 @@ function fx(key) {
               ? "metal"
               : "stone")
     }[key] || key;
-  const level = key === "step" ? (p.sneak ? 0.08 : 0.24) : 0.64;
+  if (key === "step" && p.sneak && !p.sprint) return;
+  if (key === "train_pass") return trainSound();
+  const level = key === "step" ? 0.24 : 0.64;
   playClip(clip, (prefs.effects * level) / 100);
 }
 for (const k of ["Photo", "Alert", "Spotted", "Caw", "publish", "demolition"])
@@ -206,6 +243,7 @@ const backgrounds = {
   "ashcombe.ward": "hotel_upstairs_wind",
   "ashcombe.tower": "hotel_upstairs_wind",
   nest_loft: "nest_night",
+  union_rooms: "lint_trap",
   lint_trap: "lint_trap"
 };
 function ambience() {
@@ -215,15 +253,14 @@ function ambience() {
       : go
         ? "SFX_bo_glide_loop"
         : aim?.match && aim.locked
-          ? aim.id === "hotel_01"
-            ? "MUS_then_ballroom_loop"
-            : "SFX_then_hum_loop"
+          ? "SFX_then_hum_loop"
           : flag("demo") && m.spot === "hotel"
             ? "SFX_engines_loop"
             : "AMB_" + (backgrounds[m.id] || "row_night") + "_loop";
   if (aim?.id === "frame12" && aim.locked) name = null;
-  const music = name?.startsWith("MUS"),
-    volume = music ? prefs.music * 0.004 : prefs.effects * 0.003;
+  if (menu?.kind === "memory" && prefs.effects) name = menu.bed || null;
+  if (menu?.audition) name = null;
+  const volume = prefs.effects * 0.0027;
   const desired = [name, volume].join("/");
   if (sound.bed === desired) return;
   sound.bed = desired;

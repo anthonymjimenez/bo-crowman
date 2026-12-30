@@ -101,6 +101,11 @@ function paintMap() {
     g = ctx;
     return;
   }
+  if (m.id === "union_rooms") {
+    paintUnion();
+    g = ctx;
+    return;
+  }
   if (m.spot === "ashcombe") {
     paintHill();
     g = ctx;
@@ -529,6 +534,7 @@ function drawWorld(hud = true) {
   g.translate(-W / 2 - x0, -H / 2 - y0);
   if (street()) drawRow();
   else g.drawImage(floorCanvas, -128, -128);
+  if (m.id === "union_rooms") unionLife();
   const X = p.x * T + 8,
     Y = 14 + p.y * T;
   if (m.id === "hotel.lobby") {
@@ -715,14 +721,20 @@ function drawWorld(hud = true) {
     add({ x: 11, y: 8 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
   if (m.id === "ashcombe.grounds" && seen("ashcombe_13"))
     add({ x: 29, y: 28 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
+  if (m.id === "union_rooms" && p.day === 3)
+    add({ x: 15.5, y: 7.2 }, (x, y) => actor("mags_idle", x, y));
   if (dancing) waltz(add);
   else if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
   if (street()) {
-    if (p.day === 1 && !flag("saturday")) {
+    if (p.day === 1 && !flag("saturday") && !flag("rowTalk")) {
       add({ x: 8, y: 14.2 }, (x, y) => actor("mags_idle", x, y));
       add({ x: 11.7, y: 15.2 }, (x, y) => actor("hoteldog_sleep", x, y));
     }
-    if (p.day === 3 && !flag("receipt")) {
+    if (p.day === 3 && (flag("queue") || flag("receipt")))
+      add({ x: 29.45, y: 15.1 }, (x, y) => actor("mags_idle", x, y));
+    if (p.day === 3 && booked() && !flag("receipt")) {
+      add({ x: 8, y: 15 }, (x, y) => actor("ambient_rabbit_idle", x, y));
+      add({ x: 6.35, y: 15 }, (x, y) => actor("ambient_courier_idle", x, y));
       add({ x: 14.9, y: 14.8 }, (x, y) => actor("dee_idle", x, y));
       if (seen("hooks")) add({ x: 3.9, y: 14.9 }, (x, y) => actor("tomas_mop", x, y));
     }
@@ -753,7 +765,12 @@ function drawWorld(hud = true) {
     if (o.kind === "npc") {
       let key =
         cast[o.id] || (o.id.includes("picker") ? "picker_raccoon_work" : "ambient_hare_idle");
-      add(o, (x, y) => actor(key, x, y));
+      // Stand next to the player, even when X follows the trail to the exact tile.
+      const spot =
+        m.id === "union_rooms"
+          ? { ...o, x: o.x + (o.id === "ur.len" ? 1.34 : -1.34), y: o.y - 0.3 }
+          : o;
+      add(spot, (x, y) => actor(key, x, y));
     }
   for (let a of list.sort((a, b) => a.y - b.y))
     if (Math.abs(a.x - x0 - 160) < 235 && a.y >= y0 && a.y < y0 + 335) a.draw();
@@ -830,6 +847,7 @@ function drawRow() {
   sprite("fire_escape", 18, 164);
   sprite("stall", 583, 185);
   sprite("bags", 450, 224);
+  unionDoorway();
   sprite("news", 289, 223);
   sprite("phone", 657, 185);
   if (p.stage === "gap") sprite("closedFour", 333, 206, 53, 24);

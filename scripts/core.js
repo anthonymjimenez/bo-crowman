@@ -17,7 +17,7 @@ const dir = (x, y) => {
 const point = (x, y) => ({ x, y }),
   round = (p) => point(Math.round(p.x), Math.round(p.y));
 const position = (p) => [Math.round(p.x), Math.round(p.y)];
-const saveKey = "bo-crowman.chapter-one.4",
+const saveKey = "bo-crowman.chapter-one.5",
   prefKey = "bo-crowman.prefs.1";
 function read(key) {
   try {
@@ -37,7 +37,6 @@ function write(key, value) {
 let prefs = {
   voices: true,
   music: 50,
-  sneakMusic: true,
   effects: 75,
   assistance: false,
   flashSafe: false,
@@ -45,9 +44,9 @@ let prefs = {
   trail: true,
   ...read(prefKey)
 };
-// v0.1.1 could pin the sneak track everywhere. Keep the quiet option and volume.
-if ("score" in prefs) {
-  prefs.sneakMusic = prefs.score !== "Marrowgate";
+// Discard obsolete track preferences without changing volume.
+if ("score" in prefs || "sneakMusic" in prefs) {
+  delete prefs.sneakMusic;
   delete prefs.score;
   write(prefKey, prefs);
 }
@@ -93,7 +92,7 @@ function newGame(preview = false) {
   prepareChapterArt();
   const v = DB.tuning;
   p = {
-    version: 4,
+    version: 5,
     day: 0,
     preview,
     stage: "stall",
@@ -137,8 +136,8 @@ function newGame(preview = false) {
     return;
   }
   enter("rookery_row", 33, 16);
-  chapter("Thursday", "Marrowgate • Three parcels left", script("intro.tea"), () => {
-    sceneMusic("The Round");
+  chapter("Thursday", "Marrowgate   •   Three parcels left", script("intro.tea"), () => {
+    sceneMusic("deliveries");
     message("Arrows to walk • E at the umbrella stall");
   });
 }
@@ -169,6 +168,9 @@ function resume() {
   guards = snapshot || guards;
   tick = p.clock || 0;
   if (p.pendingPose) return takeThursday();
+  if (p.stage === "march") return memoryScene(p.memoryIndex, false, p.contactPick ?? 0);
+  if (p.stage === "pressRun") return firstRun();
+  if (p.stage === "rent" && p.wedding) return foldPaper();
   if (p.pendingArrival) return ashArrival(p.pendingArrival);
   if (p.finished) finale();
   else if (p.stage === "twelve") startMatch("frame12");
@@ -277,6 +279,9 @@ function enter(id, x, y, loading = false) {
   if (first) arrival(id);
 }
 const names = {
+  kit: "Kit",
+  len: "Len",
+  officer: "Officer",
   surveyor: "Surveyor",
   bo: "Bo",
   mags: "Mags",
@@ -293,7 +298,10 @@ const names = {
   clipboard: "Site office",
   courier: "Jay"
 };
-const script = (id) => DB.script[id][1];
+const script = (id) =>
+  DB.script[id][1]
+    .replace("{gap}", () => String(Math.max(0, 120 - p.marks)))
+    .replace("{print}", () => caption[p.clubPrint] || "the hotel");
 function say(ids, next = () => {}) {
   const list = ids.trim().split(/\s+/).filter(Boolean);
   function step() {
@@ -301,8 +309,12 @@ function say(ids, next = () => {}) {
       next();
       return;
     }
-    const id = list.shift(),
-      [who, line, pose] = DB.script[id];
+    const id = list.shift();
+    if (id === "face.bite") sound.scene = null;
+    if (id === "pawn.pair") sceneMusic("reflection");
+    if (id === "buzz.thirty") sceneMusic("orders");
+    const [who, , pose] = DB.script[id],
+      line = script(id);
     if (who === "thought") return show({ kind: "thought", line, back: step, id });
     if (who === "card") return chapter("", line, "", step);
     talk(who, line, null, pose || 0, step);
@@ -325,6 +337,7 @@ function reply(id, question, next) {
     ]),
     DB.script[question][2] || 1
   );
+  menu.id = question;
 }
 function done(stage, tip) {
   if (stage) p.stage = stage;
@@ -339,6 +352,10 @@ function still(pic, line, back) {
   show({ kind: "still", pic, line, back });
 }
 function arrival(id) {
+  if (m.id === "union_rooms") {
+    sceneMusic("club");
+    return say("union.intro union.meet");
+  }
   if (m.spot === "ashcombe") return ashArrival(id);
   switch (id) {
     case "hotel.lobby":

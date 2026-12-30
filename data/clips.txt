@@ -8,7 +8,6 @@ AMB_row_night_loop
 AMB_tannery_pumproom_loop
 AMB_tannery_vathall_loop
 AMB_tannery_yard_loop
-MUS_then_ballroom_loop
 SFX_bo_climb_pipe_01
 SFX_bo_glide_loop
 SFX_bo_squeeze_01

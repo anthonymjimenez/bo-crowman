@@ -5,7 +5,7 @@ import csv
 import base64
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 root = Path(__file__).resolve().parent
 art = root / "art"
 def uri(path, mime="image/png"):
@@ -48,7 +48,7 @@ def pack():
     tables["maps"] = maps
     tables["png"] = images
     tables["music"] = {track:uri(root / "audio" / (track + ".mp3"), "audio/mpeg")
-                       for track in ("Featherfoot", "Marrowgate", "The Press", "Two Cups", "The Round", "Frame Twelve")}
+                       for track in ("The Press", "Two Cups", "The Round", "Frame Twelve")}
     lines = records("chapter")
     dialogue = {}
     for row in lines:
@@ -75,7 +75,7 @@ def pack():
     assert set(clips) == used, used.difference(clips)
     tables["clips"] = clips
     data = json.dumps(tables, separators=(",",":")).replace("<", r"\u003c")
-    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","scenery","thursday","ashcombe","artwork","interface","main"]
+    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","scenery","thursday","ashcombe","artwork","union","signals","march","letterpress","interface","main"]
     src = "\n".join((root / "scripts" / (name+".js")).read_text() for name in modules)
     html = (root / "shell.html").read_text().replace("@@ICON@@",images["icon_32"])
     html = html.replace("@@SRC@@",src).replace("@@DATA@@",data)

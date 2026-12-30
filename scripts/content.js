@@ -5,6 +5,7 @@ const subjects = byId(DB.subjects),
   items = byId([...DB.items, ...DB.shinies]),
   upgrades = byId(DB.upgrades);
 const rooms = {
+  union_rooms: "Union Rooms",
   "hotel.lobby": "Gilded Perch",
   "hotel.ballroom": "Ballroom",
   "hotel.subbasement": "Below the Perch",
@@ -26,6 +27,7 @@ const rooms = {
   "ashcombe.tower": "Clock tower"
 };
 const links = {
+  "ur.exit": ["Rookery Row", "rookery_row", 35, 15],
   "l.doors": ["Ballroom", "hotel.ballroom", 22, 29],
   "l.shaft": ["Lift cables", "hotel.upper", 44, 19],
   "l.pipe": ["Climb to room 314", "hotel.upper", 46, 25],
@@ -72,6 +74,8 @@ const signs = {
   "npc.counter": "Counter"
 };
 const cast = {
+  "ur.kit": "kit_idle",
+  "ur.len": "len_idle",
   "npc.ma": "ma_idle",
   "npc.pip": "pip_idle",
   "npc.tomas": "tomas_mop",
@@ -219,7 +223,7 @@ const caption = {
   booth: "Chief's desk",
   hooks: "Coat hooks",
   topShelf: "Pip up high",
-  frame12: "Frame 12",
+  frame12: "The six-ten",
   hotel_07: "Mags",
   hotel_08: "After the rain",
   hotel_09: "The waiting van",
@@ -263,6 +267,7 @@ const walls = [
   [40, 15]
 ].map(([x, y], i) => walkOn(x, y, "wall" + i, "Paste a copy"));
 const places = {
+  union: [35, 15, "Union Rooms"],
   stall: [38, 15, "Umbrella stall"],
   pell: [3, 15, "Mrs Pell"],
   pip: [21, 15, "Lint Trap"],
@@ -283,7 +288,7 @@ const homeSpots = [
   walkOn(21, 8, "wall", "Photo wall"),
   walkOn(25, 7, "window", "Look outside"),
   walkOn(23, 9, "rest", "Bed"),
-  walkOn(27, 9, "phone", "Answerphone")
+  walkOn(27, 9, "phone", "Telephone")
 ];
 const special = {
   "hotel.lobby": [walkOn(25, 6, "bell", "Ring for service")],

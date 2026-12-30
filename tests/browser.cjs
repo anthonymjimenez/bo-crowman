@@ -29,14 +29,14 @@ async function test() {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Escape");
     const y = await page.evaluate(
-      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.4")).y
+      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.5")).y
     );
     if (y >= 16) throw Error("Real keyboard or save did not work");
     // Simulate a player who had pinned the sneak record in v0.1.1.
     await page.evaluate(() =>
       localStorage.setItem(
         "bo-crowman.prefs.1",
-        JSON.stringify({ score: "Bojack Crowman", music: 50, effects: 25 })
+        JSON.stringify({ score: "old", sneakMusic: true, music: 50, effects: 25 })
       )
     );
     // Instrument a second copy only. No test commands are exposed by the distributed file.
@@ -55,7 +55,7 @@ async function test() {
     await page.reload();
     await page.waitForFunction(() => document.querySelector("#loading").hidden);
     const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem("bo-crowman.prefs.1")));
-    if ("score" in prefs || !prefs.sneakMusic || prefs.effects !== 25)
+    if ("score" in prefs || "sneakMusic" in prefs || prefs.effects !== 25)
       throw Error("Old music settings");
     console.log(await page.evaluate((collect) => window.playtest(collect), !!process.env.STILLS));
     if (process.env.STILLS) {

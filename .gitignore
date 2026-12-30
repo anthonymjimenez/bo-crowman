@@ -19,7 +19,6 @@ node_modules/
 /docs/
 /audio/*
 !/audio/Marrowgate.mp3
-!/audio/Featherfoot.mp3
 !/audio/The Press.mp3
 !/audio/Two Cups.mp3
 !/audio/The Round.mp3

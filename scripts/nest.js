@@ -48,15 +48,14 @@ function station(id) {
   if (id === "records") return recordPlayer();
   if (id === "album") return album();
   if (id === "film") return develop();
-  if (id === "desk") return booked() ? archive() : desk();
+  if (id === "desk") {
+    if (p.day === 3 && flag("develop3") && !booked())
+      return message("The big press is at the Union Rooms • East");
+    return booked() ? archive() : desk();
+  }
   if (id === "phone") {
     if (p.day !== 2 || !flag("answer")) return message("No new messages");
-    fx("VOX_phone_clicks");
-    p.flags.call = true;
-    done();
-    return playMoment("phone", () =>
-      say("think.clicks clk.10 " + (p.flags.shared ? "half.phone" : "clk.11"))
-    );
+    return hillCall();
   }
   if (id === "wall") {
     if (!p.photos.length) return;
@@ -136,6 +135,7 @@ function archive(back = () => {}) {
 }
 function desk() {
   if (!flag("develop" + p.day)) return say("c1.02.leave");
+  sceneMusic("layout");
   const n = p.day - 1;
   const roll = rollFor(n);
   const fixed = anchors(n);
@@ -200,7 +200,13 @@ function quoteIssue(n, selection, cover) {
 }
 function publish() {
   const issue = quoteIssue(p.issues.length, menu.selection, menu.roll[menu.index].id);
+  const { n } = issue;
+  if (n === 2) return offerStrip(issue, menu);
+  commitIssue(issue);
+}
+function commitIssue(issue) {
   const { n, earnings } = issue;
+  if (n === 2) p.stage = "pressRun";
   p.issues.push(issue);
   p.marks += earnings;
   event("publish");
@@ -209,7 +215,7 @@ function publish() {
     issue,
     () => {
       if (!n) return say("zine.0.done zine.0.next");
-      if (n === 2) return say("zine.2.done");
+      if (n === 2) return firstRun();
       say("zine.1.cov_" + issue.theme + " zine.1.string");
     },
     true
@@ -240,7 +246,7 @@ function paste(id) {
   p.walls.push({ issue: p.issues.length - 1, id, sales });
   p.marks += sales;
   fx("paste_brush");
-  if (p.day === 2 && p.walls.filter((w) => w.issue === 1).length === 1) sceneMusic("The Round");
+  if (p.day === 2 && p.walls.filter((w) => w.issue === 1).length === 1) sceneMusic("posting");
   done();
   show({
     kind: "wall",
@@ -269,6 +275,7 @@ function teaShop() {
 function pip() {
   if (flag("brief")) return shop();
   if (!flag("tea") || !pasted()) return message("Meet Ma and paste a copy first");
+  if (!flag("union")) return message("Show the paper at the Union Rooms first • East");
   still("hotel_09", script("pip.van"), () =>
     reply("c1.04", "c1.04.hi", () =>
       say("c1.04.logo c1.04.cam1 c1.04.cam2 c1.04.cam3 c1.04.brief", () => {
@@ -371,6 +378,7 @@ function finale() {
         p.paid ? "Rent paid • " + p.marks + " left" : p.arrears + " short • Bakery at four",
         () => receipt(finale)
       ],
+      ["Last March • Replay", () => memoryScene(0, true)],
       ["Title screen", title]
     ],
     title

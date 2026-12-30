@@ -2,13 +2,15 @@
 
 # Bo Crowman
 
-**Chapter One · Ashcombe · v0.4.0**
+**Chapter One · The Whole City · v0.5.0**
 
-**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.4.0](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.4.0) · [Finish an older save](#sound-and-saves)
+**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.0](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.0) · [Finish an older save](#sound-and-saves)
 
 Bo has twelve Marks. He needs a hundred and twenty by Sunday. Mags has a camera, the Gilded Perch comes down at dawn, and somebody at Ma's might pay to see a picture of the ballroom one last time.
 
-Take the photographs, print three issues of *Crowbar Quarterly* and find the roll of film Bo left in the clock at Ashcombe last March.
+Last March, Bo and Mags hid a roll of film in the clock at Ashcombe. The umbrella seller wants to know if the story about Bo and the cop is true. Bo would like him to sign for the parcel.
+
+Print three issues of *Crowbar Quarterly*. Find out what the city looks like from the clock tower and whose name you can afford to put on the cover.
 
 [![Rookery Row in the rain](media/row.png)](https://anthonymjimenez.github.io/bo-crowman/) [![Bo and Mags take a turn at the Gilded Perch](media/waltz.png)](https://anthonymjimenez.github.io/bo-crowman/)
 
@@ -18,13 +20,15 @@ Mags takes a picture of Bo on his delivery round. Pick how he reacts and look fo
 
 ![Thursday, photographed by Mags](media/thursday.png) ![Looking down from the tannery catwalk](media/catwalk.png)
 
-Explore 19 maps on foot. Follow the last shift at the Perch, choose a way into the tannery, then take Hill Road up to Ashcombe. Watch for the city mural on the way to the tower. Try **V** to hide the prompts while walking.
+When the six-ten interrupts Ma, decide what to do with your hands. You can turn over the wedding studio’s card with **T**. If Mags clicks twice, tap **Enter** twice to answer. Take as long as you need.
+
+Explore 20 maps on foot. Follow the last shift at the Perch, choose a way into the tannery, then take Hill Road up to Ashcombe. Watch for the city mural on the way to the tower. Try **V** to hide the prompts while walking.
 
 [![The gate at Ashcombe](media/hill-road.png)](https://anthonymjimenez.github.io/bo-crowman/) [![Bo and Mags in the clock tower](media/clock-tower.png)](https://anthonymjimenez.github.io/bo-crowman/)
 
 ## Start here
 
-Play online or download [Bo-Crowman-v0.4.0.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.4.0/Bo-Crowman-v0.4.0.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
+Play online or download [Bo-Crowman-v0.5.0.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.0/Bo-Crowman-v0.5.0.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
 
 **First look • Ballroom** puts you beside Mags without affecting a save. Press **P** and give the room a few seconds. Try taking a picture before she walks in, mid-step, or after she stops.
 
@@ -35,6 +39,8 @@ Play online or download [Bo-Crowman-v0.4.0.html](https://github.com/anthonymjime
 | Walk, follow the trail, show or hide it | Arrows or WASD, X, G |
 | Hide or restore the walking interface | V |
 | Talk, use something, confirm | E or Enter |
+| Answer the two clicks | Tap E, Enter or Space twice. You can also click twice. |
+| Turn Bell’s card over | T or click the card |
 | Hop a gap, run, sneak | Space with a direction, hold Shift, C |
 | Look ahead, use the torch | Hold Alt and a direction, L |
 | Caw, throw a pebble, eat a rice cake | Q, F, R |
@@ -54,9 +60,13 @@ Your first picture teaches you how to hold an old photo up to the same place tod
 
 Develop your film on the left side of the Nest. At the desk, choose three prints for Issue Zero. A promise to keep a portrait private rules it out for print. Check the sales estimate before you settle on a cover. Paste a copy on Rookery Row, then come back on Saturday to see what a reader wrote. Each new wall pays once.
 
+On Friday, take Issue Zero to Kit and Len in the Union Rooms east of Pawn & Loan. Meet them in either order. Check the rack and the dues book, then pin one of your prints on the club wall.
+
 For Issue One, keep the van, letter and site dates together. Add up to three more prints. On Saturday night, pin a photo to your wall and answer the phone before heading up the hill.
 
-For Issue Two, develop the roll you found and line up the last negative with your photograph from the gallery. Keep both views and choose at least one more picture. Your cover changes who comes to Ma’s and what they write back. Settle up before visiting the pawnshop.
+Develop the recovered roll at home on Sunday. Play through last March, circle a picture for Mags and line up the old skyline with the new one. The ending menu lets you revisit the memory without changing your save.
+
+Print Issue Two in the Union Rooms. Find Kit, then use the big table. Keep both views and choose at least one more print. Compare the two proofs before printing. Bell’s pays 15 Marks for the strip that carries Bo’s name. Your cover changes who comes to Ma’s and what they write back. Settle up before visiting the pawnshop.
 
 In Issues One and Two, press **P** to choose a cover when the selection is ready. With a finished issue open, **P** saves a 1152 × 1600 PNG. Browse the pages with the arrows. Reopen published issues from the journal.
 
@@ -64,18 +74,18 @@ In Issues One and Two, press **P** to choose a cover when the selection is ready
 
 ## Sound and saves
 
-Press **M** on the title screen, open **Chapter records** and choose a track with **Enter**. If the needle is lifted, drop it first. The four new records use stereo game mixes of the supplied takes.
+Press **M** on the title screen, choose a record and press **Enter** to hear a full take. If the needle is lifted, drop it first. Esc takes you back. The same records are available in the Nest.
 
 | Take | Record | Where to listen |
 | --- | --- | --- |
-| 1 | The Press | The twelve-second percussion loop plays while you lay out and print Issues Zero and One. |
-| 2 | Two Cups | The warm, ringing chords connect Friday tea at Ma’s to the conversation in the clock tower. |
-| 3 | The Round | The beat builds into the tune on the first delivery run. It returns when you post Issue One on Saturday. |
-| 4 | Frame Twelve | The brass enters as the two skylines lock together. The quieter passage carries the reveal. Listen for it again at the pawnshop. |
+| 1 | The Press | Listen for the flywheel at the club. The beat returns when you lay out each issue. The second pass gets quieter and the press falls silent. |
+| 2 | Two Cups | The ballroom turn, Friday tea and the biscuits in the clock tower. The music drops out when Bo asks what the fence cost each of them. |
+| 3 | The Round | The drums start on Thursday’s route. The warning on Saturday and orders on Sunday pick up further into the same track. |
+| 4 | Frame Twelve | Confirm the matched skyline for the brass. The quieter second half returns when Bo sees their reflection in the pawnshop window. |
 
-*Marrowgate* plays around town. The original *Bojack Crowman* mix, *Featherfoot*, only plays while Bo is sneaking past a guard. It fades when he stops sneaking, runs, hides, raises the camera or leaves. Switch it off separately at the record player.
+The four supplied recordings are the full score. The two-click signal, the train and the room sounds have their own parts to play. Sneaking has no track, toggle click or footstep sound. Guards still respond to movement.
 
-Esc saves in the current browser. This chapter uses its own save slot. Start a new game for Ashcombe. To continue an older online save, open [v0.3.0 for Thursday and v0.2.0 saves](https://anthonymjimenez.github.io/bo-crowman/v0.3.0/) or [v0.1.2](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/) in the same browser and profile. Online and offline copies have separate saves.
+Esc saves in the current browser. This chapter uses a separate v0.5 save slot. To continue an older online save, open [v0.4.0 for Ashcombe](https://anthonymjimenez.github.io/bo-crowman/v0.4.0/), [v0.3.0 for Thursday and v0.2.0 saves](https://anthonymjimenez.github.io/bo-crowman/v0.3.0/) or [v0.1.2](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/) in the same browser and profile. Online and offline copies have separate saves.
 
 ## Build and test
 
@@ -86,7 +96,7 @@ python3 build.py
 node tests/offline.cjs
 ```
 
-The build creates `Play Bo Crowman.html`, `Bo Crowman - web.zip` and `site/`. The [Pages branch](https://github.com/anthonymjimenez/bo-crowman/tree/gh-pages) keeps the earlier games under `v0.3.0/` and `v0.1.2/`.
+The build creates `Play Bo Crowman.html`, `Bo Crowman - web.zip` and `site/`. The [Pages branch](https://github.com/anthonymjimenez/bo-crowman/tree/gh-pages) keeps the earlier games under `v0.4.0/`, `v0.3.0/` and `v0.1.2/`.
 
 | Files | What to edit |
 | --- | --- |
@@ -96,6 +106,9 @@ The build creates `Play Bo Crowman.html`, `Bo Crowman - web.zip` and `site/`. Th
 | [scenery.js](scripts/scenery.js) | Architecture, reflections, rain and changes to the street after publication |
 | [thursday.js](scripts/thursday.js) | Portraits, the darkroom reveal and character animation |
 | [ashcombe.js](scripts/ashcombe.js) and [artwork.js](scripts/artwork.js) | Character choices, Ashcombe, the skyline match and Sunday at Ma’s |
+| [union.js](scripts/union.js) and [letterpress.js](scripts/letterpress.js) | The print club, Kit, Len, the cover proofs and Bell’s offer |
+| [signals.js](scripts/signals.js) and [march.js](scripts/march.js) | Ma’s counter, two-click replies, the lost roll and Bo’s return from county |
+| [music.js](scripts/music.js) | Scene cues, playback offsets, fades and sound levels |
 | [scripts/](scripts/) | Playable route, photography, print layout, encounters and rendering |
 | [audio/](audio/) and [data/clips.txt](data/clips.txt) | Game mixes, source takes and clips selected for the build |
 | [tests/](tests/) | Route simulation, real keyboard, audio and PNG checks |

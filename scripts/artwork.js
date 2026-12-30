@@ -43,10 +43,12 @@ function prepareChapterArt() {
     for (let i = 0; i < 5; i++) block(108 + i * 5, 116, 2, 10, "#bd8153");
     g.drawImage(images.ashcombe_13, 77, 126, 90, 18, 77, 126, 90, 18);
   });
+  images.beforeTrain = lastMarch;
   plate("marchSky", () => {
     g.save();
     g.filter = "grayscale(1) sepia(0.25) brightness(1.32)";
     g.drawImage(lastMarch, 0, 0);
+    nightTrain(1);
     g.restore();
     shade("#ddc4a611");
     stipple(0, 0, 320, 180, 1750, ["#fffbe618", "#120b211d", "#fff6d212"]);
@@ -97,6 +99,7 @@ function prepareChapterArt() {
         );
     }
   }
+  makeClubCast();
   // Both shift notices share the same paper. Someone changed the start time in pencil.
   for (const id of ["rotaEarly", "rotaLate", "rotaMags"])
     plate(id, () => {
@@ -211,8 +214,13 @@ function drawThought(w) {
   if (w.id === "think.mastrap") port("ma", 12, 88, 4);
   if (["ash.think1", "ash.think2"].includes(w.id)) sprite("ashcombe_01", 0, 0);
   if (w.id === "think.pawn") sprite("pawnClosed", 0, 0);
-  if (w.id === "pawn.think") sprite("pawnOpen", 0, 0);
-  if (w.id === "ash.look") drawPrint(photo("ashcombe_13"), 0, 0, 320, 180);
+  if (w.id.startsWith("pawn.") || ["bell.called", "bell.wait", "bell.chips"].includes(w.id))
+    shopGlass(w.id);
+  if (bellCardVisible(w)) drawBellCard((w.id === "bell.card") !== !!w.flipped);
+  if (w.id === "union.rack") drawBackIssues();
+  if (w.id === "union.sunday") unionBroadside();
+  if (w.id === "union.ledger") drawLedger();
+  if (w.id === "ash.look") drawPrint(photo("frame12"), 0, 0, 320, 180);
   if (w.id === "ash.mural2") sprite("ashcombe_06", 0, 0);
   if (w.id === "ash.bed") sprite("ashcombe_07", 0, 0);
   if (w.id === "seed.dates") {
@@ -224,7 +232,11 @@ function drawThought(w) {
   block(9, y + 6, 2, 180 - y - 12, gold);
   wrap(w.line, 17, y + 6, 288, cream, 10);
   textAt("▸", 306, 165, mint);
-  hit(0, 0, 320, 180, back);
+  if (bellCardVisible(w)) {
+    tag(script("bell.turn"), 160, 7, mint);
+    hit(0, 0, 320, y, () => turnCard(w));
+    hit(0, y, 320, 180 - y, back);
+  } else hit(0, 0, 320, 180, back);
 }
 function skylineReveal() {
   const e = elapsedScene();

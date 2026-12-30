@@ -1,100 +1,140 @@
-// This runs only inside the instrumented browser test, after a real keypress.
+// These assertions monitor the actual stereo bus after browser decoding.
 async function testMusic() {
   async function until(check, message) {
-    const limit = performance.now() + 6000;
+    const limit = performance.now() + 5200;
     while (!check()) {
       if (performance.now() >= limit) throw Error(message);
-      await new Promise((done) => setTimeout(done, 30));
+      await new Promise((done) => setTimeout(done, 32));
     }
   }
   const tap = sound.ctx.createAnalyser();
   sound.music.connect(tap);
   const samples = new Float32Array(tap.fftSize);
-  const audible = () => {
+  function audible() {
     tap.getFloatTimeDomainData(samples);
     return samples.some((n) => Math.abs(n) > 0.001);
+  }
+  const durations = [12, 24.34034, 65.828571, 22.588254];
+  const cue = async (index, offset = 0, span = durations[index] - offset) => {
+    const name = chapterRecords[index];
+    await until(
+      () => sound.current?.name === name && sound.current.gain.value > 0.36 && audible(),
+      "Missing music " + name
+    );
+    const record = sound.current;
+    if (
+      Math.abs(record.source.buffer.duration - durations[index]) > 0.065 ||
+      Math.abs(record.offset - offset) > 0.02 ||
+      Math.abs(record.span - span) > 0.065
+    )
+      throw Error("Bad excerpt " + name);
+    return record;
   };
-  const playing = (name) => sound.current?.name === name && sound.current.source.loop;
-  const ready = (name) => playing(name) && sound.current.gain.value > 0.99 && audible();
-  await until(() => ready("Marrowgate"), "Title music");
-  const intro = sound.current;
-  const vox = await decodeRecord("VOX_mags_line_01"),
-    rain = await decodeRecord("AMB_hotel_ballroom_rain_loop");
-  if (!vox.duration || !rain.duration) throw Error("Missing new audio");
-  newGame();
-  await until(() => sound.level < 0.12, "Dialogue did not lower music");
-  activate(0);
-  activate(0);
-  enter("hotel.ballroom", 22, 29, true);
-  await until(() => sound.level > 0.2, "Music did not recover");
-  if (sound.current !== intro) throw Error("Walking changed the score");
-  press("c");
-  await until(() => ready("Featherfoot") && intro.gain.value < 0.001, "Silent sneak");
-  const sneak = sound.current;
-  if (Math.abs(sneak.source.buffer.duration - 107.826) > 0.06) throw Error("Incomplete sneak loop");
-  press("c");
-  await until(() => ready("Marrowgate") && sneak.gain.value < 0.001, "Sneak music kept playing");
-  press("c");
-  await until(() => ready("Featherfoot"), "Cannot resume sneak music");
-  if (sound.current.started >= sound.ctx.currentTime - 0.5) throw Error("Sneak loop restarted");
-  enter("hotel.subbasement", 3, 4, true);
-  await until(() => ready("Marrowgate"), "Sneak music followed Bo downstairs");
-  enter("nest_loft", 13, 8, true);
-  recordPlayer();
-  activate(1);
-  await until(() => sound.music.gain.value < 0.0001 && !audible(), "Mute failed");
-  activate(1);
-  await until(() => ready("Marrowgate"), "Restoring volume changed the score");
-  back();
-  const cue = async (name, duration, loop = false) => {
-    await until(() => playingHere(name) && audible(), "Silent or missing record " + name);
-    const { source } = sound.current;
-    if (source.loop !== loop || Math.abs(source.buffer.duration - duration) > 0.065)
-      throw Error("Length or loop error for " + name + " " + source.buffer.duration);
-  };
-  const playingHere = (name) => sound.current?.name === name && sound.current.gain.value > 0.98;
+  const quiet = async () => until(() => !sound.current && !audible(), "Leaking music");
+  if (Object.keys(DB.music).length !== 4 || Object.keys(DB.clips).some((n) => n.startsWith("MUS_")))
+    throw Error("Extra music");
+  const rain = await decodeRecord("AMB_hotel_ballroom_rain_loop");
+  if (!rain.duration) throw Error("Missing ambience");
   newGame();
   activate();
-  await cue("The Round", 65.829);
+  const opening = await cue(2);
+  press("c");
+  fx("step");
+  await until(() => sound.level > 0.28, "Missing street mix");
+  if (!p.sneak || sound.current !== opening || sound.buffers.has("SFX_bo_step_stone_01"))
+    throw Error("Sneak is audible");
+  press("c");
+  say("op.02.till");
+  await until(() => sound.level < 0.2, "No dialogue dip");
+  close();
+  rentNotice();
+  await quiet();
+  sixTen(() => {});
+  await until(() => sound.train && sound.train.src.buffer.duration > 4, "Missing six-ten");
+  activate(1);
+  back();
+  enter("hotel.ballroom", 22, 29, true);
+  press("c");
+  await quiet();
+  playMoment("waltz", () => {}, 3.25);
+  await cue(1, 0, 12.17);
+  close();
   p.day = 1;
+  enter("rookery_row", 13, 15, true);
   p.issues = [{ theme: "ball" }];
   fridayTea();
-  await cue("Two Cups", 24.34);
+  await until(() => sound.current?.cue.key === "tea", "Wrong Friday music");
+  await cue(1);
   close();
   enter("nest_loft", 9, 8, true);
   p.issues = [];
   p.flags.develop1 = true;
   desk();
-  await cue("The Press", 12, true);
-  if (Math.abs(sound.current.source.loopEnd - 12) > 0.02) throw Error("Bad press loop");
+  const inkRun = await cue(0, 0, 24);
+  if (!inkRun.source.loop || Math.abs(inkRun.source.loopEnd - 12) > 0.025)
+    throw Error("Press loop");
+  close();
+  p.day = 2;
+  p.photos.push({ id: "tannery_01", pic: "tannery_01", day: 1, spot: "tannery" });
+  p.issues = [{ theme: "ball" }, { n: 1, theme: "was", cover: "tannery_01", page: ["tannery_01"] }];
+  enter("rookery_row", 10, 15, true);
+  paste(2);
+  await cue(2, 21.943);
+  close();
+  enter("ashcombe.tower", 3, 11, true);
+  clockTea(() => {});
+  await cue(1, 12.17017);
+  say("face.bite");
+  await quiet();
   close();
   p.day = 3;
+  enter("nest_loft", 9, 8, true);
   p.photos.push({ id: "ashcombe_13", pic: "ashcombe_13", day: 2, spot: "ashcombe" });
+  memoryScene(0, true);
+  await quiet();
+  close();
   startMatch("frame12");
-  await until(() => sound.level === 0, "Music under the alignment");
   steady();
-  await cue("Frame Twelve", 22.588);
-  const brass = sound.current;
+  if (scoreCue()) throw Error("Brass arrived before reveal");
   finishMatch();
-  await until(() => sound.level > 0.16 && audible(), "Lost the brass on the reveal");
-  if (sound.current !== brass) throw Error("Brass restarted");
-  sound.scene.until = sound.ctx.currentTime;
-  await until(() => ready("Marrowgate"), "One-shot didn't return");
+  const brass = await cue(3);
+  press("t");
+  if (sound.current !== brass) throw Error("Restarted reveal");
+  close();
+  enter("union_rooms", 6, 7, true);
+  say("buzz.thirty");
+  await cue(2, 43.886);
   close();
   enter("rookery_row", 31, 15, true);
   p.issues[2] = { n: 2, cover: "frame12", theme: "ash9", page: ["frame12", "ashcombe_13"] };
   p.flags.receipt = true;
+  p.wedding = 1;
   pawnWindow();
-  await cue("Frame Twelve", 22.588);
-  if (sound.current === brass) throw Error("Missing pawnshop reprise");
+  await quiet();
+  for (let i = 0; i < 5; i++) activate();
+  await cue(3, 11.294127);
   title();
-  await until(() => ready("Marrowgate"), "Title score did not reset");
+  await quiet();
   recordPlayer(title);
-  activate(2);
+  for (const i of [0, 1, 2, 3]) {
+    activate(i);
+    const spin = await cue(i);
+    if (spin.source.loop) throw Error("Record does not end");
+  }
+  sound.current.source.stop();
+  await quiet();
+  if (menu.audition || !menu.options[0][3].startsWith("Side finished"))
+    throw Error("No natural finish");
   activate(1);
-  await cue("Two Cups", 24.34);
+  await cue(1);
+  activate(4);
+  await quiet();
+  if (prefs.music) throw Error("Did not mute");
+  activate(4);
+  if (!prefs.music) throw Error("Music stayed muted");
+  activate(0);
+  await cue(0);
   back();
-  back();
-  await until(() => ready("Marrowgate"), "Record player leaked into game");
-  return "Audio verified • 4 scene tracks, 2 returning records, alignment, reprise, preview, sneak and mute";
+  await quiet();
+  return "Four supplied songs, phrase offsets, train, silent sneak, room tone, reveal, needle and mute";
 }

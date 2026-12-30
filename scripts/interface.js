@@ -199,7 +199,7 @@ function credits() {
     lines: [
       "Crowbar Quarterly • Chapter One",
       "An Anthony Jimenez game",
-      "Marrowgate and Featherfoot",
+      "Music • M on the title screen to listen",
       "Made for curious people with quiet feet.",
       "",
       "Bo Crowman v@@VERSION@@"
@@ -215,23 +215,30 @@ function journal() {
     ["Photographs • " + p.photos.length, () => album(p.photos, journal), !p.photos.length],
     ["Crowbar Quarterly", () => archive(journal), !p.issues.length],
     [
-      "Case notes",
+      "Bo\'s notebook",
       () =>
         show({
           kind: "info",
-          title: "What I know",
+          title: "This week",
           lines: [
             !p.day && !flag("camera")
               ? "Three parcels, then tea at Ma's."
               : "Rent • " + p.marks + " of 120 Marks by Sunday.",
-            seen("hotel_01") ? "Mags gave me her camera. It pulls a little to the left." : "",
+            flag("union")
+              ? "Kit has my print on the wall at the Union Rooms."
+              : seen("hotel_01")
+                ? "Mags lent me her camera. It pulls left."
+                : "",
+            p.day === 3 && flag("develop3") && !booked()
+              ? "Take the skyline to Kit for the Sunday run."
+              : "",
             flag("demo") && !flag("tea") ? script("journal.chief") : "",
             flag("request") && !flag("repair")
               ? seen("hooks")
                 ? "Take Mrs Pell her print on Sunday."
                 : "Mrs Pell • Coat hooks, staff side of the vat hall."
               : "",
-            ...(flag("brief")
+            ...(flag("brief") && !dated()
               ? proof.map(
                   (k, i) =>
                     (seen(k) ? "★ " : "☆ ") +
@@ -300,41 +307,37 @@ function settings(i = 0) {
   options.push(["Record player  ▸", () => recordPlayer(() => settings(records))], ["Back", leave]);
   show({ kind: "options", title: "Settings", options, index: i, back: leave });
 }
-function recordPlayer(leave = () => {}, index = 0) {
-  const select = (i) => () => {
-    if (i === 0) prefs.sneakMusic = !prefs.sneakMusic;
-    else if (prefs.music) {
+function recordPlayer(leave = () => {}, index = 0, audition = null) {
+  const toggle = () => {
+    if (prefs.music) {
       prefs.lastMusic = prefs.music;
       prefs.music = 0;
     } else prefs.music = prefs.lastMusic || 50;
     write(prefKey, prefs);
-    recordPlayer(leave, i);
+    recordPlayer(leave, 4);
   };
-  const status = prefs.music ? "Now playing • " + scoreName() : "Needle lifted";
-  const options = [
-    ["Sneak music   " + (prefs.sneakMusic ? "On" : "Off"), select(0), false, status],
-    [prefs.music ? "Lift needle" : "Drop needle", select(1), false, status],
-    ["Chapter records", () => playSide(() => recordPlayer(leave, 2)), !prefs.music, status],
-    ["Back", leave, false, status]
-  ];
-  show({ kind: "options", title: "Record player", listening: true, options, index, back: leave });
-}
-function playSide(leave, index = 0, audition = null) {
-  const status = audition ? "Now playing • " + audition : "Choose a record";
+  const status = !prefs.music
+    ? "Needle lifted"
+    : audition
+      ? "Now playing • " + audition.name
+      : "Enter • Listen to a record";
   const options = chapterRecords.map((name, i) => [
-    "0" + (i + 1) + "   " + name,
-    () => playSide(leave, i, name),
-    false,
+    "0" + (i + 1) + "    " + name,
+    () => recordPlayer(leave, i, { name }),
+    !prefs.music,
     status
   ]);
-  options.push(["Back", leave, false, status]);
+  options.push(
+    [prefs.music ? "Lift needle" : "Drop needle", toggle, false, status],
+    ["Back", leave, false, status]
+  );
   show({
     kind: "options",
     title: "Chapter records",
+    listening: true,
     options,
     index,
     audition,
-    listening: true,
     back: leave
   });
 }
@@ -352,6 +355,8 @@ function option(x, y, w, h, i, isPaper = false) {
 function menuTitle() {
   sprite("social_320x180", 0, 0);
   drizzle(72);
+  block(28, 56, 127, 13, ink);
+  textAt("THE WHOLE CITY", 91, 59, gold, 1, "center");
   textAt("v@@VERSION@@", 312, 167, paper, 0, "right", true);
   drawRecordPlayer(158, 156);
   block(194, 164, 11, 11, gold);
@@ -452,6 +457,7 @@ function talkScreen() {
   const w = menu,
     choice = w.options.length > 1,
     y = (choice ? 92 : 132) + (prefs.flashSafe ? 0 : r(Math.max(0, 3 - elapsedScene() * 24)));
+  if (w.id?.startsWith("pawn.")) shopGlass(w.id);
   const name = names[w.who] || w.who;
   const art =
     w.id?.startsWith("rd.pip") && w.who === "pip"
@@ -798,7 +804,9 @@ function bigPrint(w) {
   } else
     footer(
       picking
-        ? "Enter • Print this cover    Esc • Edit"
+        ? p.day === 3
+          ? "Enter • Check the proof    Esc • Edit"
+          : "Enter • Print this cover    Esc • Edit"
         : w.pick
           ? "Enter • Pin this one"
           : a.then
@@ -841,7 +849,32 @@ function lensScreen(w) {
     if (w.found) magnify();
   });
 }
+// The thumbnails are read at 1x. Draw the type on whole pixels so the
+// byline and advert remain legible when the player compares the two proofs.
+function smallCover(issue, x, y, w) {
+  const h = r((w * 200) / 144),
+    cx = x + (w >> 1),
+    c = issue.n ? mint : pink;
+  block(x + 2, y + 3, w, h, black);
+  block(x, y, w, h, paper);
+  block(x + 3, y + 3, w - 6, 13, ink);
+  textAt("MARROWGATE", x + 6, y + 6, c);
+  textAt("NO. 0" + issue.n, x + w - 6, y + 6, cream, 0, "right");
+  cutout("CROWBAR", cx, y + 20, 18, true);
+  textAt("Q U A R T E R L Y", cx, y + 41, ink, 0, "center");
+  const a = photo(issue.cover);
+  block(x + 3, y + 51, w - 6, h - 89, ink);
+  drawPrint(a, x + 5, y + 53, w - 10, h - 93);
+  sprite("tape_mint", x + 6, y + 47, 16, 6);
+  sprite("tape_pink", x + w - 22, y + h - 42, 16, 6);
+  textAt(caption[a.id].toUpperCase(), cx, y + h - 35, ink, 0, "center");
+  block(x + 3, y + h - 25, w - 6, 22, issue.ad ? "#892844" : ink);
+  const topic = ["GILDED PERCH", "TUESDAY", "ASHCOMBE"][issue.n];
+  textAt(issue.ad ? "BELL'S STUDIO" : topic, cx, y + h - 23, issue.ad ? cream : c, 0, "center");
+  textAt(issue.ad ? "Weddings • 414-206" : "By Bo Crowman", cx, y + h - 13, paper, 0, "center");
+}
 function printedCover(issue, x, y, width) {
+  if (width === 107 || width === 112) return smallCover(issue, x, y, width);
   g.save();
   g.translate(x, y);
   g.scale(width / 144, width / 144);
@@ -869,7 +902,11 @@ function printedCover(issue, x, y, width) {
     0,
     "center"
   );
-  textAt("Photographs by Bo Crowman", 72, 184, paper, 0, "center");
+  if (issue.ad) {
+    block(4, 170, 136, 25, "#892844");
+    textAt("BELL'S STUDIO", 72, 173, cream, 1, "center");
+    textAt("WEDDINGS   •   414-206", 72, 185, paper, 0, "center");
+  } else textAt("Photographs by Bo Crowman", 72, 184, paper, 0, "center");
   g.restore();
 }
 function spreadScreen(w) {
@@ -881,7 +918,13 @@ function spreadScreen(w) {
     sprite("sheet_tall", 151, 9);
     sprite("tape_pink", 204, 5);
     if (w.kind === "wall") {
-      textAt(flag("answer") && issue.n === 0 ? "In pencil" : "On the wall", 165, 25, ink, 1);
+      textAt(
+        w.heading || (flag("answer") && issue.n === 0 ? "In pencil" : "On the wall"),
+        165,
+        25,
+        ink,
+        1
+      );
       wrap(w.line, 165, 53, 124, ink, 12);
       sprite("stamp_you_were_there", 185, 117);
     } else {
@@ -891,7 +934,13 @@ function spreadScreen(w) {
         textAt(caption[id], 165, y, ink);
         y += 11;
       }
-      textAt("Sales  +" + issue.earnings + " Marks", 165, 122, "#a9254c");
+      textAt(
+        "Sales  +" + (issue.earnings - (issue.ad ? bellFee : 0)) + " Marks",
+        165,
+        119,
+        "#a9254c"
+      );
+      if (issue.ad) textAt("Bell's advert  +" + bellFee, 165, 130, "#a9254c");
     }
   } else if (w.index === 1) {
     const n = issue.page.length;
@@ -922,7 +971,7 @@ function spreadScreen(w) {
       ink
     );
   }
-  if (w.kind === "wall") footer("Enter • Back to the street", back);
+  if (w.kind === "wall") footer("Enter • Continue", back);
   else {
     footer("P  Save PNG      ← →  Pages      Esc  Done");
     hit(0, 162, 115, 18, downloadIssue);
@@ -982,6 +1031,7 @@ function render() {
   g = ctx;
   const w = menu;
   if (aim && !w) return viewfinder();
+  if (w?.kind === "memory") return drawMemory(w);
   if (p) drawWorld();
   else sprite("social_320x180", 0, 0);
   if (p && t - p.flash < 0.15 && !prefs.flashSafe) shade("#fff4db66");
@@ -992,6 +1042,12 @@ function render() {
   switch (w.kind) {
     case "title":
       return menuTitle();
+    case "signal":
+      return drawSignal(w);
+    case "passing":
+      return drawPassing(w);
+    case "imprint":
+      return drawImprint(w);
     case "thought":
       return drawThought(w);
     case "hill":

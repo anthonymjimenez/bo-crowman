@@ -10,6 +10,7 @@ function shiftIndex(delta) {
 function activate(index = menu?.index) {
   if (!menu) return;
   const w = menu;
+  if (w.kind === "signal") return answerSignal(w);
   if (w.options) {
     let row = w.options[index];
     if (!row || row[2]) return;
@@ -49,6 +50,11 @@ function follow() {
 }
 function press(k) {
   if (menu) {
+    if (menu.kind === "signal") {
+      if (["enter", "e", " "].includes(k)) return answerSignal(menu);
+      return;
+    }
+    if (bellCardVisible(menu) && k === "t") return turnCard(menu);
     if (menu.kind === "dissolve" && k === "t") {
       menu.since = t;
       return;
@@ -120,7 +126,6 @@ function press(k) {
   if (k === "p") raiseCamera();
   if (k === "c" || k === "control") {
     p.sneak = !p.sneak;
-    fx("click");
   }
   if (k === " ") {
     const v = motion();

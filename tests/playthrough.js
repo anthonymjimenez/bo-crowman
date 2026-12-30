@@ -30,7 +30,7 @@ function playtest(snap = () => {}) {
     snap(alternate ? "alt_" + n : n);
   }
   function skip() {
-    for (let i = 0; i < 40 && menu; i++) {
+    for (let i = 0; i < 96 && menu; i++) {
       render();
       const kind = menu.kind;
       if (
@@ -39,7 +39,42 @@ function playtest(snap = () => {}) {
           "think.mastrap",
           "think.window",
           "rd.pip4",
-          "ash.sorry",
+          "union.kit",
+          "union.pin",
+          "union.recv",
+          "union.hello",
+          "union.choice",
+          "union.sell",
+          "union.end",
+          "union.wall",
+          "union.proof",
+          "union.sunday",
+          "union.rack",
+          "union.ledger",
+          "union.ad",
+          "ad.name",
+          "ad.cash",
+          "bell.card",
+          "call.gap",
+          "call.first",
+          "ma.squeeze",
+          "ma.saucer",
+          "op.02.till",
+          "ash.return",
+          "clk.wait",
+          "face.ask",
+          "face.r1",
+          "face.own",
+          "pawn.pair",
+          "call.want",
+          "mem.truth",
+          "bell.final",
+          "bell.r1",
+          "buzz.mag",
+          "pawn.thursday2",
+          "op.02.till2",
+          "op.03.plan",
+          "op.03.face",
           "ash.roll",
           "ash.dev",
           "seed.dates",
@@ -54,6 +89,48 @@ function playtest(snap = () => {}) {
         ].includes(menu.id)
       )
         capture(menu.id);
+      if (kind === "passing") {
+        if (menu.options) {
+          menu.start = t - 1.35;
+          capture("sixTen");
+          activate(alternate ? 1 : 0);
+        } else {
+          menu.since = t - 0.6;
+          capture(menu.choice ? "hand" : "saucer");
+          back();
+        }
+        continue;
+      }
+      if (kind === "signal") {
+        const before = menu;
+        menu.since = t - (alternate ? 5 : 2);
+        capture("listen" + menu.place);
+        press("enter");
+        check(menu === before && menu.taps === 1, "Lost first click");
+        capture("answer" + menu.place);
+        press("e");
+        check(menu !== before, "Missed second click");
+        continue;
+      }
+      if (menu.id === "bell.card" && !alternate) {
+        press("t");
+        check(menu.flipped && flag("cardTurned"), "Bell's card didn't turn");
+        capture("reverse");
+      }
+      if (kind === "memory") {
+        menu.since = t - 2.8;
+        if (!alternate || menu.id === "mem.pick") capture(menu.id);
+        if (["mem.off2", "mem.one"].includes(menu.id) && !p.preview && !menu.replay) {
+          const id = menu.id;
+          resume();
+          check(menu.id === id, "Wrong memory after reload");
+        }
+        if (menu.options) {
+          press("arrowright");
+          activate(alternate ? 2 : 0);
+        } else press("enter");
+        continue;
+      }
       if (kind === "hill") capture("hill");
       if (kind === "wall" && p.day === 3) capture("newReader");
       if (kind === "still" && menu.pic === "site_dates") capture("schedule");
@@ -68,7 +145,8 @@ function playtest(snap = () => {}) {
         menu.since = t - 4.4;
         capture("gapNow");
         back();
-      } else if (kind === "encounter" || kind === "talk") activate(0);
+      } else if (kind === "encounter" || kind === "talk")
+        activate(alternate && kind === "talk" && menu.options.length === 3 ? 1 : 0);
       else if (kind === "moment") {
         // Move past the previous shutter flash when skipping dialogue in the same tick.
         t += 0.25;
@@ -156,6 +234,17 @@ function playtest(snap = () => {}) {
     press("enter");
     skip();
   }
+  function returnToPress() {
+    check(flag("develop3") && seen("frame12"), "Lost the roll");
+    pass("n.door", "rookery_row");
+    visit("ma");
+    check(!flag("queue"), "Queue before press");
+    pass("union", "union_rooms");
+    capture("morningClub");
+    visit("ur.kit");
+    skip();
+    visit("ur.press");
+  }
   function issue(n) {
     visit("film");
     if (n === 0) {
@@ -177,7 +266,8 @@ function playtest(snap = () => {}) {
       capture("matchMarch");
       align();
     }
-    visit("desk");
+    if (n === 2) returnToPress();
+    else visit("desk");
     check(menu.kind === "desk", "Desk");
     capture("desk" + n);
     if (!n) {
@@ -197,6 +287,18 @@ function playtest(snap = () => {}) {
     check(menu.kind === "cover", "Cover");
     capture("cover" + n);
     activate();
+    if (n === 2) {
+      check(menu.kind === "imprint", "No placement decision");
+      capture("byline");
+      press("arrowdown");
+      capture("weddingAd");
+      const amount = p.marks;
+      press("escape");
+      check(menu.kind === "cover" && p.marks === amount && !booked(), "Edited proof paid");
+      activate();
+      activate(0);
+      check(!lastIssue().ad, "Ad on independent cover");
+    }
     check(lastIssue().page.length === [3, 5, 6][n], "Wrong page count");
     capture("zine" + n);
     shiftIndex(1);
@@ -206,9 +308,35 @@ function playtest(snap = () => {}) {
     skip();
     results.push("Issue " + n + " paid " + lastIssue().earnings);
   }
+  // Test actual bitmap widths, including the space taken by the next-page arrow.
+  for (const [id, [speaker, template]] of Object.entries(DB.script)) {
+    const line = template.replace("{gap}", "108").replace("{print}", "The waiting van");
+    if ([...line].some((c) => !DB.fonts[0].order.includes(c)))
+      throw Error("Missing glyph in " + id);
+    const single = /^[♥~■]/.test(line);
+    const caption = speaker === "thought" || id.startsWith("mem.");
+    const width = single ? 222 : caption ? 285 : 231;
+    const rows = single ? 1 : caption ? 2 : 3;
+    let row = "",
+      count = 1;
+    for (const word of line.split(" ")) {
+      if (row && measure(row + " " + word) > width) {
+        row = "";
+        count++;
+      }
+      row += (row ? " " : "") + word;
+      if (measure(row) > width) throw Error("Overwide word in " + id);
+    }
+    if (count > rows || (!caption && !single && count === 3 && measure(row) > 221))
+      throw Error("Text overflows in " + id);
+  }
+  results.push("Script glyphs and dialogue widths");
   title();
   capture("title");
-  check(scoreName() === "Marrowgate", "Title music");
+  check(
+    !scoreCue() && Object.keys(DB.music).length === 4 && chapterRecords.every((k) => DB.music[k]),
+    "Unexpected title score"
+  );
   newGame();
   capture("intro");
   skip();
@@ -245,8 +373,21 @@ function playtest(snap = () => {}) {
   skip();
   visit("gap");
   skip();
+  const beforeTea = structuredClone(saved);
   visit("ma");
   skip();
+  check(p.trainChoice === 0 && flag("cardTurned"), "Missed tea gesture or card");
+  const afterTea = structuredClone(saved);
+  alternate = true;
+  saved = beforeTea;
+  resume();
+  visit("ma");
+  skip();
+  check(p.trainChoice === 1 && !flag("cardTurned"), "Missed alternate gesture");
+  alternate = false;
+  saved = afterTea;
+  resume();
+  results.push("Both train gestures, Bell's rate, and two-tap replies");
   check(
     p.marks === 12 && p.stage === "west" && flag("shared") && flag("thursday"),
     "First Thursday"
@@ -267,9 +408,9 @@ function playtest(snap = () => {}) {
   capture("match");
   align();
   press("c");
-  check(scoreName() === "Featherfoot", "Sneak music missing");
+  check(p.sneak && !scoreCue(), "Sneaking started a record");
   press("escape");
-  check(scoreName() === "Marrowgate", "Leak");
+  check(!scoreCue(), "Pause started a record");
   back();
   press("c");
   const firstRoll = spring();
@@ -302,7 +443,7 @@ function playtest(snap = () => {}) {
   render();
   activate();
   skip();
-  check(m.id === "hotel.subbasement" && scoreName() === "Marrowgate", "Basement");
+  check(m.id === "hotel.subbasement" && !scoreCue(), "Basement");
   pic(25, 3, "hotel_06");
   pass("s.shaft", "hotel.upper");
   pic(12, 26, "hotel_09");
@@ -321,6 +462,26 @@ function playtest(snap = () => {}) {
   skip();
   visit("wall4");
   skip();
+  pass("union", "union_rooms");
+  capture("unionEntry");
+  visit("ur.kit");
+  skip();
+  capture("pressHall");
+  visit("ur.rack");
+  skip();
+  visit("ur.len");
+  skip();
+  capture("clubEast");
+  visit("ur.dues");
+  skip();
+  visit("ur.board");
+  skip();
+  check(menu?.kind === "album", "Missing club pin");
+  activate(0);
+  skip();
+  check(p.clubPrint === p.issues[0].cover, "Photo on club wall");
+  capture("clubWall");
+  pass("ur.exit", "rookery_row");
   pass("pip", "lint_trap");
   capture("lint");
   visit("npc.pip");
@@ -418,8 +579,9 @@ function playtest(snap = () => {}) {
   capture("sunday");
   issue(2);
   check(photo("ashcombe_13").then === "marchSky" && seen("frame12"), "Missing skyline pair");
-  check(lastIssue().theme === "ash1", "Mural reply");
-  pass("n.door", "rookery_row");
+  check(lastIssue().theme === "ash1" && flag("buzz"), "Mural reply, first run");
+  capture("pressAfter");
+  pass("ur.exit", "rookery_row");
   visit("ma");
   skip();
   visit("pell");
@@ -464,6 +626,8 @@ function playtest(snap = () => {}) {
   chief(0, "hotel_12");
   results.push("Private portrait, Chief's desk and consent");
   replay(shopping);
+  p.trainChoice = 1;
+  delete p.flags.cardTurned;
   visit("npc.pip");
   activate(3);
   skip();
@@ -538,14 +702,29 @@ function playtest(snap = () => {}) {
   check(aim?.match, "March negative missing");
   align();
   check(photo("frame12").pic === "marchSky_x2" && photo("frame12").dx === 9, "Skyline crop");
-  visit("desk");
+  returnToPress();
   activate(2);
   press("p");
   activate();
+  const priced = menu.issue.earnings,
+    heldProof = menu,
+    beforePrint = structuredClone(p);
+  const base = p.marks;
+  activate(1);
+  check(
+    p.marks === base + priced + 15 && p.marks >= 120 && lastIssue().ad,
+    "Wedding advert must change the rent outcome"
+  );
+  capture("advertised");
+  skip();
+  check(flag("buzz"), "Advert branch");
+  p = beforePrint;
+  show(heldProof);
+  activate(0);
   skip();
   check(p.marks < 120, "A minimal issue with gear always paid");
   const owed = 120 - p.marks;
-  pass("n.door", "rookery_row");
+  pass("ur.exit", "rookery_row");
   visit("ma");
   skip();
   visit("ma");
@@ -564,6 +743,7 @@ function playtest(snap = () => {}) {
   pass("h.base", "ashcombe.basement");
   pass("b.coal", "ashcombe.grounds");
   results.push("All three Hill Road approaches");
+  results.push("Union Rooms, both proofs, press economics, March scene and contact sheet");
   saved = safe;
   alternate = false;
   p = structuredClone(final);
@@ -695,6 +875,10 @@ function playtest(snap = () => {}) {
   drawPrint(frozen, 0, 0, 320, 180);
   resume();
   check(p.finished, "Resume epilogue");
+  const held = saved;
+  activate(4);
+  skip();
+  check(menu.title === script("end.card") && held === saved, "Memoir replay changed save");
   spread(p.issues[2], title);
   return results;
 }

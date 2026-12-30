@@ -94,6 +94,10 @@ function cameraFollow(dt, snap = false) {
         y += clamp(17 + (p.y - 21) * 5, 12, 38);
     }
   }
+  if (m.id === "union_rooms") {
+    x = clamp(x, 160, 288);
+    y = 90;
+  }
   if (go) {
     x = 32;
     y = 310;
@@ -265,6 +269,15 @@ function update(dt) {
   updateMusic();
   if (
     menu?.kind === "thought" &&
+    ![
+      "union.rack",
+      "union.ledger",
+      "call.gap",
+      "call.first",
+      "call.enough",
+      "bell.card",
+      "union.sunday"
+    ].includes(menu.id) &&
     t - menu.since > (prefs.slow ? 1.7 : 1) * (1.65 + menu.line.length * 0.048)
   ) {
     const next = menu.back;

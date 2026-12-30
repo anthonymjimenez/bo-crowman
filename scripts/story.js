@@ -10,6 +10,7 @@ function objective() {
   const at = (x, y, text) => ({ x, y, text }),
     to = (id, text) => ({ ...marker(id), text }),
     spot = (id, text) => ({ ...place(id), text });
+  if (m.id === "union_rooms") return unionGoal();
   if (m.spot === "ashcombe") return ashObjective();
   if (street()) {
     if (!p.day)
@@ -21,6 +22,7 @@ function objective() {
         ma: spot("ma", "Tea at Ma's"),
         west: spot("west", "West • Gilded Perch")
       }[p.stage];
+    if (p.day === 3 && !booked()) return spot("union", "East • Union Rooms to print Issue Two");
     if (p.day === 3)
       return flag("receipt")
         ? spot("pawn", "East • Pawn & Loan")
@@ -40,6 +42,7 @@ function objective() {
       return !flag("answer")
         ? { ...walls[p.walls[0].id], text: "Someone wrote back • Issue Zero" }
         : spot("home", "Head home • Pick a print");
+    if (!flag("union")) return spot("union", "Show the club • Union Rooms, past Pawn & Loan");
     if (!flag("brief")) return spot("pip", "The Lint Trap • Show Pip the van");
     if (!flag("request")) return spot("pell", "A request • Mrs Pell, far west");
     return spot("east", "Saturday • Tannery Lane");
@@ -73,7 +76,11 @@ function objective() {
         ? to("u.glide", "West edge • Space to glide")
         : at(12, 26, "P • The van below the roof");
     case "nest_loft":
-      if (p.day === 3 && booked()) return to("n.door", "Issue Two • Down to Ma's");
+      if (p.day === 3 && flag("develop3"))
+        return to(
+          "n.door",
+          booked() ? "Issue Two • Down to Ma's" : "Downstairs • Print at the Union Rooms"
+        );
       if (!booked())
         return flag("develop" + p.day)
           ? at(9, 8, "Zine desk • Make Issue " + (p.day - 1))
@@ -82,13 +89,13 @@ function objective() {
         return !p.hung
           ? at(21, 8, "One for the wall")
           : !flag("call")
-            ? at(27, 9, "A message on the phone")
+            ? at(27, 9, "The phone is ringing")
             : at(23, 9, "Pack for Hill Road • By the bed");
       return to("n.door", p.day === 1 && !flag("tea") ? "Downstairs • Meet Mags" : "Rookery Row");
     case "nest_perch":
       return to("p.loft", "Back downstairs");
     case "lint_trap":
-      return !flag("brief")
+      return !flag("brief") && flag("union")
         ? to("npc.pip", "Show Pip the photograph")
         : to("lt.door", "Out to the street");
     case "tannery_lane":
@@ -151,7 +158,8 @@ function interactive() {
   if (street()) {
     if (!p.day) return [place(p.stage), place("pawn")];
     let all = ["ma", "home", "pip", "phone", "stall"].map(place);
-    if (p.day === 3) return ["ma", "pell", "pawn", "pip", "stall"].map(place);
+    if (p.day === 3) return ["union", "ma", "pell", "pawn", "pip", "stall", "home"].map(place);
+    if (flag("union") || (flag("tea") && pasted())) all.push(place("union"));
     if (p.day === 1 && flag("brief")) all.push(place("pell"));
     if (p.day === 1 && flag("brief") && !flag("returned")) all.push(place("east"));
     if ((booked() && (flag("tea") || p.day === 2)) || p.day === 3)
@@ -226,6 +234,7 @@ function interact(obj) {
     return message("Move closer • X walks the trail", 1.6);
   }
   if (o.kind === "exit") return travel(o);
+  if (m.id === "union_rooms") return unionAction(o.id);
   if (o.id === "chief") return meetChief();
   if (o.id === "ash.item.roll") return recoverRoll();
   if (o.id === "eastFace")
@@ -345,7 +354,7 @@ function travel(o) {
   if ((id === "u.shaft" || id === "u.window") && flag("demo"))
     return message("The lift is full of dust");
   if (id === "u.glide") return flag("demo") ? glideOut() : message("Mags is waiting inside");
-  if (id === "n.door" && !booked()) return say("c1.02.leave");
+  if (id === "n.door" && !booked() && !(p.day === 3 && flag("develop3"))) return say("c1.02.leave");
   if (["t.wicket", "y.staff", "y.wicket", "v.staff"].includes(id) && !flag("staff") && !dated())
     return message("Locked • Talk to Tomas");
   if (gateOut[id]) {
@@ -357,12 +366,11 @@ function travel(o) {
   enter(to, x, y);
   if (id === "lt.door" && flag("brief") && !flag("rowTalk")) {
     p.flags.rowTalk = true;
-    return say("mags.ask mags.row", () => done());
+    return say("mags.ask mags.row mags.gone", () => done());
   }
   if (id === "t.stair" && !flag("stairClicks")) {
     p.flags.stairClicks = true;
-    fx("VOX_mags_clicks_far");
-    return say("ash.out", () => done());
+    return signal("ward", () => say("ash.return", () => done()));
   }
   if (m.id === "tannery_lane" && flag("returned") && seen("hooks") && !flag("hinge")) {
     p.flags.hinge = true;
@@ -378,6 +386,8 @@ function streetAction(o) {
     done(stage, "+" + n + " Marks");
   };
   switch (o.id) {
+    case "union":
+      return enter("union_rooms", 4.5, 7);
     case "pawn":
       return pawnWindow();
     case "stall":
@@ -398,7 +408,8 @@ function streetAction(o) {
             message("Space • Climb to Mrs Pell");
           });
     case "pip":
-      if (p.day === 3) return say("ash.sale");
+      if (p.day === 3)
+        return booked() ? say("ash.sale") : message("Union Rooms • East of Pawn & Loan");
       if (p.day) return enter("lint_trap", 5, 10);
       return still("closedFour", script("pip.sign"), () =>
         say("rd.pip1 rd.pip2 rd.pip3", () => done("gap"))
@@ -407,28 +418,9 @@ function streetAction(o) {
       fx("bo_squeeze");
       return say("rd.pip4 rd.pip5", () => pay(3, "ma"));
     case "ma":
+      if (p.day === 3 && !booked()) return message("Kit is waiting at the Union Rooms • East");
       if (p.day) return teaShop();
-      return say("op.02.tab op.02.tab2 op.02.ma think.mastrap", () =>
-        notice(
-          "Rent notice",
-          ["Rookery Row • Top floor", "80 Marks → 120 Marks", "Due Sunday • New owner"],
-          () =>
-            say("op.02.bo op.02.eat op.02.till", () => {
-              p.train = 44;
-              fx("train_pass");
-              fx("cups_rattle");
-              chapter("", script("night.train"), "", () =>
-                reply("op.02", "op.02.till2", () =>
-                  reply("op.03", "op.03.face", () =>
-                    say("op.03.plan op.03.plan2 op.zine op.round op.03.go op.03.go2", () =>
-                      done("west")
-                    )
-                  )
-                )
-              );
-            })
-        )
-      );
+      return rentNotice();
     case "west":
       p.flags.camera = true;
       p.stage = "hotel";
@@ -440,12 +432,14 @@ function streetAction(o) {
         p.stage = "saturday";
       }
       enter("nest_loft", 28, 7);
-      if (!booked()) chapter("Saturday", script("sat.1"), "Time for Issue One.", () => {});
+      if (p.day === 2 && !booked())
+        chapter("Saturday", script("sat.1"), "Time for Issue One.", () => {});
       return;
     case "phone":
       fx("phone_ringing");
       return say("tel.mags1 tel.mags2");
     case "east":
+      if (!flag("union")) return message("Take your first issue to the Union Rooms");
       if (!flag("request")) return requestHooks();
       if (flag("saturday")) return enter("tannery_lane", 1, 10);
       p.flags.saturday = true;
@@ -518,8 +512,7 @@ function storyCheck() {
     if (p.y < 18 && p.x < 32 && !flag("clicks"))
       return once("clicks", () =>
         say("clk.1", () => {
-          fx("VOX_mags_clicks_near");
-          say("clk.2 clk.3 clk.4");
+          signal("lobby", () => say("clk.3 clk.4"));
         })
       );
     if (p.y < 15 && p.y > 11 && p.x < 32) once("hop", () => fx("floor_creak"));

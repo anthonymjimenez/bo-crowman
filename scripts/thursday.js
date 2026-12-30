@@ -461,6 +461,7 @@ function recoverPrint() {
 const moment = () => (menu?.kind === "moment" ? menu.scene : null);
 const elapsedScene = () => Math.max(0, t - (menu?.since ?? t));
 function playMoment(scene, next, seconds = 0) {
+  if (scene === "waltz") sceneMusic("dance");
   show({ kind: "moment", scene, back: next, seconds });
 }
 function cueMoment() {
@@ -577,10 +578,6 @@ function momentScreen(w) {
       corners(42, 28, 236, 113);
     }
     if (scene === "goodbye" && e > 1.33) center(script("night.two"), 167, paper);
-    if (scene === "phone") {
-      center(e < 1.2 ? script("night.breath") : script("night.clicks"), 167, paper);
-      if (e >= 1.2) textAt("▸", 303, 167, gold);
-    }
     if (scene === "quiet") {
       center("Only water.", 167, blue);
       textAt("▸", 303, 167, gold);
@@ -645,7 +642,7 @@ function performBo(x, y) {
     actor("bo_interact_nocamera", x, y, gestureFace(), 0, e < 0.24 || e > 1.48 ? 0 : 1);
     return true;
   }
-  if (scene === "phone") {
+  if (menu?.kind === "signal" && menu.place === "phone") {
     actor("nest_hug", x, y, point(0, 1), 2);
     return true;
   }

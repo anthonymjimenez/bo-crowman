@@ -148,7 +148,10 @@ function attempt(f, action, evidence) {
   if (cost.startsWith("P")) f.patience -= Number(cost.slice(1));
   if (cost.startsWith("N") && damage(Number(cost.slice(1)))) return;
   if (f.patience <= 0) return endEncounter(f, "lose");
-  f.line = feedback || response(f, "hit_talk");
+  if (action === "talk") f.talks = (f.talks || 0) + 1;
+  const lineID = "stand." + f.opp.id.split(".").at(-1) + "." + ((f.talks - 1) % 6);
+  f.line =
+    feedback || (action === "talk" && DB.script[lineID] ? script(lineID) : response(f, "hit_talk"));
   f.report = amount ? "Resolve -" + amount : "No effect";
   show(f);
 }
