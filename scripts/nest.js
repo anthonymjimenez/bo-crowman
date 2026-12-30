@@ -194,9 +194,10 @@ function quoteIssue(n, selection, cover) {
             : "Porters";
   const coverSales =
     { Regulars: 2, "Dye crew": 1, Tenants: 2, Families: 3, "The Row": 1 }[readers] || 0;
-  const earnings =
+  const sales =
     [18, 20, 36][n] + quality + requests * 3 + coverSales + (n === 2 ? 2 * (page.length - 3) : 0);
-  return { n, page, cover, earnings, theme, readers };
+  const paper = n === 2 ? paperCost : 0;
+  return { n, page, cover, sales, paper, earnings: sales - paper, theme, readers };
 }
 function publish() {
   const issue = quoteIssue(p.issues.length, menu.selection, menu.roll[menu.index].id);
@@ -256,7 +257,7 @@ function paste(id) {
   });
 }
 function teaShop() {
-  if (p.day === 3) return sundayQueue();
+  if (p.day === 3) return readAtMas();
   if (!flag("tea")) return fridayTea();
   return optionMenu("Ma's Tea • " + p.marks + " Marks", [
     [
@@ -374,6 +375,10 @@ function finale() {
       ["Read your issues", () => archive(finale)],
       ["All photographs", () => album(p.photos, finale)],
       ["Letters from readers", () => readerBook(finale)],
+      ...(p.order != null ? [["Len's order • Thursday", () => orderStub(finale)]] : []),
+      ...(flag("afterSix")
+        ? [["After Six • Mags and Tomas", () => afterSixPage("issue", finale)]]
+        : []),
       [
         p.paid ? "Rent paid • " + p.marks + " left" : p.arrears + " short • Bakery at four",
         () => receipt(finale)

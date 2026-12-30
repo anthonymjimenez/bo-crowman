@@ -135,9 +135,53 @@ function officeLens() {
       say("seed.dates", () => {
         p.flags.shift = true;
         fx("paper");
-        done("tannery");
-        say("out.way");
+        checkWorks();
       })
+    )
+  );
+}
+// Both orders of the photographs work, including a save made at the old vat match.
+function checkWorks() {
+  if (!dated()) return done("tannery", objective().text);
+  done("lift");
+  liftChoice();
+}
+function liftChoice() {
+  const dee = !flag("helped") && !flag("deal") && !flag("metDee");
+  optionMenu(
+    script("lift.title"),
+    [
+      [
+        script("lift.go"),
+        () => {
+          fx("liftcable_climb");
+          meetAtGate();
+        }
+      ],
+      [script(dee ? "lift.dee" : "lift.stay"), () => say("out.way", () => done("tannery"))]
+    ],
+    null
+  );
+}
+function meetAtGate() {
+  p.stage = "proof";
+  p.sneak = false;
+  enter("tannery_lane", 11, 7);
+  nightProof();
+}
+function nightProof() {
+  const leave = () => {
+    p.flags.proofRead = true;
+    done("tannery", objective().text);
+  };
+  const hooks = () => {
+    if (!seen("hooks") || flag("hinge")) return leave();
+    p.flags.hinge = true;
+    still("school_coat_hooks", caption.hooks, () => say("pell.tomas pell.stuck pell.hinge", leave));
+  };
+  say("works.warn works.night works.promise works.fold works.read", () =>
+    afterSixPage("cut", () =>
+      afterSixPage("lifted", () => say("works.ask works.point works.call", hooks))
     )
   );
 }
@@ -326,42 +370,49 @@ function finishTwelve() {
       })
   });
 }
-function sundayQueue() {
+function readAtMas() {
   if (flag("receipt")) return say(p.paid ? "ma.next" : "ma.apron");
   if (!flag("queue")) {
-    const issue = lastIssue();
-    return say("ash.sale", () =>
-      show({
-        kind: "wall",
-        issue,
-        line: script("ans." + issue.theme),
-        back: () =>
-          say("dee.sunday crowd." + p.issues[1].theme + " crowd.tomas", () => {
-            p.flags.queue = true;
-            done(null, seen("hooks") ? "Mrs Pell's copy • West" : "E • Settle up with Ma");
-          })
-      })
+    return say("ash.sale dee.sunday", () =>
+      readerNote(lastIssue().theme, () =>
+        say("crowd." + p.issues[1].theme + (seen("hooks") ? " crowd.tomas" : ""), () => {
+          p.flags.queue = true;
+          done(null, seen("hooks") ? "Mrs Pell's copy • West" : "E • Settle up with Ma");
+        })
+      )
     );
   }
   if (seen("hooks") && !flag("repair")) return message("Mrs Pell is waiting for her print");
   optionMenu("Rent • " + p.marks + " of 120 Marks", [
     [p.marks >= 120 ? "Pay 120 Marks" : "Pay what you have • Seven days for the rest", rentDay],
-    ["Read the replies", () => readerBook(() => {})],
+    ["Read the note", () => readerNote(lastIssue().theme, () => {})],
     ["Back to the street", () => {}]
   ]);
 }
+// Only the note inside the cover has arrived by teatime. Other letters belong to the epilogue.
 function readerBook(back) {
   const issue = p.issues[2];
   const themes = [...new Set(issue.page.map((id) => coverLines[id]))];
   optionMenu(
-    "In pencil • Issue Two",
+    "Postbag • Issue Two",
     themes.map((theme) => [
-      caption[issue.page.find((id) => coverLines[id] === theme)],
-      () =>
-        show({ kind: "wall", issue, line: script("ans." + theme), back: () => readerBook(back) })
+      (issue.theme === theme ? "Sunday" : "Later") +
+        " • " +
+        caption[issue.page.find((id) => coverLines[id] === theme)],
+      () => readerNote(theme, () => readerBook(back))
     ]),
     back
   );
+}
+function readerNote(theme, back) {
+  const issue = p.issues[2];
+  show({
+    kind: "wall",
+    heading: theme !== issue.theme ? "In the post" : issue.ad ? "For Mr Bell" : "For Bo",
+    issue,
+    line: script("ans." + theme),
+    back
+  });
 }
 function fixHinge() {
   if (!seen("hooks")) return say("rd.pell1");
@@ -410,7 +461,9 @@ function pawnWindow() {
     say(
       "pawn.think " +
         ["bell.called", "bell.chips", "bell.wait"][p.wedding - 1] +
-        " pawn.after pawn.answer pawn.pair pawn.thursday pawn.thursday2",
+        " pawn.after " +
+        (flag("afterSix") ? "pawn.six pawn.sales " : "") +
+        "pawn.answer pawn.pair pawn.thursday pawn.thursday2",
       () => {
         p.finished = true;
         done("complete");

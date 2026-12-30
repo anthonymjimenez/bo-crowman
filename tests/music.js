@@ -151,7 +151,7 @@ async function testMusic() {
   if (sound.current !== brass) throw Error("Restarted reveal");
   close();
   enter("union_rooms", 6, 7, true);
-  say("buzz.thirty");
+  say("order.read");
   await cue(2, 43.886);
   close();
   enter("rookery_row", 31, 15, true);

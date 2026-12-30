@@ -236,7 +236,14 @@ function drawThought(w) {
     shopGlass(w.id);
   if (bellCardVisible(w)) drawBellCard((w.id === "bell.card") !== !!w.flipped);
   if (w.id === "union.rack") drawBackIssues();
-  if (w.id === "union.sunday") unionBroadside();
+  if (["union.sunday", "union.pinned", "gift.club"].includes(w.id)) unionBroadside();
+  if (w.id === "gift.place") {
+    grid(320, 180, true);
+    block(31, 5, 258, 140, "#603332");
+    edge(33, 7, 254, 136, gold);
+    block(37, 10, 246, 130, paper);
+    g.drawImage(images.marchSky, 0, 0, 320, 180, 40, 13, 240, 124);
+  }
   if (w.id === "union.ledger") drawLedger();
   if (w.id === "ash.look") drawPrint(photo("frame12"), 0, 0, 320, 180);
   if (w.id === "ash.mural2") sprite("ashcombe_06", 0, 0);

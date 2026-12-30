@@ -26,7 +26,7 @@ function objective() {
       return flag("receipt")
         ? spot("pawn", "East • Pawn & Loan")
         : !flag("queue")
-          ? spot("ma", "Ma's • Take Issue Two to the queue")
+          ? spot("ma", "Ma's • Bring her Issue Two")
           : seen("hooks") && !flag("repair")
             ? spot("pell", "Take Mrs Pell her picture")
             : spot("ma", "Pay Ma by six • " + p.marks + "/120");
@@ -124,8 +124,8 @@ function objective() {
     case "tannery.catwalks":
       if (!flag("family")) return at(32, 24, "Southeast • Photo under the mug");
       if (!seen("tannery_07")) return at(34, 23, "P • Photograph the purchase letter");
+      if (!seen("tannery_06")) return at(33, 26, "P • The dates on the office desk");
       if (!seen("tannery_01")) return at(22, 14, "P • Match the vats to the old print");
-      if (!dated()) return at(33, 26, "P • The dates on the office desk");
       return to("c.stairs", "Back down to the vat hall");
   }
 }
@@ -331,6 +331,7 @@ function interact(obj) {
 function travel(o) {
   const [name, to, x, y] = links[o.id],
     id = o.id;
+  if (id === "ur.exit" && needsOrder()) return message(unionGoal().text);
   if (id === "g.chute" || id === "g.fanlight" || id === "g.coal") p.ingress = id;
   if (id === "t.stair" && !seen("ashcombe_13")) return say("ash.early");
   if (id === "v.stairs_up" || id === "v.vat_hop") p.flags.skipHooks = true;
@@ -361,22 +362,20 @@ function travel(o) {
     if (dated()) return message("Time to get the warning out");
     p.route = id;
   }
-  if (flag("shift") && id === gateOut[p.route]) return say("out.way");
+  if (dated() && id === gateOut[p.route]) return say("out.way");
+  if (to === "tannery_lane" && dated() && !flag("returned")) return meetAtGate();
   if (id === "l.pipe" || id === "s.shaft") fx("liftcable_climb");
   enter(to, x, y);
   if (id === "lt.door" && flag("brief") && !flag("rowTalk")) {
     p.flags.rowTalk = true;
-    return say("mags.ask mags.row mags.gone", () => done());
+    return say(
+      "ink.ask ink.six ink.start ink.bo ink.want ink.pride mags.ask mags.row mags.gone",
+      () => done()
+    );
   }
   if (id === "t.stair" && !flag("stairClicks")) {
     p.flags.stairClicks = true;
     return signal("ward", () => say("ash.return", () => done()));
-  }
-  if (m.id === "tannery_lane" && flag("returned") && seen("hooks") && !flag("hinge")) {
-    p.flags.hinge = true;
-    return still("school_coat_hooks", caption.hooks, () =>
-      say("pell.tomas pell.stuck pell.hinge", () => done())
-    );
   }
 }
 function streetAction(o) {
@@ -396,7 +395,10 @@ function streetAction(o) {
         p.pendingPose = true;
         pay(3, "pell");
         companion = { x: 36, y: 15, face: point(1, 0) };
-        say("rd.m1 rd.m2 rd.m3 rd.m4 rd.m5 rd.p1 rd.p2", takeThursday);
+        say(
+          "rd.m1 rd.m2 rd.m3 rd.m4 rd.m5 cuff.ink cuff.ask cuff.read cuff.keep rd.p1 rd.p2",
+          takeThursday
+        );
       });
     case "pell":
       if (p.day === 3) return fixHinge();

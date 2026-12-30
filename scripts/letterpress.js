@@ -322,11 +322,28 @@ function unionLife() {
   }
   block(311, 36, 33, 31, ink);
   edge(312, 37, 31, 29, paper);
-  if (p.day === 3 && seen("frame12")) {
+  if (p.day === 3 && clubHasTwelve()) {
     drawPrint(photo("frame12"), 313, 39, 29, 24);
     block(322, 35, 10, 4, pink);
   } else textAt("?", 328, 48, gold, 1, "center");
   if (p.day === 3 && booked()) printedCover(lastIssue(), 180, 47, 21);
+  // Let the first run of After Six dry above the composing table.
+  if (p.day === 3) {
+    line(125, 27, 171, 32, ink);
+    line(171, 32, 217, 27, ink);
+    for (let i = 0; i < 4; i++) {
+      const x = 130 + 22 * i,
+        y = i === 0 || i === 3 ? 28 : 31;
+      block(x + 1, y + 2, 18, 24, ink);
+      block(x, y, 18, 24, paper);
+      block(x + 1, y + 2, 16, 5, "#0f4946");
+      block(x + 2, y + 3, 3, 3, gold);
+      sprite("tannery_01_then", x + 1, y + 9, 7, 11);
+      for (let j = 0; j < 6; j++)
+        block(x + 9, y + 9 + 2 * j, j === 5 ? 4 : 7, 1, j === 5 ? "#8e213c" : ink);
+      block(x + 7, y - 3, 3, 6, "#d87954");
+    }
+  }
 }
 
 function drawBackIssues() {
@@ -410,16 +427,134 @@ function drawBellCard(front) {
   g.restore();
 }
 function unionBroadside() {
-  grid();
-  block(28, 9, 264, 130, ink);
-  drawPrint(photo("frame12"), 31, 12, 258, 124);
-  sprite("tape_yellow", 115, 5);
-  block(222, 89, 81, 49, paper);
-  textAt("ORDERS", 232, 94, "#953248", 1);
-  for (let k = 0; k < 5; k++) {
-    const x = 229 + 13 * k;
-    for (let j = 0; j < 4; j++) line(x + j * 3, 110, x + j * 3 - 1, 122, ink);
-    line(x - 2, 120, x + 11, 111, "#932548");
+  const pinned = clubHasTwelve();
+  grid(320, 180, true);
+  block(14, 7, 292, 132, "#693d36");
+  block(17, 10, 286, 126, "#91583a");
+  stipple(17, 10, 286, 126, 950, ["#542c2999", "#d4a55b8a"]);
+  tag("PRINT CLUB   •   UNION ROOMS", 160, 12, gold);
+  const card = (x, print, label) => {
+    block(x + 2, 33, 131, 94, "#492d27");
+    block(x, 31, 131, 94, print ? paper : "#6c4436");
+    edge(x, 31, 131, 94, cream);
+    if (print) {
+      drawPrint(photo(print), x + 4, 35, 123, 69);
+      textAt(label, x + 65, 111, ink, 0, "center");
+    } else {
+      textAt("ASHCOMBE", x + 65, 67, cream, 1, "center");
+      textAt("Clock tower", x + 65, 82, paper, 0, "center");
+    }
+    block(x + 57, 27, 17, 7, print ? pink : "#cca878");
+  };
+  card(24, p.clubPrint || p.issues[0].cover, caption[p.clubPrint || p.issues[0].cover]);
+  card(165, pinned ? "frame12" : null, "Bo Crowman  •  12");
+}
+
+// The proof and the finished paper use the very same lines and type.
+function afterSixPage(state, back) {
+  fx("paper");
+  show({ kind: "column", state, back });
+}
+function drawColumn(w) {
+  const cut = w.state === "cut",
+    published = w.state === "issue";
+  const wine = "#8e213c",
+    teal = "#0f4946",
+    stock = "#ffedc4";
+  grid(320, 180, true);
+  block(16, 12, 295, 149, black);
+  block(13, 9, 294, 149, "#bd835f");
+  block(10, 6, 294, 149, stock);
+  stipple(10, 6, 294, 149, 550, ["#c5815838", "#a145352b"]);
+  block(15, 11, 284, 32, teal);
+  // Clock on the nameplate, a few minutes past six.
+  oval(33, 27, 13, 13, gold);
+  oval(33, 27, 11, 11, teal);
+  for (let j = 0; j < 12; j++) {
+    const angle = (PI * j) / 6;
+    block(r(33 + 9 * Math.sin(angle)), r(27 + 9 * Math.cos(angle)), 1, 1, cream);
   }
-  textAt("CALL KIT", 232, 127, ink);
+  line(33, 27, 37, 20, cream, 2);
+  line(33, 27, 32, 34, cream, 2);
+  block(32, 26, 3, 3, gold);
+  g.save();
+  g.translate(55, 20);
+  g.scale(2, 2);
+  textAt(script("six.title"), 0, 0, stock, 1);
+  g.restore();
+  textAt(published ? "VOL. 1     NO. 1" : "READER'S PROOF", 291, 16, gold, 0, "right");
+  textAt(script("six.editor"), 291, 29, stock, 0, "right");
+  block(15, 46, 284, 1, teal);
+  block(16, 53, 99, 77, ink);
+  g.drawImage(images.tannery_01_then, 34, 15, 252, 151, 18, 55, 95, 73);
+  block(16, 130, 99, 15, teal);
+  textAt("HALVORSEN'S", 65, 134, stock, 0, "center");
+  block(121, 53, 1, 92, "#ad885e");
+  textAt(script("six.head"), 129, 53, wine, 1);
+  textAt(script("six.by"), 129, 65, teal);
+  const bottom = wrap(script("six.body"), 129, 80, 168, ink, 10);
+  const y = Math.max(133, bottom + 2);
+  textAt(script("six.last"), 129, y, ink, 1);
+  if (cut) {
+    block(126, y - 3, 167, 15, "#9e583b");
+    block(125, y - 5, 167, 16, "#edc18b");
+    block(129, y - 4, 134, 14, "#ffdc9c");
+    textAt(script("six.cover"), 137, y, wine);
+    for (let x = 188; x < 273; x += 5) block(x, y + 3, 3, 1, wine);
+    patch([278, y - 5, 292, y - 5, 292, y + 11], "#ae643c");
+    patch([278, y - 5, 292, y + 11, 278, y + 11], cream);
+  } else if (!published) {
+    block(128, y + 10, measure(script("six.last"), 1), 1, wine);
+    sprite("tape_pink", 50, 49);
+  }
+  if (!published) sprite("tape_yellow", 168, 2);
+  hit(0, 0, 320, 162, back);
+  footer(cut ? "Enter • Lift the strip" : "Enter • Continue", back);
+}
+
+// The enlarger can use the entire negative even when the book used a detail.
+const crops = [
+  ["order.whole", 0, 0, 320, 180],
+  ["order.hotel", 39, 42, 160, 90],
+  ["order.engine", 183, 84, 96, 54]
+];
+function drawOrder(w) {
+  const picking = !!w.options,
+    red = "#932d46";
+  grid();
+  block(9, 19, 205, 139, black);
+  block(6, 16, 205, 139, "#ffecc3");
+  block(11, 21, 195, 110, ink);
+  const [title, x, y, width, height] = crops[w.index];
+  g.drawImage(images.marchSky, x, y, width, height, 12, 22, 192, 108);
+  sprite("tape_yellow", 84, 9);
+  textAt("12", 14, 138, red, 1);
+  textAt(script(title), 108, 138, ink, 0, "center");
+  sheet(216, 10, 98, 145);
+  textAt(picking ? "FOR LEN" : "ORDER 01", 224, 18, ink, 1);
+  textAt(picking ? "Frame twelve" : "For Len's dad", 224, 32, red);
+  block(224, 46, 81, 1, red);
+  if (picking) {
+    crops.forEach(([, sx, sy, sw, sh], i) => {
+      const top = 51 + i * 33,
+        on = w.index === i;
+      block(220, top, 89, 31, on ? pink : "#f5cf96");
+      textAt(on ? "▸" : String(i + 1), 226, top + 11, ink);
+      block(241, top + 1, 50, 29, ink);
+      g.drawImage(images.marchSky, sx, sy, sw, sh, 242, top + 2, 48, 27);
+      hit(219, top, 91, 33, () => activate(i), i);
+    });
+    hit(6, 16, 205, 139, () => activate());
+    footer("← →   Try a crop       Enter   Make the print", () => activate());
+  } else {
+    textAt("Thursday", 224, 53, ink, 1);
+    textAt("Club steps", 224, 65, ink);
+    textAt("4 Marks", 224, 83, red, 1);
+    textAt(script("order.due"), 224, 95, ink);
+    block(224, 109, 81, 1, red);
+    textAt(script("order.weather"), 224, 117, ink);
+    textAt(script("order.back"), 224, 134, red, 1);
+    hit(0, 0, 320, 162, back);
+    footer("Enter • Continue", back);
+  }
 }

@@ -171,8 +171,11 @@ function resume() {
   tick = p.clock || 0;
   if (p.pendingPose) return takeThursday();
   if (p.stage === "march") return memoryScene(p.memoryIndex, false, p.contactPick ?? 0);
+  if (p.stage === "lift") return liftChoice();
+  if (p.stage === "proof") return nightProof();
   if (p.stage === "pressRun") return firstRun();
-  if (p.stage === "rent" && p.wedding) return foldPaper();
+  if (p.stage === "signed") return finishOrder();
+  if (p.stage === "rent" && p.wedding) return p.order != null ? afterBell() : foldPaper();
   if (p.pendingArrival) return ashArrival(p.pendingArrival);
   if (p.finished) finale();
   else if (p.stage === "twelve") startMatch("frame12");
@@ -314,7 +317,7 @@ function say(ids, next = () => {}) {
     const id = list.shift();
     if (id === "face.bite") sound.scene = null;
     if (id === "pawn.pair") sceneMusic("reflection");
-    if (id === "buzz.thirty") sceneMusic("orders");
+    if (id === "order.read") sceneMusic("orders");
     const [who, , pose] = DB.script[id],
       line = script(id);
     if (who === "thought")

@@ -13,6 +13,10 @@
 02  Thursday picture,rd.m3,mags,How many more stops?,,The Whole City
 02  Thursday picture,rd.m4,bo,Seeds for Mrs Pell and a drive belt for Pip.,,The Whole City
 02  Thursday picture,rd.m5,mags,I'll walk with you. I've got a bit before I have to be back.,,The Whole City
+02  Thursday picture,cuff.ink,bo,You've got ink all up your sleeve.,,The Whole City
+02  Thursday picture,cuff.ask,mags,Read me the one on the elbow. I can't turn my arm that far.,,The Whole City
+02  Thursday picture,cuff.read,bo,After Six.,,The Whole City
+02  Thursday picture,cuff.keep,mags,After Six. That's the third time I've written it.,1,The Whole City
 02  Thursday picture,rd.p1,mags,Stand under that awning a tick.,,The Whole City
 02  Thursday picture,rd.p2,bo,You've got one of me under here.,,The Whole City
 02  Thursday picture,rd.p3,mags,I need one for this Thursday.,,The Whole City
@@ -270,7 +274,11 @@
 18B  The Union Rooms,union.hello,kit,Wasn't this where you called Mags a liar about the tunnel?,,The Whole City
 18B  The Union Rooms,union.how,bo,It ran uphill. Nobody builds a drain uphill.,,The Whole City
 18B  The Union Rooms,union.how2,kit,We could hear you falling down it three streets away.,,The Whole City
+18B  The Union Rooms,club.sundays,kit,You just missed her. She's booked the press four Sundays running.,,The Whole City
+18B  The Union Rooms,club.job,bo,Atlas using our old thing?,,The Whole City
+18B  The Union Rooms,club.money,kit,Her own money. Paid the lot last week.,,The Whole City
 18B  The Union Rooms,union.first,kit,Get a picture up on our board. I'll run you off some order slips.,,The Whole City
+18B  The Union Rooms,club.cost,kit,"If you want the big sheets for a centre spread, it's twenty-four Marks a run.",,The Whole City
 18B  The Union Rooms,union.need,kit,Show it to Len. He'll have some dreadful advice for you.,,The Whole City
 18B  The Union Rooms,union.show,kit,Give me one to put my phone number under. I'll take orders while you're out.,,The Whole City
 18B  The Union Rooms,union.len,len,You're still knocking about with Mags? She rings you back?,,The Whole City
@@ -280,6 +288,7 @@
 18B  The Union Rooms,union.defend,kit,"And what did we pay her, Len? I used to see her splitting a boiled egg with Bo.",,The Whole City
 18B  The Union Rooms,union.book,len,She gave me a whole spread on the drains once. Even paid me.,,The Whole City
 18B  The Union Rooms,union.favour,len,"Listen. When you see her, would you mind slipping her my book?",,The Whole City
+18B  The Union Rooms,club.dad,len,I've got a couple in there of Dad's last day on the railway. Got him leaning out of the cab.,,The Whole City
 18B  The Union Rooms,union.choice,len,Atlas is one of the biggest publishers in the world. They must be short a man somewhere.,,The Whole City
 18B  The Union Rooms,union.c1,bo,♥  I'll ask. No promises.,,The Whole City
 18B  The Union Rooms,union.r1,len,Tell her I've got my own ladder now.,1,The Whole City
@@ -323,7 +332,13 @@
 19  Pip and the van,ask.ma,ma,Now? I've flour on me. …Which side?,,Original
 19  Pip and the van,tel.mags1,bo,She's not at the office.,,The Whole City
 19  Pip and the van,tel.mags2,thought,All they'll tell me is she's out. The operator knows me by my breathing now.,,The Whole City
-19  Pip and the van,mags.ask,bo,Coming down the canal tomorrow? I'll need a lookout.,,The Whole City
+19  Pip and the van,mags.ask,bo,Coming down the canal tomorrow? I could use a lookout.,,The Whole City
+19  Pip and the van,ink.ask,bo,Mags! Kit says you've booked the press. What are you printing?,,The Whole City
+19  Pip and the van,ink.six,mags,After Six. A weekly. People who work nights get a page to write about whatever they like.,,The Whole City
+19  Pip and the van,ink.start,mags,Mr Tomas down at the tannery's my first. I paid him this morning.,,The Whole City
+19  Pip and the van,ink.bo,bo,Out of your wages?,,The Whole City
+19  Pip and the van,ink.want,mags,Yeah. I miss getting a story in the post and knowing I can say yes to it.,,The Whole City
+19  Pip and the van,ink.pride,mags,And I want my name up the top again. I've picked out the type and everything.,1,The Whole City
 19  Pip and the van,mags.row,mags,Sorry. I've got to get out of town. There's a bus in ten minutes.,,The Whole City
 19  Pip and the van,mags.gone,thought,Could be her ex-husband. He's got a place out past the fields. That's just me guessing.,,The Whole City
 19  Pip and the van,pell.ask,pell,Pip says you're doing Halvorsen's. Could I put in a request?,,The Whole City
@@ -356,19 +371,38 @@
 21  Halvorsen's,dee.leave,bo,I'll stay out of your way.,,Adaptation
 21  Halvorsen's,dee.bargain,bo,Can we make a deal for the staff door?,,B
 21  Halvorsen's,ask.dee,dee,Not the face. Hands.,,A 6
-21  Halvorsen's,vat.map,bo,"The vats are below me. The lamp's on in the office, down to the right.",,Original
+21  Halvorsen's,vat.map,bo,"The office lamp's on. Down to the right, past the vats.",,Original
 21  Halvorsen's,pump.mark,bo,I know that print.,,The Whole City
 21  Halvorsen's,pump.match,card,Three toes and a heel. In chalk.,,The Whole City
 21  Halvorsen's,lup.3,bo,Mags showed me how to leave that mark. This one's been here for years.,,The Whole City
 21  Halvorsen's,vat.need,bo,I saw an old print tucked under a mug in the office.,,Original
 21  Halvorsen's,family.caption,bo,Halvorsen & Daughters • The old dye floor,,Original
-21  Halvorsen's,family.turn,bo,Same vats. I could get that angle off the walkway.,,The Whole City
-21  Halvorsen's,office.letter,bo,They've bought it as it stands. Somebody's signed for the whole lot.,,The Whole City
-21  Halvorsen's,desk.reveal,bo,They didn't even come inside.,,The Whole City
-21  Halvorsen's,pump.need,bo,I need the letter and the view from the catwalk.,,A 6
+21  Halvorsen's,family.turn,bo,Same vats. I can get that angle on my way out.,,The Whole City
+21  Halvorsen's,office.letter,bo,Sterling-Holt bought the lot. Same name as the van.,,The Whole City
+21  Halvorsen's,desk.reveal,bo,There's another sheet under it. Dates this time.,,The Whole City
+21  Halvorsen's,pump.need,bo,I need a picture of the letter on top first.,,A 6
 21  Halvorsen's,lup.4,bo,"Tuesday for the tannery. Ashcombe, Hill Road. They're sealing it Sunday.",,The Whole City
 21  Halvorsen's,seed.dates,thought,Tonight's my last chance to get that roll out of the clock.,,The Whole City
-21  Halvorsen's,out.way,bo,Boots at the gate I came in by. I'll try the other one.,,The Whole City
+21  Halvorsen's,out.way,bo,Boots at the gate I came in by. I'll go out the other way.,,The Whole City
+21  Halvorsen's,lift.title,card,Out of Halvorsen's,,The Whole City
+21  Halvorsen's,lift.go,bo,Take the goods lift to Tomas,,The Whole City
+21  Halvorsen's,lift.dee,bo,Walk out past Dee • Work for 10 Marks,,The Whole City
+21  Halvorsen's,lift.stay,bo,Stay and explore,,The Whole City
+21  Halvorsen's,works.warn,bo,Mr Tomas! They're coming to pull the place down on Tuesday. I've just seen the dates.,,The Whole City
+21  Halvorsen's,works.night,tomas,Tuesday? They asked me this morning if I'd stay late on Tuesday.,,The Whole City
+21  Halvorsen's,works.promise,bo,I'll get you a copy of the list. I've got it on film.,,The Whole City
+21  Halvorsen's,works.fold,tomas,I'd better catch the lads at the gate. Here. Will you take this back to Mags?,,The Whole City
+21  Halvorsen's,works.read,thought,A proof of After Six. Something's pasted over the last line.,,The Whole City
+21  Halvorsen's,six.title,page,After Six,,The Whole City
+21  Halvorsen's,six.editor,page,Edited by Mags,,The Whole City
+21  Halvorsen's,six.head,page,My first night,,The Whole City
+21  Halvorsen's,six.by,page,By Tomas • Dye room,,The Whole City
+21  Halvorsen's,six.body,page,I wore my best white shirt to work. Came home in a blue one. My mother went straight down there and made the foreman pay for a new shirt.,,The Whole City
+21  Halvorsen's,six.last,page,I was thirty-four.,,The Whole City
+21  Halvorsen's,six.cover,page,CUT HERE,,The Whole City
+21  Halvorsen's,works.ask,bo,She cut that?,,The Whole City
+21  Halvorsen's,works.point,tomas,Said they'd laugh at me. I should bloody well hope so. Took me two nights to get it right.,1,The Whole City
+21  Halvorsen's,works.call,tomas,I'll leave word at her office. Can you have those dates up by tonight?,,The Whole City
 21  Halvorsen's,pell.tomas,tomas,Mrs Pell painted that. Does she still live on the Row?,,The Whole City
 21  Halvorsen's,pell.stuck,bo,Same place. Had to take her shopping up the fire escape. Her front door's stuck.,,The Whole City
 21  Halvorsen's,pell.hinge,tomas,Which hinge?,,Adaptation
@@ -430,7 +464,7 @@
 23  Standoffs,stand.nightwatch.4,nightwatch,Who's going to see them?,,The Whole City
 23  Standoffs,stand.nightwatch.5,nightwatch,Do me a favour. Leave my name out of it.,,The Whole City
 24  Issue One,sat.1,card,The same van at both sites. And a date for each.,,The Whole City
-24  Issue One,c1.20.dev,bo,Tomas needs this up before his night shift.,,The Whole City
+24  Issue One,c1.20.dev,bo,Tomas wants a copy before the next shift comes in.,,The Whole City
 24  Issue One,zine.1.cov_was,bo,I want them to see that dye floor before it's gone.,,The Whole City
 24  Issue One,zine.1.cov_wants,bo,I'll put the letter on the front. Let them try to deny it.,,The Whole City
 24  Issue One,zine.1.cov_under,bo,Tomas can pin the dates up where the night shift clocks in.,,The Whole City
@@ -474,7 +508,7 @@
 25  The phone,clk.11,bo,"Am I bringing the biscuits on Thursday, or are you?",,The Whole City
 25  The phone,call.date,mags,Me. I'll bring a whole packet. I'm at the last payphone before Hill Road.,,The Whole City
 25  The phone,call.ask,bo,I was hoping you'd call. What are you doing up there on your own?,,The Whole City
-25  The phone,call.deflect,mags,"Kit told me they're sealing the place. Listen, did you ever call Bell's?",,The Whole City
+25  The phone,call.deflect,mags,"Kit rang. If we want that roll, tonight's it. Did you ever call Bell's?",,The Whole City
 25  The phone,call.gap,thought,{gap} Marks short. I know every word on the back of Bell's card.,,The Whole City
 25  The phone,call.first,thought,{gap} Marks short. I finally turn the card over. Forty for one Saturday.,,The Whole City
 25  The phone,call.enough,thought,Enough for rent. I'd still like a look at that roll.,,The Whole City
@@ -510,6 +544,17 @@
 29  Clock tower,ash.m1,mags,You've got a hole in each boot now.,1,The Whole City
 29  Clock tower,ash.b1,bo,What's that smell?,,The Whole City
 29  Clock tower,ash.m2,mags,Ginger biscuits. I'm trying to warm them up on the torch.,,The Whole City
+29  Clock tower,desk.proof,bo,I've got something of yours. Mind the crumbs.,,The Whole City
+29  Clock tower,desk.reply,mags,Tomas? I rang him back from the bus station. Nearly missed the bus.,2,The Whole City
+29  Clock tower,desk.ask,mags,Be honest. Did you laugh?,,The Whole City
+29  Clock tower,desk.c1,bo,♥  Yeah. I think he wanted me to.,,The Whole City
+29  Clock tower,desk.r1,mags,He made me read it back to him over the phone. I could hear him smiling.,,The Whole City
+29  Clock tower,desk.c2,bo,~  Did the foreman really pay up?,,The Whole City
+29  Clock tower,desk.r2,mags,Every penny. Tomas has still got the receipt.,,The Whole City
+29  Clock tower,desk.c3,bo,■  Who'd you think would laugh?,,The Whole City
+29  Clock tower,desk.r3,mags,The lads at work. I didn't want him dreading Monday.,,The Whole City
+29  Clock tower,desk.reason,mags,Atlas put the first thing I wrote for them on the jokes page. It was about my dad.,4,The Whole City
+29  Clock tower,desk.learn,mags,I told him I was sorry. He's meeting me at seven to set that last line himself.,,The Whole City
 29  Clock tower,tower.c2,mags,"If this works, you can make Bell pay double for Sundays.",,The Whole City
 29  Clock tower,tower.c3,mags,Still got a few hours before they board us in.,,The Whole City
 29  Clock tower,tower.promise,bo,Len wants you to look at his book. I said I'd ask.,,The Whole City
@@ -531,7 +576,7 @@
 29  Clock tower,face.back,bo,When you went to Atlas I bought every magazine they put out for a month.,,The Whole City
 29  Clock tower,face.question,mags,Even Household Poultry?,,The Whole City
 29  Clock tower,face.poultry,bo,Even Household Poultry. I wanted to see your name.,,The Whole City
-29  Clock tower,face.book,mags,I'd like to see yours again. Help me get this panel off the clock.,,The Whole City
+29  Clock tower,face.book,mags,I'll save you a copy of mine. Now give me a hand with this panel.,,The Whole City
 29  Clock tower,ash.face,bo,Can I have one of you for the paper?,,The Whole City
 29  Clock tower,ash.yesphoto,mags,Get my good side. It's the one with the torch.,1,The Whole City
 29  Clock tower,ash.private,bo,Lower the camera.,,Adaptation
@@ -594,36 +639,78 @@
 30B  Last March and the day Bo got home,mem.front,cue,SUNDAY   •   THE NEST,,The Whole City
 30B  Last March and the day Bo got home,mem.present,thought,Sunday. I can smell the fixer on my fingers.,,The Whole City
 30B  Last March and the day Bo got home,ash.look,thought,I can see both ends of my round.,,The Whole City
-30C  Sunday at the press,union.pin,thought,A pencil note from Kit. First print ordered • {print}.,,The Whole City
-30C  Sunday at the press,union.night,kit,"You two show up at dawn, covered in pigeon shit, and you want a hundred copies?",,The Whole City
-30C  Sunday at the press,union.ad,kit,Bell's offered fifteen Marks for the bottom strip on your cover. Your name would have to come off.,,The Whole City
-30C  Sunday at the press,union.wait,len,"I want one for the club. And one for my dad. For my dad first, actually.",,The Whole City
-30C  Sunday at the press,union.printer,kit,Get your pages together on the big table. We'll look at the cover last.,,The Whole City
-30C  Sunday at the press,union.pending,kit,Press is yours. Leave the key on the hook.,,The Whole City
-30C  Sunday at the press,union.reprint,kit,"If you want a second run, get in the queue. Mrs Pell's got a petition coming off.",,The Whole City
-30C  Sunday at the press,union.stock,len,You got the whole six-ten in. Dad drove that train for thirty years.,,The Whole City
+30C  Sunday at the press,union.pin,thought,Kit's kept a tally of orders under “{print}”. The pencil's tied on with string.,,The Whole City
+30C  Sunday at the press,union.night,kit,I can do thirty copies. The club will buy a bundle up front. More if you fill the pages.,,The Whole City
+30C  Sunday at the press,union.ad,kit,Bell will cover the paper. All twenty-four Marks. But his advert goes where your name goes.,,The Whole City
+30C  Sunday at the press,union.wait,len,"Bring me a copy when it's dry, would you? I want to see something.",,The Whole City
+30C  Sunday at the press,union.printer,kit,Have a look at both covers before you say yes. Big table's free.,,The Whole City
+30C  Sunday at the press,union.pending,kit,Use the big table. You can try the cover both ways.,,The Whole City
+30C  Sunday at the press,union.reprint,kit,Give it a day. See how many come back unsold.,,The Whole City
+30C  Sunday at the press,union.stock,len,There. The six-ten. Dad drove that for thirty years.,,The Whole City
 30C  Sunday at the press,union.sent,len,Did she say anything about the drains?,,The Whole City
 30C  Sunday at the press,union.sentbo,bo,Lose the bloody border.,,The Whole City
 30C  Sunday at the press,union.sold,len,"Does Atlas pay for dental work, do you know?",,The Whole City
 30C  Sunday at the press,union.soldbo,bo,Open wide when you meet her. Let her see what she's up against.,,The Whole City
 30C  Sunday at the press,union.asklen,len,I rang Atlas myself. Her secretary took my name.,,The Whole City
 30C  Sunday at the press,union.askbo,bo,Good on you. Now take her a photograph.,,The Whole City
-30C  Sunday at the press,union.sunday,thought,Mags has pegged a wet print over the kettle. There's a list of names under it already.,,The Whole City
-30C  Sunday at the press,union.printed,kit,Take that copy straight to Ma's. They've got a list going round the tables.,,The Whole City
+30C  Sunday at the press,union.sunday,thought,Six years empty. I've got a print in my bag that would fit.,,The Whole City
+30C  Sunday at the press,six.drying,thought,"By the press, Tomas and Mags are hanging paper on a washing line. He's got ink up to his elbows.",,The Whole City
+30C  Sunday at the press,six.copy,mags,Careful. That's the first one.,,The Whole City
+30C  Sunday at the press,six.return,tomas,I did the last line. Got it straight on my fourth go.,,The Whole City
+30C  Sunday at the press,six.laugh,thought,"At the far end of the line, Kit laughs. Tomas looks down at his shoes, pleased as anything.",,The Whole City
+30C  Sunday at the press,six.next,bo,Who've you got for next week?,,The Whole City
+30C  Sunday at the press,six.me,mags,Me. About the winter I slept under my desk at Side Door.,,The Whole City
+30C  Sunday at the press,six.told,bo,You told me you were in the country.,,The Whole City
+30C  Sunday at the press,six.truth,mags,I told everybody that. Couldn't manage the deposit on a flat. Had a little stove under there.,,The Whole City
+30C  Sunday at the press,six.pencil,tomas,She gave me her red pencil. I get to do hers on Monday.,,The Whole City
+30C  Sunday at the press,six.hand,mags,I've asked for it back twice already.,2,The Whole City
+30C  Sunday at the press,six.ally,mags,Will you read mine on Thursday? I want to hear where you laugh.,1,The Whole City
+30C  Sunday at the press,six.coin,mags,You can read mine on Thursday. I'll see if I can find the receipt for that stove.,,The Whole City
+30C  Sunday at the press,six.blunt,mags,Will you read mine on Thursday? Same deal as up the clock. Tell me if I've got it wrong.,,The Whole City
+30C  Sunday at the press,six.yes,bo,Course I will.,,The Whole City
+30C  Sunday at the press,union.printed,kit,Show Len first. He's been pretending to read the same page for ten minutes.,,The Whole City
+30C  Sunday at the press,union.pinned,thought,"The six-ten, in the square we left for the clock tower.",,The Whole City
 30C  Sunday at the press,ad.free,bo,Keep the byline,,The Whole City
 30C  Sunday at the press,ad.bell,bo,Run Bell's advert,,The Whole City
-30C  Sunday at the press,ad.name,kit,Good. Now if anybody hates it they'll know who to write to.,1,The Whole City
-30C  Sunday at the press,ad.cash,kit,Right. Tell Bell if he wants the honeymoon as well it'll cost him double.,1,The Whole City
-31  Issue Two,zine.2.done,bo,"Fifty copies? Kit, where'd the rest go?",,The Whole City
-31  Issue Two,buzz.before,kit,They want the train. Your man from the umbrella stall sent his brother in for a copy.,,The Whole City
-31  Issue Two,buzz.thirty,len,"Fifty more at Ma's. Here, look at this.",1,The Whole City
-31  Issue Two,buzz.write,reader,"“Will Bo Crowman come and show us how he got the train? Thursday meeting. Signed, the chairman.”",,The Whole City
-31  Issue Two,buzz.former,bo,He wouldn't let me in last time.,,The Whole City
-31  Issue Two,buzz.kit,kit,I made him put that in writing. Just in case he forgets.,,The Whole City
-31  Issue Two,buzz.sig,thought,I read the invitation again. He got both my names right.,,The Whole City
-31  Issue Two,buzz.mag,mags,I told two newsstands you do enlargements. Do you?,,The Whole City
-31  Issue Two,buzz.bo,bo,I do now.,,The Whole City
-31  Issue Two,ash.sale,thought,The queue goes past the laundry. Half of them have the paper open to the middle.,,The Whole City
+30C  Sunday at the press,ad.name,kit,"There. Bo Crowman. Careful where you put your thumb, it's still wet.",1,The Whole City
+30C  Sunday at the press,ad.cash,kit,Bell's paid the paper bill. Mind the red ink on his number. It gets everywhere.,1,The Whole City
+31  Issue Two,zine.2.done,bo,I thought I'd feel better once they were printed.,,The Whole City
+31  Issue Two,order.stack,thought,Thirty copies. The stack barely comes up to my wrist.,,The Whole City
+31  Issue Two,order.ad,len,"You know, if I didn't know you, I'd think Bell took these.",,The Whole City
+31  Issue Two,order.name,len,Good. I won't have to tell Dad who took these.,,The Whole City
+31  Issue Two,order.read,thought,He turns to the middle. Holds it right up to his nose.,,The Whole City
+31  Issue Two,order.lamp,len,He used to flash the lamp going past our flat. I'd stand on a chair in the kitchen and wave.,1,The Whole City
+31  Issue Two,order.small,bo,Could he see you from all the way down there?,,The Whole City
+31  Issue Two,order.quiet,len,I never asked.,4,The Whole City
+31  Issue Two,order.frame,len,His birthday's Thursday. Could you make me a print? I've got a frame about this big.,,The Whole City
+31  Issue Two,order.whole,bo,The whole city,,The Whole City
+31  Issue Two,order.hotel,bo,Under the Perch,,The Whole City
+31  Issue Two,order.engine,bo,The driver's cab,,The Whole City
+31  Issue Two,order.r0,len,That's our block on the left. Look how far away it is.,,The Whole City
+31  Issue Two,order.r1,len,You can see where they used to put the Christmas lights up.,,The Whole City
+31  Issue Two,order.r2,len,"Oh, look at that. He's got the lamp on.",,The Whole City
+31  Issue Two,order.cost,len,How much?,,The Whole City
+31  Issue Two,order.free,thought,I get as far as the F in “free”.,,The Whole City
+31  Issue Two,order.price,bo,"Four Marks. Pay me Thursday, when you've seen it.",4,The Whole City
+31  Issue Two,order.sign,len,"Will you sign the back? He writes on the backs. Who, where, what the weather was like.",1,The Whole City
+31  Issue Two,order.due,page,Pay on collection,,The Whole City
+31  Issue Two,order.weather,page,Rain over the Row,,The Whole City
+31  Issue Two,order.back,page,Bo Crowman,,The Whole City
+31  Issue Two,order.write,thought,I write my name on the order slip. My pen goes through the paper on the B.,,The Whole City
+31  Issue Two,order.club,bo,Can you get me in on Thursday? I'll bring it to the meeting.,,The Whole City
+31  Issue Two,order.wait,len,I'll ask. If he says no again we'll meet you on the steps.,,The Whole City
+31  Issue Two,order.fold,thought,My first order for an enlargement. I tuck my half of the slip into the lining of my cap.,,The Whole City
+31  Issue Two,gift.spare,card,One spare print • Frame twelve,,The Whole City
+31  Issue Two,gift.pin,bo,Sign it and pin it on the club wall,,The Whole City
+31  Issue Two,gift.take,bo,Keep it for Ma's window,,The Whole City
+31  Issue Two,gift.club,thought,Len hands me a pin. I sign the margin in the same pencil Kit tied to the wall.,,The Whole City
+31  Issue Two,gift.saved,thought,I slide the print inside my coat. Ma's going to want a good look at this one.,,The Whole City
+31  Issue Two,gift.line,bo,Here. No fold on this one. For your window.,,The Whole City
+31  Issue Two,gift.found,ma,There. That light over the sink. I left it on the whole two weeks.,,The Whole City
+31  Issue Two,gift.place,thought,She takes the menu out of the frame.,,The Whole City
+31  Issue Two,gift.clubma,bo,There's a print up at the club. No fold. I'll take you over.,,The Whole City
+31  Issue Two,gift.time,ma,"Thursday, then. I'll shut up early.",,The Whole City
+31  Issue Two,ash.sale,thought,Three copies on Ma's counter. Somebody's put the sugar bowl on one to keep it open.,,The Whole City
 31  Issue Two,ans.ash1,reader,“My aunt was on the third floor. She painted that mural.”,,A 8
 31  Issue Two,ans.ash2,reader,“I was a porter there. Nine years.”,,A 8
 31  Issue Two,ans.ash3,reader,“They told us it was empty. It wasn't.”,,A 8
@@ -634,10 +721,10 @@
 31  Issue Two,ans.ash8,reader,“It always ran fast. Nobody ever fixed it.”,,A 9
 31  Issue Two,ans.ash9,reader,“You could see the Perch from up there. We used to wave.”,,A 9
 31  Issue Two,ans.ash10,reader,“I walked out of that gate in '64. Thank you for going back in.”,,A 9
-31  Issue Two,dee.sunday,dee,"An old boy bought three. One to read, two so he can hang both sides up.",1,The Whole City
-31  Issue Two,crowd.was,ma,The whole dye crew's in here. I've been rinsing the same six cups for an hour.,,The Whole City
-31  Issue Two,crowd.wants,ma,Tenants' meeting here at six. Mrs Pell's got a little hammer now. God help us.,,The Whole City
-31  Issue Two,crowd.under,ma,They're taking turns watching every door with chalk on it tonight. I'm on at nine.,,The Whole City
+31  Issue Two,dee.sunday,dee,Here. Someone's written in this one. I kept it for you.,1,The Whole City
+31  Issue Two,crowd.was,ma,Two of the dye crew came in. Spent an hour working out whose mug that was.,,The Whole City
+31  Issue Two,crowd.wants,ma,A woman took your letter to the tenants' meeting. Brought it back with all the names on it.,,The Whole City
+31  Issue Two,crowd.under,ma,The night shift got your dates. Somebody's pinning a copy on the gate.,,The Whole City
 31  Issue Two,crowd.tomas,ma,Tomas brought his tools. Asked me if the lady upstairs still likes her tea black.,,The Whole City
 32  Mrs Pell's door,pell.photo,bo,"There you go. Pip's peg, mine. See the one at the very top?",,The Whole City
 32  Mrs Pell's door,pell.top,tomas,You put mine up there so I'd stop chewing my sleeves.,,The Whole City
@@ -649,17 +736,20 @@
 32  Mrs Pell's door,pell.word,tomas,Management. I can read the whole thing now.,,The Whole City
 32  Mrs Pell's door,pell.chair,pell,Come and read it to me. I'll put the kettle on.,,The Whole City
 33  Rent at six,sun.paid1,ma,That's the whole rent. I'll take it over with mine. Sit down before you fall down.,,The Whole City
-33  Rent at six,sun.bo_paid,bo,I paid for a month in my own place with pictures.,,The Whole City
-33  Rent at six,ma.month,ma,"You did. And in a month, we get to do this all over again.",,The Whole City
+33  Rent at six,sun.bo_paid,bo,I keep thinking I've forgotten to pay for something.,,The Whole City
+33  Rent at six,ma.month,ma,You've got a month. Have a cup of tea.,,The Whole City
 33  Rent at six,sun.short1,notice,Seven days to pay,,The Whole City
-33  Rent at six,sun.bo_short,bo,"Count it again, Ma. There's a ten folded in the back.",,The Whole City
-33  Rent at six,sun.short2,bo,Right. Seven days.,,The Whole City
+33  Rent at six,sun.bo_short,bo,"Count it again, Ma. There should be a ten folded in the back.",,The Whole City
+33  Rent at six,sun.short2,bo,Right. Seven days. Len owes me four on Thursday.,,The Whole City
+33  Rent at six,sun.old,bo,Right. Seven days.,,The Whole City
 33  Rent at six,ma.apron,ma,I've got you a shift at the bakery at four. Bring a loaf back. A good one.,,The Whole City
 33  Rent at six,ma.staples,ma,Your staples are all crooked.,,The Whole City
 33  Rent at six,ma.keep,bo,You keep opening it out flat.,,The Whole City
 33  Rent at six,ma.hard,ma,I'm trying to find my window. You've gone and put the fold right through it.,,The Whole City
-33  Rent at six,ma.coverad,ma,Bell's on the front. I hope he paid you.,,The Whole City
-33  Rent at six,ma.covername,ma,Bo Crowman. I could read your name from across the street.,,The Whole City
+33  Rent at six,ma.coverad,ma,Had a woman ask if Bell does enlargements. I gave her your number. Wrote it right over his.,,The Whole City
+33  Rent at six,ma.covername,ma,A woman came in asking for Bo Crowman. For once I didn't ask what you'd done.,,The Whole City
+33  Rent at six,ma.number,ma,She wants a print. I told her to come back when you're in.,,The Whole City
+33  Rent at six,ma.bell,bo,I'd have done the same. Once his cheque cleared.,,The Whole City
 33  Rent at six,ma.sat1,ma,Milkman's been paid. You can stop counting the bottles.,1,The Whole City
 33  Rent at six,ma.sat2,ma,I sewed that button back on. It's still a terrible coat.,,The Whole City
 33  Rent at six,ma.sat3,ma,You don't have to say yes just because I asked.,,The Whole City
@@ -682,9 +772,11 @@
 34  The pawnshop,bell.called,thought,Monday at nine. I'll have to swap my first round.,,The Whole City
 34  The pawnshop,bell.chips,thought,There's a print of that bride in the bottom drawer. I know just where.,,The Whole City
 34  The pawnshop,bell.wait,thought,Tomorrow I'll ring Bell myself. Tonight I want a fresh roll of film.,,The Whole City
-34  The pawnshop,pawn.after,mags,There you are. You forgot to give me my camera back.,,The Whole City
-34  The pawnshop,pawn.answer,bo,Just a second. Stand there.,,The Whole City
+34  The pawnshop,pawn.after,mags,There you are. Can I have my camera back? I've got a bus to catch.,,The Whole City
+34  The pawnshop,pawn.six,bo,How many did you sell?,,The Whole City
+34  The pawnshop,pawn.sales,mags,Five. Six if you count the one I swapped for an egg sandwich. I'll try the night buses next.,,The Whole City
+34  The pawnshop,pawn.answer,bo,Give me a second. Stand there.,,The Whole City
 34  The pawnshop,pawn.pair,thought,In the glass I can see both of us. My old camera's hanging right between us.,,The Whole City
-34  The pawnshop,pawn.thursday,bo,Thursday. After the meeting. My turn to take one of you.,,The Whole City
+34  The pawnshop,pawn.thursday,bo,Thursday. On the club steps. My turn to take one of you.,,The Whole City
 34  The pawnshop,pawn.thursday2,mags,Fine. But you're getting your own bloody biscuit.,1,The Whole City
 34  The pawnshop,end.card,card,End of Chapter One,,A 8

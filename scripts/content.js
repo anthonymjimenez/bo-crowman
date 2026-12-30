@@ -196,7 +196,7 @@ const hotelList = [
   "hotel_13"
 ];
 const proof = ["hotel_09", "tannery_07", "tannery_06"];
-const dated = () => seen("tannery_06") && flag("shift");
+const dated = () => flag("shift") && seen("tannery_06") && !!photo("tannery_01")?.then;
 const ashCaptions = [
   "Hill Road",
   "Staff, 1934",

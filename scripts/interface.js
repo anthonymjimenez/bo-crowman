@@ -223,7 +223,11 @@ function journal() {
           lines: [
             !p.day && !flag("camera")
               ? "Three parcels, then tea at Ma's."
-              : "Rent • " + p.marks + " of 120 Marks by Sunday.",
+              : flag("receipt")
+                ? p.paid
+                  ? "Rent paid"
+                  : p.arrears + " Marks due in seven days"
+                : "Rent • " + p.marks + " of 120 Marks by Sunday.",
             flag("union")
               ? "Kit has my print on the wall at the Union Rooms."
               : seen("hotel_01")
@@ -233,7 +237,7 @@ function journal() {
               ? "Take the skyline to Kit for the Sunday run."
               : "",
             flag("demo") && !flag("tea") ? script("journal.chief") : "",
-            flag("request") && !flag("repair")
+            flag("request") && !flag("repair") && (!flag("returned") || seen("hooks"))
               ? seen("hooks")
                 ? "Take Mrs Pell her print on Sunday."
                 : "Mrs Pell • Coat hooks, staff side of the vat hall."
@@ -246,7 +250,15 @@ function journal() {
                 )
               : []),
             dated() ? "Tomas • Tuesday. Hill Road • Sunday before light." : "",
-            flag("roll") ? "Last March's film • Twelve frames" : ""
+            flag("roll") ? "Last March's film • Twelve frames" : "",
+            p.order != null ? "Len • Four Marks on Thursday • " + script(crops[p.order][0]) : "",
+            flag("afterSix")
+              ? "After Six • Tomas in print. Mags next week."
+              : p.choices.some((k) => k.startsWith("desk.c"))
+                ? "Tomas and Mags • Sunday at seven"
+                : flag("proofRead")
+                  ? "Mags • Give her Tomas's proof."
+                  : ""
           ].filter(Boolean),
           back: journal
         })
@@ -890,7 +902,7 @@ function bigPrint(w) {
   textAt(info, x + 217, 146, "#6b2746", 0, "right");
   tag(
     (picking
-      ? "Cover • " + (p.marks + forecast.earnings) + "/120 Marks"
+      ? (p.day === 3 ? "Byline • " : "Cover • ") + (p.marks + forecast.earnings) + "/120 Marks"
       : w.pick
         ? "Hang a print"
         : w.then && a.then
@@ -1067,13 +1079,19 @@ function spreadScreen(w) {
         textAt(caption[id], 165, y, ink);
         y += 11;
       }
-      textAt(
-        "Sales  +" + (issue.earnings - (issue.ad ? bellFee : 0)) + " Marks",
-        165,
-        119,
-        "#a9254c"
-      );
-      if (issue.ad) textAt("Bell's advert  +" + bellFee, 165, 130, "#a9254c");
+      if (issue.paper) {
+        textAt("Club  +" + issue.sales + "   Paper  -" + issue.paper, 165, 116, ink);
+        textAt(
+          issue.ad ? "Bell's advert  +" + issue.sponsor : "By Bo Crowman",
+          165,
+          126,
+          "#792146"
+        );
+        textAt("Net  +" + issue.earnings + " Marks", 165, 136, "#154d42");
+      } else {
+        textAt("Sales  +" + (issue.earnings - (issue.ad ? 15 : 0)) + " Marks", 165, 119, "#a9254c");
+        if (issue.ad) textAt("Bell's advert  +15", 165, 130, "#a9254c");
+      }
     }
   } else if (w.index === 1) {
     const n = issue.page.length;
@@ -1179,6 +1197,10 @@ function render() {
       return drawSignal(w);
     case "passing":
       return drawPassing(w);
+    case "column":
+      return drawColumn(w);
+    case "order":
+      return drawOrder(w);
     case "imprint":
       return drawImprint(w);
     case "thought":

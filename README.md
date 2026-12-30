@@ -2,13 +2,15 @@
 
 # Bo Crowman
 
-**Chapter One · The Whole City · v0.5.4**
+**Chapter One · The Whole City · v0.6.0**
 
-**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.4](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.4) · [Finish an older save](#sound-and-saves)
+**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.6.0](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.6.0) · [Finish an older save](#sound-and-saves)
 
 Bo has twelve Marks. He needs a hundred and twenty by Sunday. Mags has a camera, the Gilded Perch comes down at dawn, and somebody at Ma's might pay to see a picture of the ballroom one last time.
 
 Last March, Bo and Mags hid a roll of film in the clock at Ashcombe. The umbrella seller wants to know if the story about Bo and the cop is true. Bo would like him to sign for the parcel.
+
+Mags has spent her own wages on four Sundays at the Union Rooms. Her weekly, *After Six*, gives people on the night shift a page to themselves. The first writer wants to know what she's done with his last line.
 
 Print three issues of *Crowbar Quarterly*. Find out what the city looks like from the clock tower and whose name you can afford to put on the cover.
 
@@ -28,7 +30,7 @@ Explore 20 maps on foot. Follow the last shift at the Perch, choose a way into t
 
 ## Start here
 
-Play online or download [Bo-Crowman-v0.5.4.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.4/Bo-Crowman-v0.5.4.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
+Play online or download [Bo-Crowman-v0.6.0.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.6.0/Bo-Crowman-v0.6.0.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
 
 **First look • Ballroom** puts you beside Mags without affecting a save. Press **P** and give the room a few seconds. Try taking a picture before she walks in, mid-step, or after she stops.
 
@@ -63,11 +65,17 @@ Develop your film on the left side of the Nest. At the desk, choose three prints
 
 On Friday, take Issue Zero to Kit and Len in the Union Rooms east of Pawn & Loan. Meet them in either order. Check the rack and the dues book, then pin one of your prints on the club wall.
 
-For Issue One, keep the van, letter and site dates together. Add up to three more prints. On Saturday night, pin a photo to your wall and answer the phone before heading up the hill.
+In the tannery office, look under the mug. Photograph the letter and the dates at the same desk, then match the vats on your way out. Take the goods lift to Tomas or go back through the yard if you want to explore and work for Dee. When Tomas hands you a proof, lift the strip with **Enter**.
+
+For Issue One, keep the van, letter and site dates together. Add up to three more prints. Extra walls on the Row pay 3 Marks each for this issue. On Saturday night, pin a photo to your wall and answer the phone before heading up the hill.
 
 Develop the recovered roll at home on Sunday. Play through last March, circle a picture for Mags and line up the old skyline with the new one. The ending menu lets you revisit the memory without changing your save.
 
-Print Issue Two in the Union Rooms. Find Kit, then use the big table. Keep both views and choose at least one more print. Compare the two proofs before printing. Bell’s pays 15 Marks for the strip that carries Bo’s name. Your cover changes who comes to Ma’s and what they write back. Settle up before visiting the pawnshop.
+On Sunday, find Kit in the Union Rooms. Look for *After Six* on the line above the table. Lay out Issue Two with both views of the city and at least one more print. Paper for thirty copies costs 24 Marks. Bell’s will cover that bill in exchange for the strip that carries Bo’s name. Compare both rent totals with the arrows before printing. **Esc** takes you back to the cover.
+
+![The first proof of After Six](media/after-six.png) ![Comparing the cover credit with Bell’s offer](media/cover-proof.png)
+
+Walk the first copy over to Len. Use the arrows to try three crops of frame twelve and **Enter** to choose one. Payment is due on collection, after rent day. Decide where the spare print goes, then take the paper to Ma’s. You can reopen the order slip and Mags’s first issue from the chapter’s closing menu.
 
 In Issues One and Two, press **P** to choose a cover when the selection is ready. With a finished issue open, **P** saves a 1152 × 1600 PNG. Browse the pages with the arrows. Reopen published issues from the journal.
 
@@ -88,7 +96,7 @@ Character voices use brief, soft sounds when the speaker changes. You can turn t
 
 The four supplied recordings are the full score. The six-ten rumbles past Ma’s window. Other trains still cover your steps when the countdown appears. Sneaking and guard alerts are silent. Watch the patrols and their sight lines.
 
-Esc saves in the current browser. This chapter uses a separate v0.5 save slot. To continue an older online save, open [v0.4.0 for Ashcombe](https://anthonymjimenez.github.io/bo-crowman/v0.4.0/), [v0.3.0 for Thursday and v0.2.0 saves](https://anthonymjimenez.github.io/bo-crowman/v0.3.0/) or [v0.1.2](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/) in the same browser and profile. Online and offline copies have separate saves.
+Esc saves in the current browser. v0.6 continues the v0.5 save slot. It keeps the money from any issues you already printed. Choose **New game** to catch the new story from Thursday. Starting over replaces your current save in this browser. To continue an older online save, open [v0.4.0 for Ashcombe](https://anthonymjimenez.github.io/bo-crowman/v0.4.0/), [v0.3.0 for Thursday and v0.2.0 saves](https://anthonymjimenez.github.io/bo-crowman/v0.3.0/) or [v0.1.2](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/) in the same browser and profile. Online and offline copies have separate saves.
 
 ## Build and test
 
@@ -116,6 +124,6 @@ The build creates `Play Bo Crowman.html`, `Bo Crowman - web.zip` and `site/`. Th
 | [audio/](audio/) and [data/clips.txt](data/clips.txt) | Game mixes, source takes and clips selected for the build |
 | [tests/](tests/) | Route simulation, real keyboard, audio and PNG checks |
 
-The offline simulation uses Node 20 or newer. It covers the chapter, photo choices, routes, rent outcomes and save recovery. Run `node tests/browser.cjs` with Playwright and Chrome installed. Run `node tests/firefox.cjs` with Firefox installed. Set `FIREFOX` to its executable if needed. Set `STILLS` to a directory to capture scenes during the Chrome test.
+The offline simulation uses Node 20 or newer. It covers both tannery exits, the three crops, both places for the spare print, the cover prices, paid and unpaid rent and save recovery. Run `node tests/browser.cjs` with Playwright and Chrome installed. Run `node tests/firefox.cjs` with Firefox installed. Set `FIREFOX` to its executable if needed. Set `STILLS` to a directory to capture scenes during the Chrome test.
 
 [Report a bug](https://github.com/anthonymjimenez/bo-crowman/issues/new) with the room, last action, expected result and browser.

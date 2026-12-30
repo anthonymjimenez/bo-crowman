@@ -54,7 +54,7 @@ function candidates() {
         m.id === "tannery.catwalks"
           ? !seen("tannery_07")
             ? "tannery_07"
-            : seen("tannery_01")
+            : !seen("tannery_06")
               ? "tannery_06"
               : "tannery_01"
           : m.id === "ashcombe.tower" && flag("roll") && p.y >= 13
@@ -86,7 +86,7 @@ function raiseCamera(fixed) {
   }
   if (id === "hotel_04" && !flag("bell")) return message("E • Ring the bell first");
   if (id === "tannery_01" && !flag("family")) return say("vat.need");
-  if (id === "tannery_06" && (!seen("tannery_01") || !seen("tannery_07"))) return say("pump.need");
+  if (id === "tannery_06" && !seen("tannery_07")) return say("pump.need");
   if (!p.film && !protectedShots.includes(id)) {
     fx("camera_empty");
     return message(
@@ -216,8 +216,7 @@ function finishMatch() {
   if (a.id === "frame12") return finishTwelve();
   photo(a.id).then = matches[a.id][1];
   if (a.id === "tannery_01") {
-    p.stage = "tannery";
-    return done(null, "The dates • On the office desk");
+    return checkWorks();
   }
   p.stage = "hotel";
   done();

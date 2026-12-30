@@ -721,8 +721,11 @@ function drawWorld(hud = true) {
     add({ x: 11, y: 8 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
   if (m.id === "ashcombe.grounds" && seen("ashcombe_13"))
     add({ x: 29, y: 28 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
-  if (m.id === "union_rooms" && p.day === 3)
-    add({ x: 15.5, y: 7.2 }, (x, y) => actor("mags_idle", x, y));
+  if (m.id === "union_rooms" && p.day === 3) {
+    add({ x: 15.5, y: 7.2 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
+    if (!flag("pressSlot"))
+      add({ x: 12.8, y: 7.1 }, (x, y) => actor("tomas_mop", x, y, point(1, 0)));
+  }
   if (dancing) waltz(add);
   else if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
   if (m.id === "hotel.lobby" && (menu?.who === "nightwatch" || menu?.id === "op.risk")) {
@@ -744,6 +747,12 @@ function drawWorld(hud = true) {
     if (p.day === 1 && !flag("saturday") && !flag("rowTalk")) {
       add({ x: 8, y: 14.2 }, (x, y) => actor("mags_idle", x, y));
       add({ x: 11.7, y: 15.2 }, (x, y) => actor("hoteldog_sleep", x, y));
+    }
+    if (
+      p.day === 1 &&
+      (menu?.id?.startsWith("ink.") || ["mags.row", "mags.ask"].includes(menu?.id))
+    ) {
+      add({ x: p.x - 2.2, y: p.y }, (x, y) => actor("mags_idle", x, y, point(1, 0)));
     }
     if (p.day === 3 && (flag("queue") || flag("receipt")))
       add({ x: 29.45, y: 15.1 }, (x, y) => actor("mags_idle", x, y));
@@ -866,7 +875,13 @@ function drawRow() {
   unionDoorway();
   sprite("news", 289, 223);
   sprite("phone", 657, 185);
-  if (p.day === 3 && flag("receipt")) printedCover(p.issues[2], 173, 191, 24);
+  if (p.day === 3 && flag("receipt")) {
+    if (flag("framed")) {
+      block(150, 200, 45, 27, gold);
+      block(151, 201, 43, 25, ink);
+      sprite("marchSky", 153, 203, 39, 21);
+    } else printedCover(p.issues[2], 173, 191, 24);
+  }
   if (flag("repair")) {
     block(37, 201, 22, 40, "#46233e");
     block(40, 203, 16, 37, "#ffcf82");

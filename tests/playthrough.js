@@ -77,7 +77,34 @@ function playtest(snap = () => {}) {
           "mem.truth",
           "bell.final",
           "bell.r1",
-          "buzz.mag",
+          "cuff.ask",
+          "ink.want",
+          "ink.pride",
+          "works.point",
+          "works.warn",
+          "desk.ask",
+          "desk.reason",
+          "six.drying",
+          "six.me",
+          "gift.club",
+          "gift.saved",
+          "gift.place",
+          "gift.found",
+          "pawn.sales",
+          "gift.time",
+          "six.ally",
+          "six.coin",
+          "six.hand",
+          "six.blunt",
+          "order.lamp",
+          "order.quiet",
+          "order.price",
+          "order.ad",
+          "order.name",
+          "order.club",
+          "order.wait",
+          "ma.coverad",
+          "ma.covername",
           "pawn.thursday2",
           "op.02.till2",
           "op.03.plan",
@@ -137,6 +164,36 @@ function playtest(snap = () => {}) {
           press("arrowright");
           activate(alternate ? 2 : 0);
         } else press("enter");
+        continue;
+      }
+      if (kind === "options" && menu.title === script("gift.spare")) {
+        capture("spare");
+        activate(alternate ? 1 : 0);
+        continue;
+      }
+      if (kind === "column") {
+        if (menu.state === "cut" && !p.preview && !results.includes("Recovered Tomas's proof")) {
+          results.push("Recovered Tomas's proof");
+          resume();
+          check(p.stage === "proof" && menu.id === "works.warn", "Lost the gate scene");
+          continue;
+        }
+        capture("afterSix-" + menu.state);
+        press("enter");
+        continue;
+      }
+      if (kind === "order" && !menu.options) {
+        if (p.stage === "signed" && !p.preview && !results.includes("Recovered the order slip")) {
+          results.push("Recovered the order slip");
+          const cash = p.marks;
+          resume();
+          check(
+            menu.kind === "order" && menu.index === p.order && cash === p.marks,
+            "Lost a signed order"
+          );
+        }
+        capture("slip-" + menu.index);
+        press("enter");
         continue;
       }
       if (kind === "hill") capture("hill");
@@ -253,6 +310,37 @@ function playtest(snap = () => {}) {
     skip();
     visit("ur.press");
   }
+  function deliver(crop) {
+    const cash = p.marks;
+    check(needsOrder() && !flag("buzz") && focus?.id === "ur.len", "Missing first delivery");
+    interact(marker("ur.exit"));
+    check(m.id === "union_rooms" && !flag("buzz"), "Skipped the sample copy");
+    visit("ur.len");
+    skip();
+    check(menu.kind === "order" && !flag("buzz"), "No crop choice");
+    for (let i = 0; i < 3; i++) {
+      capture("crop-" + i);
+      press("arrowright");
+    }
+    press("escape");
+    check(menu.kind === "order", "Lost the sample");
+    press(String(1 + crop));
+    skip();
+    check(
+      p.order === crop && flag("buzz") && cash === p.marks,
+      "A future order changed Sunday's cash"
+    );
+    check(
+      clubHasTwelve() === !alternate && p.gift === (alternate ? "ma" : "club"),
+      "Wrong location for spare print"
+    );
+    visit("ur.board");
+    check(menu.id === (alternate ? "union.sunday" : "union.pinned"), "Wall does not match choice");
+    skip();
+    visit("ur.len");
+    check(menu.kind === "order" && menu.index === crop && !menu.options, "Reordered");
+    skip();
+  }
   function issue(n) {
     visit("film");
     if (n === 0) {
@@ -274,8 +362,50 @@ function playtest(snap = () => {}) {
       capture("matchMarch");
       align();
     }
-    if (n === 2) returnToPress();
-    else visit("desk");
+    if (n === 2) {
+      returnToPress();
+      // Compare both outcomes from the very same wallet and the same three photographs.
+      const fullRun = structuredClone(saved);
+      activate(2);
+      press("p");
+      activate();
+      const byline = proofWithStrip(menu.issue, false),
+        ad = proofWithStrip(menu.issue, true);
+      check(
+        p.marks + byline.earnings < 120 && p.marks + ad.earnings >= 120,
+        "Bell can't make rent on a small run"
+      );
+      capture("shortByline");
+      press("arrowdown");
+      capture("paidBell");
+      press("enter");
+      const paid = p.marks;
+      check(saved.stage === "pressRun" && paid >= 120, "Advert not booked");
+      resume();
+      skip();
+      check(
+        p.marks === paid && p.choices.filter((k) => k === "ad.bell").length === 1,
+        "Advert repaid on reload"
+      );
+      deliver(1);
+      pass("ur.exit", "rookery_row");
+      visit("ma");
+      skip();
+      visit("pell");
+      skip();
+      visit("ma");
+      activate();
+      skip();
+      visit("pawn");
+      skip();
+      check(p.finished && p.paid && lastIssue().ad && p.marks === paid - 120, "Paid advert finale");
+      results.push(
+        "Same small issue • byline " + (paid - paperCost) + ", Bell " + paid + " before rent"
+      );
+      saved = fullRun;
+      resume();
+      visit("ur.press");
+    } else visit("desk");
     check(menu.kind === "desk", "Desk");
     capture("desk" + n);
     if (n === 1) {
@@ -324,6 +454,13 @@ function playtest(snap = () => {}) {
     shiftIndex(1);
     render();
     skip();
+    if (n === 2) {
+      const cash = p.marks;
+      check(saved.stage === "firstCopy" && flag("afterSix"), "Press save");
+      resume();
+      check(p.marks === cash, "Reload doubled press sales");
+      deliver(2);
+    }
     results.push("Issue " + n + " paid " + lastIssue().earnings);
   }
   // Test actual bitmap widths, including the space taken by the next-page arrow.
@@ -566,15 +703,25 @@ function playtest(snap = () => {}) {
   visit("family");
   skip();
   pic(34, 24, "tannery_07");
+  check(
+    focus.x === 33 && candidates()[0]?.id === "tannery_06",
+    "Dates should be next to the letter"
+  );
+  pic(33, 26, "tannery_06");
+  check(!dated() && focus.x === 22, "Lost the vat match");
   pic(21, 12, "tannery_01");
   resume();
   align();
-  pic(33, 26, "tannery_06");
-  check(dated(), "Office lens");
+  check(dated() && menu.title === script("lift.title"), "Missing exit choice");
+  capture("lift");
+  resume();
+  check(menu.title === script("lift.title"), "Lost lift on reload");
+  activate(1);
+  skip();
   pass("c.stairs", "tannery.vathall");
   pass("v.load", "tannery.yard");
   pass("y.picker", "tannery_lane");
-  check(flag("hinge"), "Tomas missed the request");
+  check(flag("hinge") && flag("proofRead"), "Tomas missed the request or proof");
   pass("t.west", "rookery_row");
   check(focus?.id === "home" && calendarDay() === "Saturday", "Saturday route home");
   capture("returnFromTannery");
@@ -583,6 +730,10 @@ function playtest(snap = () => {}) {
   pass("n.door", "rookery_row");
   visit("wall1");
   skip();
+  for (const wall of ["wall2", "wall3"]) {
+    visit(wall);
+    skip();
+  }
   visit("wall4");
   capture("reply");
   check(menu.line === script("ans.ball"), "Wrong reply");
@@ -630,7 +781,11 @@ function playtest(snap = () => {}) {
   capture("sunday");
   issue(2);
   check(photo("ashcombe_13").then === "marchSky" && seen("frame12"), "Missing skyline pair");
-  check(lastIssue().theme === "ash1" && flag("buzz"), "Mural reply, first run");
+  check(lastIssue().theme === "ash1" && flag("buzz") && p.order === 2, "Mural reply, first run");
+  check(
+    p.marks >= 120 && p.marks - 6 < 120 && p.marks - 6 + paperCost >= 120,
+    "Extra wall sales should cover the paper gap"
+  );
   capture("pressAfter");
   pass("ur.exit", "rookery_row");
   visit("ma");
@@ -647,7 +802,7 @@ function playtest(snap = () => {}) {
   visit("pawn");
   capture("shopOpen");
   skip();
-  check(p.finished, "Ending failed");
+  check(p.finished && p.gift === "club" && flag("afterSix"), "Ending failed");
   capture("done");
   results.push("Full Ashcombe run, March alignment, reader, hinge, rent and pawnshop");
   check(!("flash" in saved), "Saved a frame clock");
@@ -704,9 +859,14 @@ function playtest(snap = () => {}) {
   pic(21, 12, "tannery_01");
   align();
   pic(33, 26, "tannery_06");
-  pass("c.stairs", "tannery.vathall");
-  pass("v.load", "tannery.yard");
-  pass("y.wicket", "tannery_lane");
+  check(dated() && menu.title === script("lift.title"), "Old vat-first order");
+  activate(0);
+  skip();
+  check(
+    m.id === "tannery_lane" && flag("returned") && flag("proofRead") && !flag("hinge"),
+    "Lift missed Tomas"
+  );
+  results.push("Letter, dates and vat match in either order, lift and walk out");
   pass("t.west", "rookery_row");
   pass("home", "nest_loft");
   visit("film");
@@ -763,17 +923,36 @@ function playtest(snap = () => {}) {
   const base = p.marks;
   activate(1);
   check(
-    p.marks === base + priced + 15 && p.marks >= 120 && lastIssue().ad,
-    "Wedding advert must change the rent outcome"
+    p.marks === base + priced + paperCost &&
+      lastIssue().ad &&
+      lastIssue().sponsor === 24 &&
+      lastIssue().sales === lastIssue().earnings,
+    "Bell must cover the paper exactly"
   );
   capture("advertised");
   skip();
+  deliver(1);
   check(flag("buzz"), "Advert branch");
+  pass("ur.exit", "rookery_row");
+  visit("ma");
+  skip();
+  visit("ma");
+  activate();
+  skip();
+  visit("pawn");
+  skip();
+  check(p.finished && lastIssue().ad && p.order === 1, "Advert ending");
+  close();
   p = beforePrint;
+  enter("union_rooms", beforePrint.x, beforePrint.y, true);
   show(heldProof);
   activate(0);
   skip();
-  check(p.marks < 120, "A minimal issue with gear always paid");
+  deliver(0);
+  check(
+    p.marks === base + priced && p.marks < 120 && !lastIssue().ad && lastIssue().sponsor === 0,
+    "Byline net or arrears"
+  );
   const owed = 120 - p.marks;
   pass("ur.exit", "rookery_row");
   visit("ma");
@@ -785,8 +964,31 @@ function playtest(snap = () => {}) {
   check(p.arrears === owed && !p.paid && p.bakery, "Missed shift or lost arrears");
   visit("pawn");
   skip();
-  check(p.finished && !p.paid, "Short-rent finale");
+  check(
+    p.finished && !p.paid && p.gift === "ma" && flag("framed") && flag("afterSix"),
+    "Short-rent finale"
+  );
   results.push("Picker and laundry route • short by " + owed + " Marks");
+  // Previously completed issues never acquire new costs, an order or a gift.
+  const legacy = structuredClone(p);
+  delete legacy.order;
+  delete legacy.gift;
+  delete legacy.flags.afterSix;
+  const oldIssue = legacy.issues[2];
+  delete oldIssue.paper;
+  delete oldIssue.sponsor;
+  delete oldIssue.sales;
+  oldIssue.ad = true;
+  oldIssue.earnings = 55;
+  replay(legacy);
+  check(
+    menu.options.length === 6 && p.arrears === owed && lastIssue().earnings === 55,
+    "Changed a v0.5 ending"
+  );
+  spread(lastIssue(), finale);
+  capture("oldAd");
+  back();
+  check(p.arrears === owed && !p.order, "Rebilled a v0.5 issue");
   replay(hill);
   pass("g.coal", "ashcombe.basement");
   pic(23, 6, "ashcombe_09");
@@ -939,8 +1141,20 @@ function playtest(snap = () => {}) {
   resume();
   check(p.finished, "Resume epilogue");
   const held = saved;
-  activate(4);
-  skip();
+  activate(menu.options.findIndex(([s]) => s.startsWith("Letters")));
+  check(
+    menu.options.length > 1 && menu.options[0][0].startsWith("Sunday"),
+    "Missing the cover letter"
+  );
+  activate(1);
+  check(menu.kind === "wall" && menu.heading === "In the post", "Missing the later letters");
+  back();
+  back();
+  for (const label of ["After Six", "Len's order", "Last March"]) {
+    activate(menu.options.findIndex(([s]) => s.startsWith(label)));
+    skip();
+    check(menu.title === script("end.card") && saved === held, "Replay changed completion");
+  }
   check(menu.title === script("end.card") && held === saved, "Memoir replay changed save");
   spread(p.issues[2], title);
   return results;
