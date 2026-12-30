@@ -356,8 +356,14 @@ function menuTitle() {
   sprite("social_320x180", 0, 0);
   drizzle(72);
   const subtitle = "Crowman Tries to Cut It";
-  block(28, 54, measure(subtitle, 1) + 14, 14, ink);
-  textAt(subtitle, 35, 58, gold, 1);
+  const width = measure(subtitle, 1) + 20;
+  const left = r(112 - width / 2);
+  block(24, 55, 119, 14, ink);
+  block(left + 2, 52, width, 15, black);
+  block(left, 50, width, 15, ink);
+  block(left, 50, 3, 15, pink);
+  block(left + width - 3, 50, 3, 15, mint);
+  textAt(subtitle, 112, 54, gold, 1, "center");
   textAt("v@@VERSION@@", 312, 167, paper, 0, "right", true);
   drawRecordPlayer(158, 156);
   block(194, 164, 11, 11, gold);
@@ -370,7 +376,12 @@ function menuTitle() {
     h = menu.options.length * 14 + 8;
   block(x + 6, y + 2, w, h, black);
   sheet(x, y, w, h);
-  menu.options.forEach((_, i) => option(x + 4, y + 4 + i * 14, w - 8, 13, i, true));
+  // Align the rules to the menu rows so none crosses the type.
+  block(x + 1, y + 3, w - 2, h - 4, paper);
+  menu.options.forEach((_, i) => {
+    if (i) block(x + 4, y + 3 + i * 14, w - 8, 1, "#e8bb83");
+    option(x + 4, y + 4 + i * 14, w - 8, 13, i, true);
+  });
   textAt("↑↓  Select     Enter  Play", x + 1, y + h + 3, paper, 0, "left", true);
 }
 function bar(x, y, w, v, color) {
@@ -416,16 +427,87 @@ function encounterScreen() {
   for (let i = 0; i < 6; i++) option(8 + (i % 3) * 102, 130 + Math.floor(i / 3) * 21, 99, 18, i);
 }
 
+// Use the original cut paper at its native size for day cards. Smaller
+// headlines get their own inked letters, never a shrunk photo of the type.
 function cutout(s, x, y, h = 20, center = false) {
-  const pieces = Array.from(s.toUpperCase()).map((c, i) => {
+  const full = h >= 26,
+    large = h >= 22;
+  const pieces = Array.from(s.toUpperCase(), (c, i) => {
     const key = c + "_" + (1 + ((i * 3 + c.charCodeAt(0)) % 4));
-    return { key, w: images[key] ? r((h * images[key].width) / images[key].height) : h * 0.38 };
+    const im = images[key];
+    const w =
+      c === " " ? 5 : full && im ? im.width : (large ? 2 : 1) * measure(c, 1) + (large ? 5 : 6);
+    return { c, key, im, w };
   });
-  if (center) x -= r(pieces.reduce((v, a) => v + a.w - 1, 0) / 2);
-  pieces.forEach(({ key, w }, i) => {
-    if (images[key]) sprite(key, x, y + (i % 3) - 1, w, h);
+  if (center) x -= r((pieces.reduce((v, a) => v + a.w - 1, 0) + 1) / 2);
+  const stock = [paper, gold, ink, "#176164", cream, "#a52c4d", gold, ink];
+  pieces.forEach(({ c, key, im, w }, i) => {
+    if (c !== " ") {
+      const top = y + [0, -1, 1, 0, -1, 0, 1][i % 7];
+      if (full && im) sprite(key, x, top + r((h - im.height) / 2));
+      else {
+        const tone = stock[i % stock.length],
+          dark = [ink, "#176164", "#a52c4d"].includes(tone);
+        const factor = large ? 2 : 1,
+          height = h - (i % 2);
+        block(x + 1, top + 1, w, height, "#080717aa");
+        block(x, top, w, height, tone);
+        if ([0, 1, 4, 6].includes(i % 8)) block(x, top, w, 1, "#ad753e75");
+        g.save();
+        g.translate(
+          x + Math.floor((w - measure(c, 1) * factor) / 2),
+          top + Math.floor((height - 7 * factor) / 2)
+        );
+        g.scale(factor, factor);
+        textAt(c, 0, 0, dark ? cream : ink, 1);
+        g.restore();
+      }
+    }
     x += w - 1;
   });
+}
+function dayCard(w) {
+  const day = !!w.title;
+  if (street()) {
+    sprite(
+      p.day === 3 ? "street_sunday_empty" : "street_thursday_empty",
+      -r(100 + Math.sin(t * 0.1) * 82),
+      -16
+    );
+    part("train_7_el_with_train", r(330 - ((t * 140) % 1070)), -16, 0, 0, 704, 57);
+    drizzle(74);
+  }
+  shade(day ? "#0b07278c" : "#09051bdb");
+  if (day) {
+    const top = 76;
+    const heading =
+      measure(w.line, 1) > 274 && w.line.includes(". ")
+        ? w.line.split(". ").map((part, i) => (i ? part : part + "."))
+        : [w.line];
+    const weight = heading.every((s) => measure(s, 1) <= 274) ? 1 : 0;
+    const width = Math.max(
+      208,
+      ...heading.map((s) => measure(s, weight) + 26),
+      measure(w.sub) + 26
+    );
+    const left = r(160 - width / 2);
+    block(left + 3, top + 3, width, 48, black);
+    block(left, top, width, 48, ink);
+    block(left + 4, top + 4, width - 8, 1, "#60516b");
+    block(left + 4, top + 43, width - 8, 1, "#60516b");
+    for (const side of [left + 4, left + width - 7])
+      for (const dy of [10, 21, 32]) block(side, top + dy, 3, 5, "#645269");
+    cutout(w.title, 160, 38, 31, true);
+    const split = heading.length === 2;
+    heading.forEach((s, i) => textAt(s, 160, split ? 85 + i * 11 : 90, cream, weight, "center"));
+    textAt(w.sub, 160, split ? 108 : 105, gold, 0, "center");
+  } else {
+    if (w.line) center(w.line, w.sub ? 75 : 84, cream, measure(w.line, 1) < 296 ? 1 : 0);
+    if (w.sub) center(w.sub, 94, gold);
+  }
+  block(130, 148, 63, 15, black);
+  block(129, 147, 62, 14, mint);
+  textAt("ENTER  ▸", 160, 151, ink, 1, "center");
 }
 function grid(w = 320, h = 180, deep = false) {
   block(0, 0, w, h, deep ? "#141028" : "#105459");
@@ -618,18 +700,24 @@ function viewfinder() {
       entranceStep(a) != null ||
       ["hotel_07", "hotel_12", "tannery_06", "tannery_04", "tannery_09"].includes(a.id)
   ];
+  block(0, 150, 320, 30, ink);
   labels.forEach((s, i) => {
-    sprite(on[i] ? "chip_on" : "chip_off", 42 + i * 59, 151);
-    textAt(s, 71 + i * 59, 154, on[i] ? ink : lav, 0, "center");
+    const x = 10 + i * 76,
+      tone = on[i] ? gold : "#342949";
+    block(x, 151, 72, 12, tone);
+    if (on[i]) block(x + 4, 155, 4, 4, ink);
+    else edge(x + 4, 155, 4, 4, lav);
+    textAt(s, x + 40, 154, on[i] ? ink : cream, 0, "center");
   });
-  block(0, 164, 320, 16, ink);
-  center(
-    first && a.timer >= 5 && a.timer < 8
-      ? "Mags • " + script("pro.03.teach")
-      : caption[a.id] + "   •   Enter to shoot",
-    168,
-    first ? paper : mint
-  );
+  if (first && a.timer >= 5 && a.timer < 8) {
+    textAt("Mags", 11, 168, gold, 1);
+    textAt(script("pro.03.teach"), 53, 168, cream);
+  } else {
+    textAt(caption[a.id], 11, 168, cream, 1);
+    block(218, 166, 43, 12, mint);
+    textAt("Enter", 240, 169, ink, 1, "center");
+    textAt("Shoot", 288, 169, cream, 1, "center");
+  }
   hit(0, 0, 320, 180, shoot);
 }
 function corners(x, y, w, h) {
@@ -702,7 +790,16 @@ function photoGrid(w) {
     if (desk && idx === w.index) block(x - 2, y - 2, 70, 42, gold);
     if (a.missing) {
       sprite("snapshot_blank", x, y, 66, 31);
-      textAt(caption[a.id], x + 33, y + 12, lav, 0, "center");
+      const words = caption[a.id].split(" ");
+      const lines = [""];
+      for (const word of words) {
+        const next = (lines.at(-1) + " " + word).trim();
+        if (measure(next) > 60 && lines.at(-1)) lines.push(word);
+        else lines[lines.length - 1] = next;
+      }
+      lines.forEach((line, j) =>
+        textAt(line, x + 33, y + 12 - (lines.length - 1) * 5 + j * 10, "#d3cbea", 0, "center")
+      );
       return;
     }
     drawPrint(a, x, y, 66, desk ? 38 : 31);
@@ -717,7 +814,8 @@ function photoGrid(w) {
       ? (w.n === 2 ? "Skyline pair" : "3 clues") + "  •  " + w.selection.length + "/6"
       : "Pick three • " + w.selection.length + "/3"
     : "Developed • " + w.roll.length + " prints";
-  textAt(status, 311, 10, paper, 0, "right", true);
+  block(314 - measure(status), 6, measure(status) + 5, 12, ink);
+  textAt(status, 311, 9, paper, 0, "right");
   if (desk) {
     const pic = w.roll[w.index];
     const msg =
@@ -726,7 +824,8 @@ function photoGrid(w) {
         : pic
           ? caption[pic.id] + (anchors(w.n).includes(pic.id) ? " • Required" : " • Enter selects")
           : "";
-    textAt(msg, 9, 152, mint, 0, "left", true);
+    block(0, 148, 320, 14, ink);
+    textAt(msg, 9, 152, mint, measure(msg, 1) < 227 ? 1 : 0);
     if (w.selection.length >= 3) {
       tag("P • Cover", 282, 150, gold);
       hit(242, 150, 78, 30, finishDesk);
@@ -744,16 +843,36 @@ function photoGrid(w) {
 }
 function bigPrint(w) {
   const a = w.roll[w.index];
+  if (w.full) {
+    drawPrint(a, 0, 0, 320, 180, w.then);
+    if (a.id === "tannery_06") {
+      shade("#09051791");
+      siteNotice();
+    }
+    block(0, 164, 320, 16, ink);
+    textAt(caption[a.id], 9, 168, cream, 1);
+    textAt("← →  Browse    Z • Back", 310, 169, mint, 0, "right");
+    hit(0, 0, 320, 180, () => {
+      w.full = false;
+    });
+    return;
+  }
   grid();
   const picking = w.kind === "cover";
+  if (!picking && !w.pick) {
+    tag("Z • Enlarge", 35, 3, mint);
+    hit(0, 0, 72, 16, () => {
+      w.full = true;
+    });
+  }
   const x = 48,
     y = 19;
-  block(x + 3, y + 4, 224, 136, black);
+  block(x + 3, y + 4, 224, 138, black);
   block(x, y, 224, 136, paper);
-  drawPrint(a, x + 5, y + 5, 214, 120, w.then);
+  drawPrint(a, x + 5, y + 5, 214, 118, w.then);
   sprite("tape_pink", 66, 16);
   sprite("tape_mint", 224, 15);
-  textAt(caption[a.id], x + 8, 145, ink);
+
   const forecast = picking ? quoteIssue(p.issues.length, w.selection, a.id) : null;
   const info = forecast
     ? forecast.readers + "  +" + forecast.earnings + " M"
@@ -764,7 +883,11 @@ function bigPrint(w) {
         : p.issues.some((issue) => issue.page.includes(a.id))
           ? "In print"
           : "Archive";
-  textAt(info, x + 215, 145, ink, 0, "right");
+  // A clean paper margin for the caption and photo credit.
+  block(x, 142, 224, 15, paper);
+  const weight = measure(caption[a.id], 1) + measure(info) < 198 ? 1 : 0;
+  textAt(caption[a.id], x + 7, 146, ink, weight);
+  textAt(info, x + 217, 146, "#6b2746", 0, "right");
   tag(
     (picking
       ? "Cover • " + (p.marks + forecast.earnings) + "/120 Marks"
@@ -844,29 +967,47 @@ function lensScreen(w) {
 // The thumbnails are read at 1x. Draw the type on whole pixels so the
 // byline and advert remain legible when the player compares the two proofs.
 function smallCover(issue, x, y, w) {
+  // Print the spine, title and caption directly at the final size, even for
+  // the copy Ma holds up. Only the photograph is resampled.
   const h = r((w * 200) / 144),
     cx = x + (w >> 1),
-    c = issue.n ? mint : pink;
+    compact = w < 100;
+  const c = issue.n ? mint : pink,
+    head = compact ? 45 : 51,
+    bottom = compact ? 34 : 38;
   block(x + 2, y + 3, w, h, black);
   block(x, y, w, h, paper);
-  block(x + 3, y + 3, w - 6, 13, ink);
-  textAt("MARROWGATE", x + 6, y + 6, c);
+  block(x + 3, y + 3, w - 6, 12, ink);
+  textAt(compact ? "CQ" : "MARROWGATE", x + 6, y + 6, c);
   textAt("NO. 0" + issue.n, x + w - 6, y + 6, cream, 0, "right");
-  cutout("CROWBAR", cx, y + 20, 18, true);
-  textAt("Q U A R T E R L Y", cx, y + 41, ink, 0, "center");
+  cutout("CROWBAR", cx, y + 18, compact ? 15 : 18, true);
+  textAt(compact ? "QUARTERLY" : "Q U A R T E R L Y", cx, y + head - 10, ink, 0, "center");
   const a = photo(issue.cover);
-  block(x + 3, y + 51, w - 6, h - 89, ink);
-  drawPrint(a, x + 5, y + 53, w - 10, h - 93);
-  sprite("tape_mint", x + 6, y + 47, 16, 6);
-  sprite("tape_pink", x + w - 22, y + h - 42, 16, 6);
-  textAt(caption[a.id].toUpperCase(), cx, y + h - 35, ink, 0, "center");
-  block(x + 3, y + h - 25, w - 6, 22, issue.ad ? "#892844" : ink);
+  block(x + 3, y + head, w - 6, h - bottom - head, ink);
+  drawPrint(a, x + 5, y + head + 2, w - 10, h - bottom - head - 4);
+  const captionText = caption[a.id];
+  textAt(
+    captionText,
+    cx,
+    y + h - bottom + 3,
+    ink,
+    measure(captionText, 1) <= w - 8 ? 1 : 0,
+    "center"
+  );
+  block(x + 3, y + h - 23, w - 6, 20, issue.ad ? "#892844" : ink);
   const topic = ["GILDED PERCH", "TUESDAY", "ASHCOMBE"][issue.n];
-  textAt(issue.ad ? "BELL'S STUDIO" : topic, cx, y + h - 23, issue.ad ? cream : c, 0, "center");
-  textAt(issue.ad ? "Weddings • 414-206" : "By Bo Crowman", cx, y + h - 13, paper, 0, "center");
+  textAt(issue.ad ? "BELL'S STUDIO" : topic, cx, y + h - 21, issue.ad ? cream : c, 0, "center");
+  textAt(
+    issue.ad ? (compact ? "414-206" : "Weddings • 414-206") : "By Bo Crowman",
+    cx,
+    y + h - 12,
+    paper,
+    0,
+    "center"
+  );
 }
 function printedCover(issue, x, y, width) {
-  if (width === 107 || width === 112) return smallCover(issue, x, y, width);
+  if (width >= 84 && width < 144) return smallCover(issue, x, y, width);
   g.save();
   g.translate(x, y);
   g.scale(width / 144, width / 144);
@@ -941,7 +1082,7 @@ function spreadScreen(w) {
         y = n > 3 ? 11 + Math.floor(i / 3) * 73 : 44;
       sprite("snapshot", x, y, 91, 70);
       drawPrint(photo(id), x + 5, y + 5, 78, 44);
-      textAt(caption[id], x + 44, y + 53, ink, 0, "center");
+      textAt(caption[id], x + 44, y + 54, ink, measure(caption[id], 1) <= 81 ? 1 : 0, "center");
       sprite(i % 2 ? "tape_pink" : "tape_yellow", x + 35, y - 3);
     });
   } else {
@@ -1004,7 +1145,7 @@ function downloadIssue() {
         y = 300 + Math.floor(i / 3) * 49;
       block(x, y, 88, 47, paper);
       drawPrint(photo(id), x + 2, y + 2, 84, 34);
-      textAt(caption[id], x + 44, y + 38, ink, 0, "center");
+      textAt(caption[id], x + 44, y + 38, ink, measure(caption[id], 1) <= 82 ? 1 : 0, "center");
     });
     if (issue.page.length <= 3) {
       cutout("ROOKERY ROW", 144, 358, 16, true);
@@ -1058,24 +1199,13 @@ function render() {
     case "pause":
       return optionScreen();
     case "chapter":
-      if (street()) {
-        sprite(
-          p.day === 3 ? "street_sunday_empty" : "street_thursday_empty",
-          -r(100 + Math.sin(t * 0.1) * 82),
-          -16
-        );
-        part("train_7_el_with_train", r(330 - ((t * 140) % 1070)), -16, 0, 0, 704, 57);
-        drizzle(74);
-        shade("#10092288");
-      } else block(0, 0, 320, 180, black);
-      if (w.title) cutout(w.title, 160, 52, 26, true);
-      center(w.line, 91, cream);
-      center(w.sub, 106, gold);
-      center("Enter  ▸", 153, mint);
-      break;
+      return dayCard(w);
     case "still": {
       const im = images[w.pic];
-      if (im.width < 300) {
+      if (w.pic === "site_dates") {
+        grid(320, 180, true);
+        siteNotice();
+      } else if (im.width < 300) {
         grid(320, 180, true);
         sprite(w.pic, 160 - im.width / 2, 75 - im.height / 2);
         sprite("tape_yellow", 146, 72 - im.height / 2);
@@ -1135,27 +1265,104 @@ function render() {
   hit(0, 0, 320, 180, back);
 }
 
+// Rookery Row is one straight pavement. Show the shops as landmarks
+// even on days when Bo doesn't have business there.
+function streetKey(X, Y) {
+  const baseline = Y(15);
+  const blocks = [
+    ["pell", "Pell", 28, 1],
+    ["ma", "Ma's", 25, 0],
+    ["home", "Nest", 16, 1],
+    ["pip", "Lint Trap", 31, 0],
+    ["pawn", "Pawn", 23, 1],
+    ["union", "Union", 16, 0],
+    ["stall", "Stall", 13, 1]
+  ];
+  for (const [i, [id, name, w, high]] of blocks.entries()) {
+    const at = place(id),
+      cx = X(at.x + 0.5),
+      x = cx - Math.floor(w / 2),
+      roof = baseline - 22 - ((i * 13) % 15);
+    const target = at.x === focus?.x && at.y === focus?.y;
+    const color = target ? gold : high ? cream : mint;
+    block(x, roof, w, baseline - roof, "#423659");
+    block(x, roof, w, 2, "#786996");
+    block(x + 2, roof - 3, 4, 3, "#56486d");
+    for (let win = x + 2; win < x + w - 4; win += 6) {
+      block(win, roof + 5, 3, 5, (i + win) % 4 === 0 ? "#c8a164" : "#211b32");
+    }
+    block(x + 1, baseline - 11, w - 2, 2, target ? gold : "#8c7da2");
+    block(cx - 2, baseline - 8, 5, 8, ink);
+    const y = high ? 33 : 49;
+    block(cx, y + 9, 1, roof - y - 10, "#9383ad");
+    block(cx - 1, roof - 2, 3, 2, color);
+    const shift = { pawn: -6, union: -2, stall: 6 }[id] || 0;
+    textAt(name, cx + shift, y, color, 1, "center");
+  }
+}
 function mapScreen() {
   grid(320, 180, true);
-  center(rooms[m.id], 6, gold, 1);
+  // Draw each boundary once at a whole pixel. No overlapping fractional tiles.
   const [cols, rows] = m.size_tiles,
-    k = Math.min(6, 285 / cols, 117 / rows),
-    x = 160 - (cols * k) / 2,
-    y = 78 - (rows * k) / 2;
-  const dot = (o, c, size) => {
-    const w = Math.max(2, r(size * k));
-    block(x + (o.x + 0.5) * k - w / 2, y + (o.y + 0.5) * k - w / 2, w, w, c);
-  };
+    k = Math.min(7, 294 / cols, 105 / rows);
+  const left = r(160 - (cols * k) / 2),
+    top = r(77 - (rows * k) / 2);
+  const X = (i) => left + r(i * k),
+    Y = (j) => top + r(j * k);
+  block(0, 0, 320, 20, ink);
+  block(9, 6, 3, 8, gold);
+  textAt(rooms[m.id], 17, 6, cream, 1);
+  textAt(["Thursday", "Friday", "Saturday", "Sunday"][p.day], 310, 6, mint, 1, "right");
+  block(left - 3, top - 3, r(cols * k) + 6, r(rows * k) + 6, black);
+  edge(left - 3, top - 3, r(cols * k) + 6, r(rows * k) + 6, "#716683");
+  block(left, top, r(cols * k), r(rows * k), "#251d38");
   for (let j = 0; j < rows; j++)
-    for (let i = 0; i < cols; i++)
-      block(x + i * k, y + j * k, Math.ceil(k), Math.ceil(k), free(i, j) ? "#524262" : "#20162d");
-  for (const q of route) dot(q, gold, 0.35);
-  for (const q of interactive()) if (["exit", "story", "npc"].includes(q.kind)) dot(q, mint, 0.8);
-  for (const q of scenes()) if (!seen(q.id)) dot(q, gold, 0.75);
-  for (const q of guards) if (!q.dismissed) dot(q, red, 1.1);
-  dot(p, black, 1.8);
-  dot(p, cream, 1.1);
-  center("White • Bo     Gold • Photos     Green • Places", 145, mint);
-  footer("Enter • Field journal", back);
-  hit(0, 0, 320, 162, back);
+    for (let i = 0; i < cols; i++) {
+      if (!free(i, j)) continue;
+      block(X(i), Y(j), X(i + 1) - X(i), Y(j + 1) - Y(j), "#65587d");
+      if (!j || !free(i, j - 1)) block(X(i), Y(j), X(i + 1) - X(i), 1, "#8e80a5");
+    }
+  if (street()) streetKey(X, Y);
+  function mark(kind, x, y) {
+    if (kind === "Route") return block(x - 1, y - 1, 2, 2, gold);
+    block(x - 3, y - 3, 7, 7, black);
+    switch (kind) {
+      case "Bo":
+        block(x - 1, y - 2, 3, 5, cream);
+        block(x - 2, y - 1, 5, 3, cream);
+        break;
+      case "Place":
+        block(x - 2, y - 2, 5, 5, mint);
+        break;
+      case "Photo":
+        edge(x - 2, y - 2, 5, 5, gold);
+        break;
+      case "Guard":
+        for (let i = 0; i < 3; i++) block(x - i, y + i * 2 - 2, 1 + 2 * i, i === 2 ? 1 : 2, red);
+        break;
+    }
+  }
+  const pin = (o, kind) => mark(kind, X(o.x + 0.5), Y(o.y + 0.5));
+  for (const q of route) pin(q, "Route");
+  for (const q of interactive()) if (["exit", "story", "npc"].includes(q.kind)) pin(q, "Place");
+  for (const q of scenes()) if (!seen(q.id)) pin(q, "Photo");
+  for (const q of guards) if (!q.dismissed) pin(q, "Guard");
+  pin(p, "Bo");
+  block(0, 136, 320, 44, ink);
+  block(0, 136, 320, 1, "#685b80");
+  const legend = ["Bo", "Route", "Place", "Photo", "Guard"];
+  let start = 21;
+  for (const item of legend) {
+    mark(item, start, 145);
+    textAt(item, start + 7, 142, cream, 1);
+    start += item === "Bo" ? 47 : 61;
+  }
+  block(9, 154, 302, 1, "#453853");
+  if (focus?.text) {
+    const objective = focus.text.replace(/ →$/, "");
+    const bold = measure(objective, 1) <= 228 && !/[←→↑↓]/.test(objective);
+    textAt(objective, 10, 163, gold, bold ? 1 : 0);
+  }
+  textAt("Enter • Back", 310, 163, cream, 0, "right");
+  hit(0, 0, 320, 180, back);
 }

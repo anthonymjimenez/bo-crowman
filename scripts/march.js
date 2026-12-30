@@ -148,9 +148,9 @@ function drawMemory(w) {
   }
   if (shot !== "proof") {
     const title = script(w.heading);
-    block(9, 8, measure(title) + 14, 13, ink);
+    block(9, 8, measure(title, 1) + 14, 14, ink);
     block(10, 9, 2, 11, gold);
-    textAt(title, 17, 11, paper);
+    textAt(title, 17, 12, paper, 1);
   }
   if (w.who === "cue" && !w.options) {
     footer("Enter   •   " + w.line, back);
@@ -307,23 +307,32 @@ function countyDesk(shot, id, e) {
   glow(190, 53, 150, "#ffbf6b", 0.36);
   g.save();
   g.translate(162, 79);
-  g.rotate(ticket ? -0.062 : 0.045);
   block(-109, -52, 225, 118, "#1c1325");
   block(-112, -55, 225, 118, ticket ? paper : "#ccc6ae");
   stipple(-112, -55, 225, 118, 1500, ["#60253a13", "#61583a19"]);
   textAt(ticket ? "PAWN & LOAN" : "COUNTY    /    INTAKE", 0, -46, ink, 1, "center");
   block(-105, -31, 210, 2, ink);
   const labels = ticket
-    ? ["ONE CAMERA    /    BLACK", "40 MARKS             PAID", "Ticket  41-987   •   Keep dry"]
+    ? [
+        ["ONE CAMERA", "BLACK"],
+        ["40 MARKS", "PAID"],
+        ["Ticket  41-987", "Keep dry"]
+      ]
     : [
-        "01   MAGS                         RELEASED",
-        "02   BO CROWMAN       HELD",
-        "EFFECTS   /   1 CAMERA"
+        ["01   MAGS", "RELEASED"],
+        ["02   BO CROWMAN", "HELD"],
+        ["EFFECTS", "1 CAMERA"]
       ];
-  labels.forEach((s, i) => textAt(s, -96, -20 + 18 * i, ink));
-  g.rotate(-0.11);
-  edge(29, 11, 68, 27, "#bc4044");
-  textAt(ticket ? "PAID" : "FILED", 62, 19, "#ab3237", 1, "center");
+  labels.forEach(([key, value], i) => {
+    const top = -22 + i * 16;
+    textAt(key, -97, top, ink);
+    textAt(value, 93, top, ink, 0, "right");
+    block(-98, top + 10, 192, 1, "#9e8169");
+  });
+  const stamp = "#962942";
+  edge(26, 25, 68, 21, stamp);
+  edge(28, 27, 64, 17, stamp);
+  textAt(ticket ? "PAID" : "FILED", 60, 32, stamp, 1, "center");
   g.restore();
 }
 function doorLight(shot, id, e) {

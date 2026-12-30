@@ -335,7 +335,7 @@ function drawBackIssues() {
     const x = 25 + 141 * i;
     g.save();
     g.translate(x + 63, 77);
-    g.rotate(i ? 0.045 : -0.045);
+    g.translate(0, i ? 3 : -1);
     g.translate(-63, -69);
     block(3, 3, 126, 134, black);
     block(0, 0, 126, 134, i ? cream : paper);
@@ -385,7 +385,6 @@ function drawBellCard(front) {
   shade("#150e2b66");
   g.save();
   g.translate(161, 76);
-  g.rotate(-0.054);
   block(-105, -49, 218, 110, "#0a0719");
   block(-109, -53, 218, 110, "#ffdfb0");
   edge(-105, -49, 210, 102, "#9b3545");

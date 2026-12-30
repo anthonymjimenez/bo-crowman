@@ -204,6 +204,30 @@ function drawHillCard() {
   textAt("HILL ROAD  •  SAT", 15, 39, gold);
   footer("Enter • Go in", back);
 }
+// The desk and lens show the slip in context. Reading it opens a typeset copy.
+function siteNotice() {
+  const x = 48,
+    y = 20;
+  block(x + 3, y + 4, 224, 114, black);
+  block(x, y, 224, 114, "#e0edf5");
+  block(x, y, 224, 24, "#95233d");
+  textAt("STERLING-HOLT", x + 10, y + 10, cream, 1);
+  textAt("SITE DATES", x + 214, y + 10, cream, 1, "right");
+  sprite("tape_yellow", 145, y - 5);
+  block(x + 97, y + 24, 1, 90, "#b6b2c7");
+  const jobs = ["Gilded Perch", "Halvorsen's", "Hill Road", "Rookery Row"];
+  const start = ["Fri  6 am", "Tue, before light", "Sun, before light", "—"];
+  jobs.forEach((job, i) => {
+    const row = y + 32 + i * 22;
+    if (i) block(x + 4, row - 8, 216, 1, "#abb9d3");
+    textAt(job, x + 10, row, ink, 1);
+    textAt(start[i], x + 105, row, ink);
+    if (!i) {
+      block(x + 103, row + 3, 46, 1, "#bf2442");
+      textAt("3 AM", x + 175, row, "#a62139", 1);
+    }
+  });
+}
 function drawThought(w) {
   if (w.id === "think.mastrap") port("ma", 12, 88, 4);
   if (["ash.think1", "ash.think2"].includes(w.id)) sprite("ashcombe_01", 0, 0);
@@ -219,7 +243,7 @@ function drawThought(w) {
   if (w.id === "ash.bed") sprite("ashcombe_07", 0, 0);
   if (w.id === "seed.dates") {
     grid();
-    sprite("site_dates", 85, 26);
+    siteNotice();
   }
   const y = measure(w.line) > 289 ? 146 : 157;
   block(0, y, 320, 180 - y, "#0c091ef5");
@@ -256,7 +280,7 @@ function storyMoment(scene, e) {
     const k = clamp(e / 1.4, 0, 1);
     g.save();
     g.translate(159, 85);
-    g.rotate(-0.09 * (1 - k));
+    g.translate(r((k - 1) * 6), r((1 - k) * 5));
     printedCover(issue, -42, -59, 84);
     g.restore();
     sprite("tape_yellow", 141, 21);
@@ -266,7 +290,7 @@ function storyMoment(scene, e) {
     const a = photo(issue.page[1 + Number(e > 1.2)]);
     block(133, 22, 142, 129, paper);
     drawPrint(a, 141, 40, 125, 72);
-    textAt(caption[a.id], 205, 126, ink, 0, "center");
+    textAt(caption[a.id], 205, 126, ink, 1, "center");
     steam(289, 118, "#ffead5");
   }
 }

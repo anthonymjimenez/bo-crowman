@@ -67,6 +67,14 @@ function press(k) {
       ["arrowup", "arrowdown", "arrowleft", "arrowright", "a", "s", "w", "d"].includes(k)
     )
       return;
+    if (
+      menu.kind === "album" &&
+      !menu.pick &&
+      (k === "z" || (menu.full && ["escape", "enter", "e", " "].includes(k)))
+    ) {
+      menu.full = !menu.full;
+      return;
+    }
     if (k === "p" && menu.kind === "album" && !menu.pick && menu.roll[menu.index]?.private)
       return downloadPortrait();
     if (k === "t" && menu.kind === "album" && menu.roll[menu.index].then) {
@@ -234,7 +242,10 @@ function bind() {
 }
 function resize() {
   const k = Math.min(innerWidth / W, innerHeight / H);
-  const scale = k < 2 ? k : Math.floor(k);
+  // Keep an artwork pixel on whole physical pixels, including on Retina
+  // displays and at browser zoom levels with a fractional device scale.
+  const density = window.devicePixelRatio || 1;
+  const scale = k * density < 2 ? k : Math.floor(k * density + 1e-7) / density;
   canvas.style.width = W * scale + "px";
   canvas.style.height = H * scale + "px";
 }

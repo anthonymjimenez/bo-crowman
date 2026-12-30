@@ -5,7 +5,7 @@ import csv
 import base64
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERSION = "0.5.2"
+VERSION = "0.5.3"
 root = Path(__file__).resolve().parent
 art = root / "art"
 def uri(path, mime="image/png"):

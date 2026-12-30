@@ -33,6 +33,7 @@ function playtest(snap = () => {}) {
     for (let i = 0; i < 96 && menu; i++) {
       render();
       const kind = menu.kind;
+      if (kind === "chapter" && menu.title) capture("day-" + menu.title);
       if (
         [
           "think.pawn",
@@ -276,6 +277,16 @@ function playtest(snap = () => {}) {
     else visit("desk");
     check(menu.kind === "desk", "Desk");
     capture("desk" + n);
+    if (n === 1) {
+      const desk = menu;
+      album();
+      menu.index = menu.roll.findIndex((a) => a.id === "tannery_06");
+      press("z");
+      capture("fullDates");
+      press("z");
+      check(menu.roll[menu.index].id === "tannery_06" && !menu.full, "Lost the dates");
+      menu = desk;
+    }
     if (!n) {
       activate(0);
       activate(1);
@@ -347,6 +358,9 @@ function playtest(snap = () => {}) {
   capture("intro");
   skip();
   capture("row");
+  mapScreen();
+  snap("mapRow");
+  render();
   press("v");
   check(cleanView, "Clean view");
   capture("street");
@@ -480,6 +494,11 @@ function playtest(snap = () => {}) {
   album();
   check(menu.roll[0].id === firstFrame && menu.roll[1].id === "hotel_07", "Photo pairing");
   capture("keepsake");
+  press("z");
+  check(menu.full, "Album did not enlarge");
+  capture("largePrint");
+  press("escape");
+  check(menu.kind === "album" && !menu.full, "Lost the album after enlarging");
   back();
   pass("n.door", "rookery_row");
   visit("ma");
@@ -835,6 +854,7 @@ function playtest(snap = () => {}) {
     enter(id, q?.x || 8, q?.y || 8, true);
     render();
     mapScreen();
+    snap("map-" + id);
   }
   p = structuredClone(final);
   p.preview = true;

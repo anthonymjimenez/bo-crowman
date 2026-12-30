@@ -2,9 +2,9 @@
 
 # Bo Crowman
 
-**Chapter One · The Whole City · v0.5.2**
+**Chapter One · The Whole City · v0.5.3**
 
-**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.2](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.2) · [Finish an older save](#sound-and-saves)
+**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.3](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.3) · [Finish an older save](#sound-and-saves)
 
 Bo has twelve Marks. He needs a hundred and twenty by Sunday. Mags has a camera, the Gilded Perch comes down at dawn, and somebody at Ma's might pay to see a picture of the ballroom one last time.
 
@@ -28,7 +28,7 @@ Explore 20 maps on foot. Follow the last shift at the Perch, choose a way into t
 
 ## Start here
 
-Play online or download [Bo-Crowman-v0.5.2.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.2/Bo-Crowman-v0.5.2.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
+Play online or download [Bo-Crowman-v0.5.3.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.3/Bo-Crowman-v0.5.3.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
 
 **First look • Ballroom** puts you beside Mags without affecting a save. Press **P** and give the room a few seconds. Try taking a picture before she walks in, mid-step, or after she stops.
 
@@ -50,6 +50,7 @@ Play online or download [Bo-Crowman-v0.5.2.html](https://github.com/anthonymjime
 | Align two pictures, steady them, confirm | Arrows, T, Enter |
 | Inspect a print with the lens | Arrows or pointer, then Enter |
 | Open the journal, map and prints | Tab |
+| Enlarge a print or read the site schedule in the album | Z or click Enlarge |
 | Save the Thursday portrait from the album | P |
 | Pause, save, go back | Esc |
 | Open the record player and Chapter records from the title | M |
