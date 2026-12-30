@@ -355,8 +355,9 @@ function option(x, y, w, h, i, isPaper = false) {
 function menuTitle() {
   sprite("social_320x180", 0, 0);
   drizzle(72);
-  block(28, 56, 127, 13, ink);
-  textAt("THE WHOLE CITY", 91, 59, gold, 1, "center");
+  const subtitle = "Crowman Tries to Cut It";
+  block(28, 54, measure(subtitle, 1) + 14, 14, ink);
+  textAt(subtitle, 35, 58, gold, 1);
   textAt("v@@VERSION@@", 312, 167, paper, 0, "right", true);
   drawRecordPlayer(158, 156);
   block(194, 164, 11, 11, gold);
@@ -459,21 +460,12 @@ function talkScreen() {
     y = (choice ? 92 : 132) + (prefs.flashSafe ? 0 : r(Math.max(0, 3 - elapsedScene() * 24)));
   if (w.id?.startsWith("pawn.")) shopGlass(w.id);
   const name = names[w.who] || w.who;
-  const art =
-    w.id?.startsWith("rd.pip") && w.who === "pip"
-      ? "pip_under_machine"
-      : w.who === "surveyor"
-        ? "contractor"
-        : images["portrait_" + w.who]
-          ? w.who
-          : "bo";
+  const art = w.who === "surveyor" ? "contractor" : images["portrait_" + w.who] ? w.who : "bo";
   const blink = (elapsedScene() + 0.83) % 3.1;
   const frame =
     !prefs.flashSafe && ["bo", "mags"].includes(art) && !w.pose && blink < 0.11
       ? 3
-      : art === "pip_under_machine"
-        ? 0
-        : Math.min(4, w.pose);
+      : Math.min(4, w.pose);
   port(art, 10, y - 4 - (choice ? 4 : 0), frame);
   sprite(choice ? "sheet_choice" : "sheet_talk", 63, y);
   block(67, y - 6, measure(name, 1) + 12, 11, ink);

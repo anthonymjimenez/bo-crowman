@@ -271,7 +271,6 @@ const places = {
   stall: [38, 15, "Umbrella stall"],
   pell: [3, 15, "Mrs Pell"],
   pip: [21, 15, "Lint Trap"],
-  gap: [27, 15, "Side window"],
   ma: [10, 15, "Ma's Tea"],
   west: [0, 15, "Gilded Perch"],
   home: [14, 15, "The Nest"],

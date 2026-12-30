@@ -139,12 +139,6 @@ function prepareChapterArt() {
     sprite("site_dates", 212, 119, 42, 22);
     chalkFoot(296, 113, paper);
   });
-  images.closedFour = painted(150, 68, () => {
-    block(0, 0, 150, 68, paper);
-    edge(3, 3, 144, 62, "#813342");
-    textAt("CLOSED", 75, 15, "#a7274f", 1, "center");
-    textAt("MACHINE 4", 75, 39, ink, 1, "center");
-  });
   for (const id of ["pawnOpen", "pawnClosed"])
     plate(id, () => {
       const open = id === "pawnOpen";

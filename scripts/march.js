@@ -40,14 +40,12 @@ function memoryScene(index = 0, replay = false, selection = 0) {
     ? "AMB_hotel_upstairs_wind_loop"
     : ["gate", "camera"].includes(shot)
       ? "AMB_hotel_ballroom_rain_loop"
-      : ["station", "cell"].includes(shot)
-        ? "SFX_bulb_buzz_loop"
-        : "AMB_nest_night_loop";
+      : "AMB_nest_night_loop";
   const cues = {
     "mem.hear": "Photo",
     "mem.roll": "camera_open",
     "mem.stay": "key_312",
-    "mem.both": "floor_creak",
+    "mem.both": "bo_step_stone",
     "mem.desk": "UI_stamp",
     "mem.free": "key_312",
     "mem.ma": "paper",

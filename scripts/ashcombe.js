@@ -134,7 +134,7 @@ function officeLens() {
     still("site_dates", script("lup.4"), () =>
       say("seed.dates", () => {
         p.flags.shift = true;
-        fx("shift_bell");
+        fx("paper");
         done("tannery");
         say("out.way");
       })

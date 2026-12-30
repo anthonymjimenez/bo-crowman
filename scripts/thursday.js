@@ -693,10 +693,7 @@ function performMags(x, y) {
   const scene = moment(),
     e = elapsedScene(),
     d = dir(p.x * 16 + 8 - x, p.y * 16 + 14 - y);
-  const holds =
-    !flag("camera") ||
-    (menu?.kind === "talk" && menu.beforeGift) ||
-    (scene === "handoff" && e < 0.62);
+  const holds = !flag("camera") || menu?.beforeGift || (scene === "handoff" && e < 0.62);
   if (scene === "goodbye") {
     actor("mags_walk", x, y, point(-1, 0), 7);
     return;

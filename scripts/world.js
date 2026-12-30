@@ -306,9 +306,8 @@ function update(dt) {
     updateAim(dt);
     return;
   }
-  const trainBefore = trainPassing();
+  // The crossing still masks footsteps. Only the six-ten at Ma’s is heard.
   p.train = (p.train + dt) % 52;
-  if (m.spot !== "ashcombe" && !trainBefore && trainPassing()) fx("train_pass");
   tick += dt;
   p.played += dt;
   advanceBo(dt);

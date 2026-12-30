@@ -1,6 +1,6 @@
 // Some conversations are carried by the things Bo can hear or do.
 // The words the train takes from Ma are never printed, even with sound off.
-async function trainSound(distance = "street") {
+async function trainSound(distance) {
   const local = distance === "window";
   const token = {};
   sound.trainToken = token;
@@ -11,12 +11,10 @@ async function trainSound(distance = "street") {
     sound.train = null;
   }
   const train = await playClip(
-    "train_pass",
-    prefs.effects * (local ? 0.009 : distance === "far" ? 0.002 : 0.0034),
+    "six_ten",
+    prefs.effects * (local ? 0.0055 : 0.0018),
     false,
-    local
-      ? { from: 4.6, length: 4.8, in: 0.22, out: 1.55 }
-      : { from: 2.2, length: distance === "far" ? 3.5 : 8, in: 0.85, out: 1.65 }
+    local ? { length: 4.8, in: 0.32, out: 1.15 } : { from: 0.5, length: 3.5, in: 0.8, out: 1.25 }
   );
   if (sound.trainToken !== token) train?.src.stop();
   else sound.train = train;
@@ -24,7 +22,7 @@ async function trainSound(distance = "street") {
 function sixTen(next) {
   p.train = 44;
   trainSound("window");
-  playClip("cups_rattle", prefs.effects * 0.0028, false, { delay: 0.22, length: 2.42, out: 0.42 });
+  playClip("cups_rattle", prefs.effects * 0.0012, false, { delay: 0.22, length: 2.42, out: 0.42 });
   const finish = (i) => {
     p.trainChoice = i;
     p.choices.push(i ? "train.hand" : "train.cup");

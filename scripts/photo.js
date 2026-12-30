@@ -186,7 +186,7 @@ function moveAim(dx, dy) {
   if (a.match && Math.abs(a.dx) <= snap && Math.abs(a.dy) <= snap) {
     a.dx = a.dy = 0;
     a.locked = true;
-    fx("then_lock");
+    fx("pin_print");
     keys.clear();
   }
 }
@@ -196,9 +196,8 @@ function updateAim(dt) {
   a.timer += dt;
   if (!a.match && a.id === "hotel_01") {
     if (old < 3 && a.timer >= 3) fx("thunder");
-    if (old < 5 && a.timer >= 5) fx("UI_camera_chip");
+    if (old < 5 && a.timer >= 5) fx("tick");
     if (old < 8 && a.timer >= 8) {
-      fx("UI_camera_someone");
       voice("mags");
     }
   }

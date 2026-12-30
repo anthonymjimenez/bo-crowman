@@ -2,9 +2,9 @@
 
 # Bo Crowman
 
-**Chapter One · The Whole City · v0.5.1**
+**Chapter One · The Whole City · v0.5.2**
 
-**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.1](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.1) · [Finish an older save](#sound-and-saves)
+**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.2](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.2) · [Finish an older save](#sound-and-saves)
 
 Bo has twelve Marks. He needs a hundred and twenty by Sunday. Mags has a camera, the Gilded Perch comes down at dawn, and somebody at Ma's might pay to see a picture of the ballroom one last time.
 
@@ -28,7 +28,7 @@ Explore 20 maps on foot. Follow the last shift at the Perch, choose a way into t
 
 ## Start here
 
-Play online or download [Bo-Crowman-v0.5.1.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.1/Bo-Crowman-v0.5.1.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
+Play online or download [Bo-Crowman-v0.5.2.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.2/Bo-Crowman-v0.5.2.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
 
 **First look • Ballroom** puts you beside Mags without affecting a save. Press **P** and give the room a few seconds. Try taking a picture before she walks in, mid-step, or after she stops.
 
@@ -85,7 +85,7 @@ Press **M** on the title screen, choose a record and press **Enter** to hear a f
 
 Character voices use brief, soft sounds when the speaker changes. You can turn them off in Settings and still hear Bo and Mags click back and forth.
 
-The four supplied recordings are the full score. The two-click signal, the train and the room sounds have their own parts to play. Sneaking has no track, toggle click or footstep sound. Guards still respond to movement.
+The four supplied recordings are the full score. The six-ten rumbles past Ma’s window. Other trains still cover your steps when the countdown appears. Sneaking and guard alerts are silent. Watch the patrols and their sight lines.
 
 Esc saves in the current browser. This chapter uses a separate v0.5 save slot. To continue an older online save, open [v0.4.0 for Ashcombe](https://anthonymjimenez.github.io/bo-crowman/v0.4.0/), [v0.3.0 for Thursday and v0.2.0 saves](https://anthonymjimenez.github.io/bo-crowman/v0.3.0/) or [v0.1.2](https://anthonymjimenez.github.io/bo-crowman/v0.1.2/) in the same browser and profile. Online and offline copies have separate saves.
 

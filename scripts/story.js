@@ -18,7 +18,6 @@ function objective() {
         stall: spot("stall", "Three parcels • Umbrella stall →"),
         pell: spot("pell", "Two left • Mrs Pell, far west"),
         pip: spot("pip", "Last parcel • The Lint Trap"),
-        gap: spot("gap", "Look east of the laundry"),
         ma: spot("ma", "Tea at Ma's"),
         west: spot("west", "West • Gilded Perch")
       }[p.stage];
@@ -411,12 +410,7 @@ function streetAction(o) {
       if (p.day === 3)
         return booked() ? say("ash.sale") : message("Union Rooms • East of Pawn & Loan");
       if (p.day) return enter("lint_trap", 5, 10);
-      return still("closedFour", script("pip.sign"), () =>
-        say("rd.pip1 rd.pip2 rd.pip3", () => done("gap"))
-      );
-    case "gap":
-      fx("bo_squeeze");
-      return say("rd.pip4 rd.pip5", () => pay(3, "ma"));
+      return say("rd.pip1 rd.pip2", () => pay(3, "ma"));
     case "ma":
       if (p.day === 3 && !booked()) return message("Kit is waiting at the Union Rooms • East");
       if (p.day) return teaShop();
@@ -436,7 +430,7 @@ function streetAction(o) {
         chapter("Saturday", script("sat.1"), "Time for Issue One.", () => {});
       return;
     case "phone":
-      fx("phone_ringing");
+      fx("VOX_phone_clicks");
       return say("tel.mags1 tel.mags2");
     case "east":
       if (!flag("union")) return message("Take your first issue to the Union Rooms");
@@ -479,7 +473,7 @@ function bedroom(id) {
     });
   if (flag(id)) return open();
   p.flags[id] = true;
-  fx(id === "312" ? "key_312" : "floor_creak");
+  fx(id === "312" ? "key_312" : "bo_step_wood");
   say(id === "312" ? "rm.key" : id === "porter" ? "rm.hole" : "rm.ledge", open);
 }
 function storyCheck() {
@@ -515,10 +509,11 @@ function storyCheck() {
           signal("lobby", () => say("clk.3 clk.4"));
         })
       );
-    if (p.y < 15 && p.y > 11 && p.x < 32) once("hop", () => fx("floor_creak"));
   }
   if (m.id === "hotel.ballroom" && p.x < 9 && p.y < 16)
-    once("dog", () => say("pro.04.dog pro.04.how"));
+    once("dog", () =>
+      say("pro.04.dog pro.04.how", () => message("C • Sneak   Keep left of the desk"))
+    );
   if (m.id === "hotel.subbasement" && dist(p, marker(rota)) < 5 && !flag("mark"))
     return shiftBoard();
   if (m.id === "hotel.upper" && flag("demo")) {

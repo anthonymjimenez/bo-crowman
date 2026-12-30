@@ -1,18 +1,18 @@
 ﻿Scene,ID,Speaker,Line,Pose,Draft
 01  Umbrella stall,intro.tea,card,Three drops. Then I can get these boots off.,,The Whole City
-01  Umbrella stall,op.01.stall,stall,Crowman. My brother says you took a swing at a cop up at Ashcombe.,2,The Whole City
-01  Umbrella stall,op.01.c1,bo,♥  How's your brother's back?,,The Whole City
-01  Umbrella stall,op.01.r1,stall,"Awful. He's laying tiles again. Here, three Marks.",,The Whole City
-01  Umbrella stall,op.01.c2,bo,~  Did I win?,,The Whole City
-01  Umbrella stall,op.01.r2,stall,"He said you were a big fella. Three Marks, right?",1,The Whole City
+01  Umbrella stall,op.01.stall,stall,"Bo, can I ask you something? My brother says you hit a cop up at Ashcombe.",2,The Whole City
+01  Umbrella stall,op.01.c1,bo,♥  How's his back these days?,,The Whole City
+01  Umbrella stall,op.01.r1,stall,Still bad. He went back to laying tiles too soon.,,The Whole City
+01  Umbrella stall,op.01.c2,bo,~  Has he seen the size of me?,,The Whole City
+01  Umbrella stall,op.01.r2,stall,I told him that. He swears it was you.,,The Whole City
 01  Umbrella stall,op.01.c3,bo,"■  Sign for the parcel, please.",,The Whole City
 01  Umbrella stall,op.01.r3,stall,Fair enough. Three Marks.,2,The Whole City
 01  Umbrella stall,think.pawn,thought,That's my camera. Ma got forty for it last March.,,The Whole City
-02  Thursday picture,rd.m1,mags,I could hear your left boot from the station.,1,The Whole City
-02  Thursday picture,rd.m2,bo,It's taking on water.,,The Whole City
-02  Thursday picture,rd.m3,mags,Give us a look. How many more?,2,The Whole City
-02  Thursday picture,rd.m4,bo,Mrs Pell and a bag of electrical bits for Pip.,,The Whole City
-02  Thursday picture,rd.m5,mags,Good. I can hide from the office till half past.,,The Whole City
+02  Thursday picture,rd.m1,mags,There you are. Is that boot still leaking?,,The Whole City
+02  Thursday picture,rd.m2,bo,Only when I put my foot down.,,The Whole City
+02  Thursday picture,rd.m3,mags,How many more stops?,,The Whole City
+02  Thursday picture,rd.m4,bo,Seeds for Mrs Pell and a drive belt for Pip.,,The Whole City
+02  Thursday picture,rd.m5,mags,I'll walk with you. I've got a bit before I have to be back.,,The Whole City
 02  Thursday picture,rd.p1,mags,Stand under that awning a tick.,,The Whole City
 02  Thursday picture,rd.p2,bo,You've got one of me under here.,,The Whole City
 02  Thursday picture,rd.p3,mags,I need one for this Thursday.,,The Whole City
@@ -23,25 +23,21 @@
 02  Thursday picture,pose.after1,mags,"God, that's awful. I'm getting two of those.",2,The Whole City
 02  Thursday picture,pose.2,bo,Hide behind Mrs Pell's seeds.,,The Whole City
 02  Thursday picture,pose.after2,mags,Beautiful. The seeds are in focus.,1,The Whole City
-02  Thursday picture,seed.mags1,mags,Perch closes tonight. Remember how to get in?,,The Whole City
-02  Thursday picture,seed.bo1,bo,Depends. You still fit through the fence?,,The Whole City
+02  Thursday picture,seed.mags1,mags,Did you see the notice up at the Perch?,,The Whole City
+02  Thursday picture,seed.bo1,bo,Yeah. I went by on my round this morning.,,The Whole City
 03  Mrs Pell,rd.pell1,pell,"Round the back, Bo! If I pull this door any harder I'm taking the frame with me.",,The Whole City
-03  Mrs Pell,rd.pell2,pell,Leave the seeds by the sink. Please tell me those are peas.,,The Whole City
-03  Mrs Pell,rd.pell3,pell,"Two Marks. Here, have a biscuit before it goes soft.",,The Whole City
+03  Mrs Pell,rd.pell2,pell,"Oh, my peas! Put them by the sink for me, would you?",,The Whole City
+03  Mrs Pell,rd.pell3,pell,Here's your two Marks. Take a biscuit for the road.,,The Whole City
 03  Mrs Pell,half.offer,mags,Are we still doing halves?,,The Whole City
 03  Mrs Pell,half.big,bo,Give her the bigger half.,,The Whole City
 03  Mrs Pell,half.0,mags,That's about three quarters.,,The Whole City
 03  Mrs Pell,half.small,bo,Measure it against your thumb.,,The Whole City
 03  Mrs Pell,half.1,mags,Same thumb you use to measure a six by four?,1,The Whole City
 03  Mrs Pell,half.last,bo,You're bringing the next one.,,The Whole City
-04  Laundry window,pip.sign,sign,CLOSED. MACHINE 4.,,A 5
-04  Laundry window,rd.pip1,mags,Four again. He'll be up to the elbows.,,The Whole City
-04  Laundry window,rd.pip2,bo,He still leaving that side window open?,,The Whole City
-04  Laundry window,rd.pip3,mags,You're thinner than the last fellow I sent in.,,The Whole City
-04  Laundry window,rd.pip4,pip,"There's a door, Bo. Put the capacitors by my feet, would you?",,The Whole City
-04  Laundry window,rd.pip5,pip,Machine's eaten a sock. Take three Marks out the jar and try not to drip on the wiring.,,The Whole City
+04  The Lint Trap,rd.pip1,bo,"Here you go, Pip. Your drive belt.",,The Whole City
+04  The Lint Trap,rd.pip2,pip,"Thanks, Bo. Here's your three Marks.",,The Whole City
 05  Rent notice,op.02.tab,ma,"Hello, stranger. Eleven teas on your tab, Mags.",,The Whole City
-05  Rent notice,op.02.tab2,mags,I'm working my way up to a whole pot.,2,The Whole City
+05  Rent notice,op.02.tab2,mags,I know. Can I settle up on payday?,,The Whole City
 05  Rent notice,op.02.ma,ma,"Bo, the landlord left this. Same envelope as mine.",,The Whole City
 05  Rent notice,think.mastrap,thought,She keeps both rent books under the till. Mine for the Nest upstairs. Hers for the shop.,,The Whole City
 05  Rent notice,op.02.bo,bo,A hundred and twenty? I've got twelve. And that's after today.,4,The Whole City
@@ -70,39 +66,40 @@
 06  Mags has a plan,op.03.face,mags,A hundred and eight short. How much of that do you reckon you can make on your round?,2,The Whole City
 06  Mags has a plan,op.03.c1,bo,♥  Enough to cover your tea.,,The Whole City
 06  Mags has a plan,op.03.r1,mags,That much? I might have a bun.,,The Whole City
-06  Mags has a plan,op.03.c2,bo,~  Depends how quick I can swim.,,The Whole City
-06  Mags has a plan,op.03.r2,mags,We'll get you a pair of flippers on expenses.,,The Whole City
+06  Mags has a plan,op.03.c2,bo,~  Any chance you're buying?,,The Whole City
+06  Mags has a plan,op.03.r2,mags,"Tea, yes. The rent's a stretch.",,The Whole City
 06  Mags has a plan,op.03.c3,bo,■  I need a second job.,,The Whole City
 06  Mags has a plan,op.03.r3,mags,You've been drawing one on the back of my envelopes for two years.,,The Whole City
 06  Mags has a plan,op.03.plan,mags,That little paper of yours. Crowbar Quarterly. What if you actually put one out?,,The Whole City
-06  Mags has a plan,op.03.plan2,mags,That hotel you've been taking me round for years. They're knocking it down at dawn.,1,The Whole City
+06  Mags has a plan,op.03.plan2,mags,Start with the Perch. They've got the demolition crew coming at dawn.,1,The Whole City
 06  Mags has a plan,op.zine,bo,"I've got six weddings, two parades and a dog show in my book. You told me to show range.",,The Whole City
 06  Mags has a plan,op.round,mags,I know what I said. I'd trade the lot for the pictures you took on your lunch breaks.,,The Whole City
 06  Mags has a plan,pitch.risk,bo,Suppose I do a whole issue on the Perch. What's that going to pay?,,The Whole City
 06  Mags has a plan,pitch.money,mags,"Your film, if you shift thirty. Get the club behind you and we can talk about rent.",1,The Whole City
 06  Mags has a plan,op.03.go,bo,My good camera's hanging in a pawnshop.,,The Whole City
-06  Mags has a plan,op.03.go2,mags,Ten o'clock. Back gate. You can carry mine.,,The Whole City
-07  The Perch,op.risk,thought,First fence since March. My fingers are wet inside my gloves.,,The Whole City
-07  The Perch,op.04.w1,nightwatch,Evening. You two lost?,,The Whole City
-07  The Perch,op.04.m1,mags,Waiting for the number nine.,,The Whole City
-07  The Perch,op.04.w2,nightwatch,Nine hasn't run down here for years.,,The Whole City
-07  The Perch,op.04.m2,mags,That'd explain the wait.,2,The Whole City
-07  The Perch,op.04.w3,nightwatch,Other side of that fence costs you two hundred Marks. Each. Goodnight.,2,The Whole City
-07  The Perch,op.04.scout,mags,He's gone. Gap in the gate or up the pipe. I'll follow you.,,The Whole City
-07  The Perch,op.05.give,mags,Here. Put your wrist through first.,,The Whole City
+06  Mags has a plan,op.03.go2,mags,Use mine. I'll meet you by the back gate at ten.,,The Whole City
+07  The Perch,op.04.w1,nightwatch,Evening. Looking for somebody?,,The Whole City
+07  The Perch,op.04.bo,bo,We wanted one last look. Is it really coming down tomorrow?,,The Whole City
+07  The Perch,op.04.w2,nightwatch,"Six in the morning. Had my wedding reception in there, you know.",,The Whole City
+07  The Perch,op.04.m2,mags,In the ballroom? Under that big chandelier?,,The Whole City
+07  The Perch,op.04.w3,nightwatch,"That's the one. Stay this side of the gate, all right? Otherwise I've got to call it in.",,The Whole City
+07  The Perch,op.risk,thought,He's halfway down the block before I put my hands back in my pockets.,,The Whole City
+07  The Perch,op.04.scout,mags,Bo? We can walk home if you want.,,The Whole City
+07  The Perch,op.04.ready,bo,Give me a second. I want to get that chandelier.,,The Whole City
+07  The Perch,op.05.give,mags,Here. Get the strap round your wrist.,,The Whole City
 07  The Perch,think.handoff,thought,Her good one. Once I saw her eat a whole dinner with that strap round her wrist.,,The Whole City
-07  The Perch,op.05.give2,mags,Finder pulls left a hair. And Bo? It's fine if you're rusty.,,The Whole City
+07  The Perch,op.05.give2,mags,The finder pulls a little to the left. Take your time.,,The Whole City
 07  The Perch,hotel.prop.01,bo,By order of Sterling-Holt. Demolition at dawn.,,A 6
 07  The Perch,hotel.prop.02,bo,Every name on the rota crossed off but one.,,A 6
 07  The Perch,hotel.item.01,bo,Brass tag. Room 312.,,A 6
 07  The Perch,hotel.item.02,bo,They left this here on closing night.,,The Whole City
 07  The Perch,bell.key,bo,One key left on the hook. 312.,,A 6
-08  Two clicks,clk.1,mags,If I lose you in here…,,The Whole City
+08  Two clicks,clk.1,mags,"If we get split up, do you remember this?",,The Whole City
 08  Two clicks,clk.2,card,Mags clicks her beak twice.,,The Whole City
 08  Two clicks,clk.prompt,cue,Tap Enter twice to answer,,The Whole City
 08  Two clicks,clk.again,cue,Once more,,The Whole City
-08  Two clicks,clk.3,bo,I know. I taught you that.,,The Whole City
-08  Two clicks,clk.4,mags,I know. I'm the one who forgets.,,The Whole City
+08  Two clicks,clk.3,bo,You used to do that outside my window.,,The Whole City
+08  Two clicks,clk.4,mags,Your mum would've killed me if I'd rung the bell that late.,,The Whole City
 09  The ballroom,think.perch,thought,First time I got in here I was fifteen. Had a box camera and no film.,,The Whole City
 09  The ballroom,pro.03.rain,mags,Listen. Rain on the dance floor. Can you get that in a picture?,1,The Whole City
 09  The ballroom,pro.03.raise,mags,Take the whole room. I'll get out of your way.,,The Whole City
@@ -116,28 +113,28 @@
 09  The ballroom,then.3,mags,Look at the couple on the left. They didn't.,,The Whole City
 09  The ballroom,roll.1,mags,You've got five shots to play with. Three more in reserve.,,The Whole City
 09  The ballroom,roll.2,mags,Once we go downstairs that's it. What do you want to keep?,,The Whole City
-10  Waltz and window,dance.1,mags,Give me your wet hand.,,The Whole City
-10  Waltz and window,dance.2,bo,They're both wet.,,The Whole City
-10  Waltz and window,dance.3,mags,Excellent. I get to lead.,1,The Whole City
+10  Waltz and window,dance.1,mags,Come on. One turn before they tear it down.,,The Whole City
+10  Waltz and window,dance.2,bo,You'll get your feet wet.,,The Whole City
+10  Waltz and window,dance.3,mags,"Bo, I've been standing in a puddle for ten minutes.",1,The Whole City
 10  Waltz and window,roll.mags,mags,Take one of me before we go.,,A 6
 10  Waltz and window,mag.1,mags,"Take one of me by this window, would you?",,The Whole City
-10  Waltz and window,mag.2,bo,Hang on. You've got a bit of biscuit…,,The Whole City
-10  Waltz and window,mag.3,mags,Leave it. Evidence I've eaten.,2,The Whole City
+10  Waltz and window,mag.2,bo,Hold on. You've got a crumb there.,,The Whole City
+10  Waltz and window,mag.3,mags,Where? Here?,2,The Whole City
 10  Waltz and window,think.window,thought,Two lights in the yard. She's watching them in the glass.,,The Whole City
 10  Waltz and window,mag.4,mags,Put that one next to the one I took of you.,,The Whole City
 10  Waltz and window,print.one,bo,Ask to print her picture.,,The Whole City
 10  Waltz and window,print.ask,bo,Do you mind being in the first issue?,,The Whole City
-10  Waltz and window,print.ok,mags,"Save me a copy. If my editor asks, that's my sister.",,The Whole City
+10  Waltz and window,print.ok,mags,"All right. Let me see the print first, will you?",,The Whole City
 10  Waltz and window,print.two,bo,Keep this one between you.,,The Whole City
 10  Waltz and window,print.keep,bo,This one's for my wall.,,The Whole City
-10  Waltz and window,print.us,mags,Put Thursday next to it or you'll look like a crank.,,The Whole City
+10  Waltz and window,print.us,mags,Give me a copy. I've got a spot for it next to yours.,,The Whole City
 11  Five frames,roll.chan,mags,Someone went up a ladder and washed every one of those.,,The Whole City
 11  Five frames,shiny.01,bo,A teardrop of cut glass.,,A 6
 11  Five frames,hotel.prop.03,bo,A ticket stub. Last dance. Admission for two.,,A 6
 11  Five frames,roll.clock,bo,Twenty past. Same as it was when I was a kid.,,The Whole City
 11  Five frames,roll.desk,mags,Go on. Ring it.,,The Whole City
-11  Five frames,roll.desk2,bo,You'll have a poor sod out here with my bags.,,The Whole City
-11  Five frames,roll.desk3,mags,What bags? You've brought half a biscuit.,,The Whole City
+11  Five frames,roll.desk2,bo,I used to stand on my toes to reach that bell.,,The Whole City
+11  Five frames,roll.desk3,mags,I bet they loved you.,,The Whole City
 11  Five frames,roll.piano,mags,Hit the low one. I want to hear how bad it's got.,,The Whole City
 11  Five frames,roll.piano2,bo,That's a D. More or less.,,The Whole City
 11  Five frames,roll.piano3,mags,Less.,,The Whole City
@@ -160,30 +157,30 @@
 11  Five frames,roll.done,bo,That's my five gone.,,The Whole City
 11  Five frames,wan.6,bo,And if you were still running Side Door? What gets the cover?,,The Whole City
 11  Five frames,wan.7,mags,Ask me when you've got a print.,,The Whole City
-12  Chief,pro.04.dog,mags,"That's Chief. Still on nights, by the look of him.",,The Whole City
-12  Chief,pro.04.how,mags,C for quiet feet. Keep left. He's partial to a rice cake.,,The Whole City
+12  Chief,pro.04.dog,mags,That's Chief. I thought he'd retired.,,The Whole City
+12  Chief,pro.04.how,mags,Keep to the left if you don't want to wake him.,,The Whole City
 12  Chief,hotel.prop.04,bo,A radio on the races. A bowl with his name on it.,,A 6
-12  Chief,roll.chief,bo,"He's got the races on. Look, they even gave him a bowl with his name on it.",,The Whole City
-12  Chief,roll.chief2,mags,Ask him first. He remembers you.,,The Whole City
-12  Chief,roll.chief3,bo,He remembers me?,,The Whole City
-12  Chief,chief.side,sleepydog,"Well, now. You're the side door.",,Adaptation
-12  Chief,chief.bo,bo,You used to take your break at four. We came in then.,,Adaptation
-12  Chief,chief.mops,sleepydog,"On Saturdays? No break on Saturdays, sir. I'd prop it open and go and count the mops.",,The Whole City
-12  Chief,chief.coat,sleepydog,Your sleeves never came down to your wrists. I worried about the cold.,,The Whole City
-12  Chief,chief.ask,bo,Would you let me take a picture for the paper?,,The Whole City
-12  Chief,chief.bed,sleepydog,If you could keep the bed out of it. My daughter thinks I've got a place.,,The Whole City
-12  Chief,chief.portrait,bo,One of you?,,Adaptation
-12  Chief,chief.button,sleepydog,"Oh. Well, I'd have to do up the top button. It hasn't been done up since the wedding picture.",,Adaptation
+12  Chief,roll.chief,bo,He's still got that little radio.,,The Whole City
+12  Chief,roll.chief2,mags,He used to turn the races up so we could hear them in the hall.,,The Whole City
+12  Chief,roll.chief3,bo,You think he'd remember us?,,The Whole City
+12  Chief,chief.side,sleepydog,You two used to come in through the side door on Saturdays.,,The Whole City
+12  Chief,chief.bo,bo,You knew? We waited till you went on break.,,The Whole City
+12  Chief,chief.mops,sleepydog,I held that door open with a mop bucket. You never wondered why?,,The Whole City
+12  Chief,chief.coat,sleepydog,I'm glad to see you got a decent coat. Your wrists used to stick out a mile.,,The Whole City
+12  Chief,chief.ask,bo,I'm doing a little paper on the hotel. Could I take a picture?,,The Whole City
+12  Chief,chief.bed,sleepydog,"Keep the bed out of it, would you? My daughter thinks I've got a place.",,The Whole City
+12  Chief,chief.portrait,bo,How about one of you?,,The Whole City
+12  Chief,chief.button,sleepydog,Give me a hand with this top button. Last time I did it up was for my wedding.,,The Whole City
 12  Chief,chief.desk,bo,"Just the desk, then.",,Adaptation
 12  Chief,chief.deskok,sleepydog,"By all means, sir.",,Adaptation
 12  Chief,chief.no,bo,Put the camera away.,,Adaptation
 12  Chief,chief.away,sleepydog,"Sit down a minute, then. There's tea in the flask.",,Adaptation
-12  Chief,line.opp.hoteldog.opening.01,sleepydog,"Evening, sir. Checking in?",,A 6
-12  Chief,line.opp.hoteldog.hit_talk.01,sleepydog,"Very good, sir.",,A 6
-12  Chief,line.opp.hoteldog.bluff_fail.01,sleepydog,"You're not a guest, sir.",,A 6
+12  Chief,line.opp.hoteldog.opening.01,sleepydog,Who's there? Come where I can see you.,,The Whole City
+12  Chief,line.opp.hoteldog.hit_talk.01,sleepydog,Keep your voice down. There's a watchman outside.,,The Whole City
+12  Chief,line.opp.hoteldog.bluff_fail.01,sleepydog,Last guest checked out weeks ago.,,The Whole City
 12  Chief,line.opp.hoteldog.offer_accepted.01,sleepydog,"For me? …Thank you, sir.",,A 6
-12  Chief,line.opp.hoteldog.win.01,sleepydog,"Goodnight, sir.",,A 6
-12  Chief,line.opp.hoteldog.lose.01,sleepydog,"We're full tonight, sir.",,A 6
+12  Chief,line.opp.hoteldog.win.01,sleepydog,Wait a second. I know you.,,The Whole City
+12  Chief,line.opp.hoteldog.lose.01,sleepydog,You'd best go. I'll see you to the door.,,The Whole City
 13  Last shift,pro.07.cold,mags,Cold air. Follow the pipes.,,A 6
 13  Last shift,hotel.prop.05,bo,Night shift. Chief on duty till six.,,Adaptation
 13  Last shift,pro.07.see,mags,Hang on. Someone's been at this with a pencil.,,The Whole City
@@ -198,7 +195,7 @@
 13  Last shift,pro.07.mark,mags,Chalk's in your pocket. I'll mark the way out.,,The Whole City
 13  Last shift,pro.07.shoot,mags,Get his name and both times in the shot.,,The Whole City
 13  Last shift,hotel.prop.06,bo,Her mark. Three toes and a heel.,,A 6
-14  Engines,pro.08.engines,mags,"Engines. Go up the lift cables, now!",,The Whole City
+14  Engines,pro.08.engines,mags,"Bo, the whole floor's shaking. Get up the lift shaft!",,The Whole City
 14  Engines,pro.08.ask,mags,I'll take the laundry stairs.,,The Whole City
 14  Engines,pro.08.c1,bo,♥  Meet you on the roof?,,The Whole City
 14  Engines,pro.08.r1,mags,No. Get well clear of it.,,The Whole City
@@ -228,15 +225,15 @@
 18  Ma's on Friday,c1.03.hello,ma,You're letting the heat out. She's in your seat.,,The Whole City
 18  Ma's on Friday,c1.03.c1,bo,♥  I thought you were dead.,,The Whole City
 18  Ma's on Friday,c1.03.r1,mags,"Oh, Bo. Come here.",4,The Whole City
-18  Ma's on Friday,c1.03.c2,bo,~  You'll have to order something now.,,The Whole City
-18  Ma's on Friday,c1.03.r2,mags,I've had breakfast. It's going on your tab.,1,The Whole City
+18  Ma's on Friday,c1.03.c2,bo,~  You could've saved me some toast.,,The Whole City
+18  Ma's on Friday,c1.03.r2,mags,I did. It's under the plate. Here.,1,The Whole City
 18  Ma's on Friday,c1.03.c3,bo,■  Where's Chief?,,The Whole City
 18  Ma's on Friday,c1.03.r3,mags,On the step. Bit of a cough. Bossing everyone about.,,The Whole City
 18  Ma's on Friday,think.seat,thought,She takes her feet off the other chair for me.,,The Whole City
-18  Ma's on Friday,friday.bo,bo,I sat on that roof till the papers came.,,The Whole City
-18  Ma's on Friday,friday.m,mags,We got down the laundry stairs. Then he went all the way back for that damn bowl.,,The Whole City
-18  Ma's on Friday,friday.b2,bo,And you went with him.,,The Whole City
-18  Ma's on Friday,friday.m2,mags,Yes. I know. I should've called.,4,The Whole City
+18  Ma's on Friday,friday.bo,bo,I was on that roof till the papers came. I kept looking for you.,,The Whole City
+18  Ma's on Friday,friday.m,mags,I got Chief down the laundry stairs. Then he went back for his bowl.,,The Whole City
+18  Ma's on Friday,friday.b2,bo,You could've called me once you got out.,,The Whole City
+18  Ma's on Friday,friday.m2,mags,"I should've. I'm sorry, Bo. I didn't know you were still up there.",4,The Whole City
 18  Ma's on Friday,ma.ball,ma,I danced there once. Had to put newspaper in the toes of my shoes.,,The Whole City
 18  Ma's on Friday,ma.chief,ma,"He's on my step, asking if he's on the front. Give him one.",,The Whole City
 18  Ma's on Friday,ma.bed,ma,I did beds up there. Feel my thumb. Never got rid of that bump.,,The Whole City
@@ -247,8 +244,8 @@
 18  Ma's on Friday,fri.bus,bo,"Ashcombe? A man I deliver to asked me if I hit a cop. Straight out, in the street.",,The Whole City
 18  Ma's on Friday,fri.answer,mags,The umbrella man? He asked me too.,,The Whole City
 18  Ma's on Friday,fri.price,bo,What did you tell him?,,The Whole City
-18  Ma's on Friday,fri.sick,mags,I told him I'd be buying my umbrellas elsewhere.,,The Whole City
-18  Ma's on Friday,fri.photo,mags,Then I got halfway down the street and it started to pour.,,The Whole City
+18  Ma's on Friday,fri.sick,mags,I told him I'd been there and he had it wrong.,,The Whole City
+18  Ma's on Friday,fri.photo,mags,He wanted details. I told him it was none of his business.,,The Whole City
 18  Ma's on Friday,fri.contra,mags,When I ran Side Door we got a sack of letters a week. You know what everyone wanted?,,The Whole City
 18  Ma's on Friday,fri.tower,bo,"The view from the asylum clock. Whole city, right out to the fields.",,The Whole City
 18  Ma's on Friday,fri.change,mags,These days they only shoot places they can get permission for. Those people still want to see in.,,The Whole City
@@ -297,19 +294,19 @@
 18B  The Union Rooms,union.rack,thought,"Left, the issue we did on the night shift. Right, this week's guided tour.",,The Whole City
 18B  The Union Rooms,union.ledger,thought,Nobody's paid a full year's dues. Kit's added a column for eggs.,,The Whole City
 18B  The Union Rooms,union.proof,thought,"Kit writes the price on the slip. Underneath, in smaller letters, my name.",,The Whole City
-19  Pip and the van,pip.van,bo,Ever seen this van?,,The Whole City
-19  Pip and the van,c1.04.hi,pip,Two socks. One inside the other. Twenty years I've done this. Never seen that.,,The Whole City
-19  Pip and the van,c1.04.c1,bo,♥  You got the machine going?,,The Whole City
-19  Pip and the van,c1.04.r1,pip,Of course I got it going. Give us the picture.,,The Whole City
-19  Pip and the van,c1.04.c2,bo,~  Congratulations. Twins.,,The Whole City
-19  Pip and the van,c1.04.r2,pip,You laugh. Both still pink. What's that you've got?,,The Whole City
-19  Pip and the van,c1.04.c3,bo,"■  Whose van is it, Pip?",,The Whole City
-19  Pip and the van,c1.04.r3,pip,Give me a second. I've got soap in both eyes.,,The Whole City
-19  Pip and the van,c1.04.logo,pip,Sterling-Holt. They're parked outside the old tannery every morning.,,The Whole City
-19  Pip and the van,c1.04.cam1,pip,Is that Mags's camera? Last time I touched it she made me wash my hands first.,,The Whole City
-19  Pip and the van,c1.04.cam2,bo,She's lending it to me.,,The Whole City
-19  Pip and the van,c1.04.cam3,pip,Right. Don't tell her I touched it.,,The Whole City
-19  Pip and the van,c1.04.brief,pip,Halvorsen's. Down the canal. Ask Mrs Pell about it before you go.,,The Whole City
+19  Pip and the van,pip.van,bo,"Pip, do you recognise this van?",,The Whole City
+19  Pip and the van,c1.04.hi,pip,Let me get my glasses. Where'd you take this?,,The Whole City
+19  Pip and the van,c1.04.c1,bo,♥  By the Perch. Chief got out.,,The Whole City
+19  Pip and the van,c1.04.r1,pip,"Oh, good. I was worried about him.",,The Whole City
+19  Pip and the van,c1.04.c2,bo,~  On a roof. Long night.,,The Whole City
+19  Pip and the van,c1.04.r2,pip,I heard the crash all the way over here.,,The Whole City
+19  Pip and the van,c1.04.c3,bo,■  Outside the hotel last night.,,The Whole City
+19  Pip and the van,c1.04.r3,pip,I thought that was the Perch.,,The Whole City
+19  Pip and the van,c1.04.logo,pip,Sterling-Holt. See that little cross on the door?,,The Whole City
+19  Pip and the van,c1.04.cam1,pip,They bring me a load of overalls every Friday.,,The Whole City
+19  Pip and the van,c1.04.cam2,bo,Do you know where they're working next?,,The Whole City
+19  Pip and the van,c1.04.cam3,pip,Halvorsen's. Saw them unloading down by the canal this morning.,,The Whole City
+19  Pip and the van,c1.04.brief,pip,Talk to Mrs Pell before you go. She used to work there.,,The Whole City
 19  Pip and the van,pip.title,bo,Give Pip a lift,,Adaptation
 19  Pip and the van,pip.high,pip,"While you're here, get me up to the top shelf.",,Adaptation
 19  Pip and the van,pip.height,bo,Which volume?,,Adaptation
@@ -391,13 +388,13 @@
 22  Objects and notes,shiny.06,bo,A gold bottle cap. The rare one.,,A 6
 22  Objects and notes,shiny.07,bo,An old skeleton key.,,A 6
 22  Objects and notes,int.feet,bo,Mind your feet.,,Chapter One
-23  Standoffs,line.opp.nightwatch.opening.01,nightwatch,"You got a reason to be in here, bird?",,Original
-23  Standoffs,line.opp.nightwatch.hit_talk.01,nightwatch,Rules are rules.,,A 6
-23  Standoffs,line.opp.nightwatch.bluff_fail.01,nightwatch,Paperwork? …Thought not.,,A 6
+23  Standoffs,line.opp.nightwatch.opening.01,nightwatch,Hey. Stop right there. Who let you in?,,The Whole City
+23  Standoffs,line.opp.nightwatch.hit_talk.01,nightwatch,I'm listening. Keep your hands where I can see them.,,The Whole City
+23  Standoffs,line.opp.nightwatch.bluff_fail.01,nightwatch,Then you'll have a pass. Let's see it.,,The Whole City
 23  Standoffs,line.opp.nightwatch.evidence_win.01,nightwatch,The contractor's asleep? …Go on. Before I change my mind.,,A 6
 23  Standoffs,line.opp.nightwatch.offer_refused.01,nightwatch,That's going in the report.,,A 6
 23  Standoffs,line.opp.nightwatch.win.01,nightwatch,I didn't see you.,,A 6
-23  Standoffs,line.opp.nightwatch.lose.01,nightwatch,Out. The satchel stays.,,A 6
+23  Standoffs,line.opp.nightwatch.lose.01,nightwatch,Come on. I'll walk you back to the gate.,,The Whole City
 23  Standoffs,line.opp.dee.opening.01,dee,Camera kid. Lost?,,A 6
 23  Standoffs,line.opp.dee.hit_talk.01,dee,Doesn't pay rent.,,A 6
 23  Standoffs,line.opp.dee.bluff_fail.01,dee,I've been lied to by better.,,A 6
@@ -407,8 +404,8 @@
 23  Standoffs,line.opp.dee.lose.01,dee,Leave it and walk.,,A 6
 23  Standoffs,st.evidence,watch,That's a nice photo. What's it got to do with me?,,Chapter One
 23  Standoffs,st.bluff,watch,Wait. They sent you? Nobody told me.,,Chapter One
-23  Standoffs,st.distract,watch,What was that? …You get another turn.,,Chapter One
-23  Standoffs,st.flee,watch,Nice try. We're still talking.,,Chapter One
+23  Standoffs,st.distract,watch,Hang on. Did you hear that?,,The Whole City
+23  Standoffs,st.flee,watch,Easy. We're still talking.,,The Whole City
 23  Standoffs,st.empty,tip,Nothing in the satchel to offer.,,Chapter One
 23  Standoffs,stand.dee.0,dee,I'm not doing you a deal for a smile.,,The Whole City
 23  Standoffs,stand.dee.1,dee,We both know what's behind that door.,,The Whole City
@@ -416,18 +413,18 @@
 23  Standoffs,stand.dee.3,dee,How good are you at lifting?,,The Whole City
 23  Standoffs,stand.dee.4,dee,Do you know what a radiator weighs?,,The Whole City
 23  Standoffs,stand.dee.5,dee,Double it. It's got legs on.,,The Whole City
-23  Standoffs,stand.hoteldog.0,sleepydog,"I'm supposed to take a name, sir.",,The Whole City
-23  Standoffs,stand.hoteldog.1,sleepydog,Crowman. With an A?,,The Whole City
-23  Standoffs,stand.hoteldog.2,sleepydog,Didn't you used to come here in winter?,,The Whole City
-23  Standoffs,stand.hoteldog.3,sleepydog,I know that coat.,,The Whole City
-23  Standoffs,stand.hoteldog.4,sleepydog,You used to bring a friend.,,The Whole City
-23  Standoffs,stand.hoteldog.5,sleepydog,Is she keeping well?,,The Whole City
-23  Standoffs,stand.nightwatch.0,nightwatch,You're a long way from your round.,,The Whole City
-23  Standoffs,stand.nightwatch.1,nightwatch,No deliveries at this hour.,,The Whole City
-23  Standoffs,stand.nightwatch.2,nightwatch,Don't give me that. Show me the bag.,,The Whole City
-23  Standoffs,stand.nightwatch.3,nightwatch,Photographs? Of what?,,The Whole City
-23  Standoffs,stand.nightwatch.4,nightwatch,The clock? You'll break your neck.,,The Whole City
-23  Standoffs,stand.nightwatch.5,nightwatch,I ought to walk you out myself.,,The Whole City
+23  Standoffs,stand.hoteldog.0,sleepydog,I'll need a name for the book.,,The Whole City
+23  Standoffs,stand.hoteldog.1,sleepydog,Crowman. Have we met before?,,The Whole City
+23  Standoffs,stand.hoteldog.2,sleepydog,Did you used to come here in winter?,,The Whole City
+23  Standoffs,stand.hoteldog.3,sleepydog,Always had a camera with you.,,The Whole City
+23  Standoffs,stand.hoteldog.4,sleepydog,"There was a girl with you, too.",,The Whole City
+23  Standoffs,stand.hoteldog.5,sleepydog,Is she still taking pictures?,,The Whole City
+23  Standoffs,stand.nightwatch.0,nightwatch,A courier? This late?,,The Whole City
+23  Standoffs,stand.nightwatch.1,nightwatch,Who's the parcel for?,,The Whole City
+23  Standoffs,stand.nightwatch.2,nightwatch,That's a camera bag.,,The Whole City
+23  Standoffs,stand.nightwatch.3,nightwatch,What are you taking pictures of?,,The Whole City
+23  Standoffs,stand.nightwatch.4,nightwatch,Who's going to see them?,,The Whole City
+23  Standoffs,stand.nightwatch.5,nightwatch,Do me a favour. Leave my name out of it.,,The Whole City
 24  Issue One,sat.1,card,The same van at both sites. And a date for each.,,The Whole City
 24  Issue One,c1.20.dev,bo,Tomas needs this up before his night shift.,,The Whole City
 24  Issue One,zine.1.cov_was,bo,The six colours.,,A 6

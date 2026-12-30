@@ -38,7 +38,13 @@ function playtest(snap = () => {}) {
           "think.pawn",
           "think.mastrap",
           "think.window",
-          "rd.pip4",
+          "rd.pip2",
+          "op.04.w2",
+          "op.risk",
+          "op.04.ready",
+          "chief.mops",
+          "friday.b2",
+          "c1.04.cam1",
           "union.kit",
           "union.pin",
           "union.recv",
@@ -369,10 +375,28 @@ function playtest(snap = () => {}) {
   skip();
   press(" ");
   skip();
+  const atLaundry = structuredClone(saved);
+  check(p.stage === "pip" && p.marks === 9, "Expected one parcel left");
+  visit("pip");
+  check(menu.id === "rd.pip1" && menu.who === "bo", "Parcel handoff");
+  activate();
+  check(menu.id === "rd.pip2" && menu.who === "pip", "Pip takes the parcel");
+  skip();
+  check(!menu && p.stage === "ma" && p.marks === 12, "Pip payment");
+  const delivered = structuredClone(saved);
+  saved = { ...atLaundry, stage: "gap" };
+  resume();
+  check(p.stage === "pip", "Old laundry window save");
   visit("pip");
   skip();
-  visit("gap");
-  skip();
+  resume();
+  check(
+    p.stage === "ma" && p.marks === 12 && !interactive().some((o) => o.id === "pip"),
+    "Duplicate delivery"
+  );
+  saved = delivered;
+  resume();
+  results.push("Two-line delivery and old laundry saves");
   const beforeTea = structuredClone(saved);
   visit("ma");
   skip();

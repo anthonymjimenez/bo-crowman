@@ -460,7 +460,7 @@ function boSprite(x, y) {
     (!flag("camera") || menu?.beforeGift) && images["bo_" + sheet + "_nocamera"]
       ? "bo_" +
           sheet +
-          (["stall", "pell", "pip", "gap"].includes(p.stage) && ["walk", "idle"].includes(sheet)
+          (["stall", "pell", "pip"].includes(p.stage) && ["walk", "idle"].includes(sheet)
             ? "_parcel"
             : "_nocamera")
       : isHome() && sheet === "idle"
@@ -725,7 +725,22 @@ function drawWorld(hud = true) {
     add({ x: 15.5, y: 7.2 }, (x, y) => actor("mags_idle", x, y));
   if (dancing) waltz(add);
   else if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
+  if (m.id === "hotel.lobby" && (menu?.who === "nightwatch" || menu?.id === "op.risk")) {
+    const leaving = menu.id === "op.risk";
+    const dx = leaving ? (prefs.flashSafe ? 14 : elapsedScene() * 5) : 0;
+    add({ x: 14.9 - dx, y: 23.25 }, (x, y) =>
+      actor(
+        leaving ? "guard_nightwatch_walk" : "guard_nightwatch_idle",
+        x,
+        y,
+        point(leaving ? -1 : 1, 0),
+        leaving ? 7 : 2
+      )
+    );
+  }
   if (street()) {
+    if (!p.day && p.stage === "pip")
+      add({ x: 22.5, y: 14.5 }, (x, y) => actor("pip_idle", x, y, point(-1, 0)));
     if (p.day === 1 && !flag("saturday") && !flag("rowTalk")) {
       add({ x: 8, y: 14.2 }, (x, y) => actor("mags_idle", x, y));
       add({ x: 11.7, y: 15.2 }, (x, y) => actor("hoteldog_sleep", x, y));
@@ -757,6 +772,7 @@ function drawWorld(hud = true) {
     let mag = leaving ? { x: p.x - 1.5 - elapsedScene() * 5.4, y: p.y } : companion;
     if (menu && !leaving && dist(p, companion) < 1.45)
       mag = { x: p.x + (p.x > 32 ? -2 : 2), y: p.y };
+    if (menu?.id?.startsWith("rd.pip")) mag = { x: p.x - 2, y: p.y };
     if (moment() === "click") mag = { x: p.x - 3.15, y: p.y };
     add(mag, performMags);
   }
@@ -850,7 +866,6 @@ function drawRow() {
   unionDoorway();
   sprite("news", 289, 223);
   sprite("phone", 657, 185);
-  if (p.stage === "gap") sprite("closedFour", 333, 206, 53, 24);
   if (p.day === 3 && flag("receipt")) printedCover(p.issues[2], 173, 191, 24);
   if (flag("repair")) {
     block(37, 201, 22, 40, "#46233e");

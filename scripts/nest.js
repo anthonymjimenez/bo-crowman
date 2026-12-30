@@ -353,10 +353,10 @@ function tomas() {
 }
 function distractGuards(o) {
   const soundName = {
-    radio: "radio_races_loop",
-    valve: "valve_turn",
-    flood: "bulb_buzz_loop",
-    reel: "floor_creak"
+    radio: "tick",
+    valve: "bo_step_metal",
+    flood: "pin_print",
+    reel: "camera_open"
   }[o.id];
   fx(soundName);
   p.flags[o.id] = true;

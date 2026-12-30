@@ -197,9 +197,7 @@ function fx(key) {
       Photo: "camera_shutter",
       tick: "UI_move",
       click: "UI_move",
-      noise: "floor_creak",
-      Alert: "guard_curious",
-      Spotted: "guard_spotted",
+      noise: "bo_step_stone",
       Caw: "VOX_bo_caw",
       publish: "stapler",
       demolition: "collapse",
@@ -215,12 +213,15 @@ function fx(key) {
               : "stone")
     }[key] || key;
   if (key === "step" && p.sneak && !p.sprint) return;
-  if (key === "train_pass") return trainSound();
-  const level = key === "step" ? 0.24 : 0.64;
+  if (key === "hotel_bell" || key === "Caw")
+    return playClip(clip, prefs.effects * 0.0016, false, {
+      length: key === "Caw" ? 0.46 : 0.34,
+      out: 0.18
+    });
+  const level = key === "step" || key === "key_312" ? 0.24 : 0.52;
   playClip(clip, (prefs.effects * level) / 100);
 }
-for (const k of ["Photo", "Alert", "Spotted", "Caw", "publish", "demolition"])
-  events.addEventListener(k, () => fx(k));
+for (const k of ["Photo", "Caw", "publish", "demolition"]) events.addEventListener(k, () => fx(k));
 // One quiet inflection on a change of speaker. Fast reading should never
 // build a queue of sounds, and a page of text isn't a new speaking turn.
 async function voice(key, line = "") {
@@ -246,36 +247,28 @@ const backgrounds = {
   "hotel.lobby": "hotel_lobby",
   "hotel.ballroom": "hotel_ballroom_rain",
   "hotel.upper": "hotel_upstairs_wind",
-  "hotel.subbasement": "hotel_cellar",
+  "hotel.subbasement": "hotel_lobby",
   "tannery.yard": "tannery_yard",
-  "tannery.catwalks": "tannery_vathall",
-  "tannery.vathall": "tannery_vathall",
+  "tannery.catwalks": "hotel_ballroom_rain",
+  "tannery.vathall": "hotel_ballroom_rain",
   "ashcombe.grounds": "hotel_ballroom_rain",
-  "ashcombe.basement": "tannery_pumproom",
+  "ashcombe.basement": "hotel_lobby",
   "ashcombe.hall": "hotel_lobby",
   "ashcombe.corridor": "hotel_upstairs_wind",
   "ashcombe.rechall": "hotel_ballroom_rain",
   "ashcombe.ward": "hotel_upstairs_wind",
   "ashcombe.tower": "hotel_upstairs_wind",
   nest_loft: "nest_night",
-  union_rooms: "lint_trap",
-  lint_trap: "lint_trap"
+  union_rooms: "nest_night",
+  lint_trap: "hotel_lobby"
 };
 function ambience() {
-  let name =
-    !p || !prefs.effects
-      ? null
-      : go
-        ? "SFX_bo_glide_loop"
-        : aim?.match && aim.locked
-          ? "SFX_then_hum_loop"
-          : flag("demo") && m.spot === "hotel"
-            ? "SFX_engines_loop"
-            : "AMB_" + (backgrounds[m.id] || "row_night") + "_loop";
+  // Only room sounds can loop. Neither the patrol state nor camera lock can add a cue.
+  let name = p && prefs.effects ? "AMB_" + (backgrounds[m.id] || "row_night") + "_loop" : null;
   if (aim?.id === "frame12" && aim.locked) name = null;
   if (menu?.kind === "memory" && prefs.effects) name = menu.bed || null;
   if (menu?.audition) name = null;
-  const volume = prefs.effects * 0.0027;
+  const volume = prefs.effects * 0.0014;
   const desired = [name, volume].join("/");
   if (sound.bed === desired) return;
   sound.bed = desired;

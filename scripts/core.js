@@ -160,6 +160,8 @@ function save() {
 function resume() {
   sound.scene = null;
   p = structuredClone(saved);
+  // A Thursday save at the old laundry window still has the unpaid parcel.
+  if (!p.day && p.stage === "gap") p.stage = "pip";
   recoverPrint();
   const snapshot = p.guardState;
   delete p.guardState;
@@ -315,7 +317,14 @@ function say(ids, next = () => {}) {
     if (id === "buzz.thirty") sceneMusic("orders");
     const [who, , pose] = DB.script[id],
       line = script(id);
-    if (who === "thought") return show({ kind: "thought", line, back: step, id });
+    if (who === "thought")
+      return show({
+        kind: "thought",
+        line,
+        back: step,
+        id,
+        beforeGift: id === "op.risk" || id === "think.handoff"
+      });
     if (who === "card") return chapter("", line, "", step);
     talk(who, line, null, pose || 0, step);
     menu.id = id;
@@ -360,7 +369,7 @@ function arrival(id) {
   switch (id) {
     case "hotel.lobby":
       say(
-        "op.risk op.04.w1 op.04.m1 op.04.w2 op.04.m2 op.04.w3 op.04.scout op.05.give think.handoff",
+        "op.04.w1 op.04.bo op.04.w2 op.04.m2 op.04.w3 op.risk op.04.scout op.04.ready op.05.give think.handoff",
         () => {
           fx("camera_open");
           playMoment("handoff", () => say("op.05.give2", () => done()), 1.6);

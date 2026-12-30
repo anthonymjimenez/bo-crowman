@@ -33,6 +33,19 @@ async function testMusic() {
   const quiet = async () => until(() => !sound.current && !audible(), "Leaking music");
   if (Object.keys(DB.music).length !== 4 || Object.keys(DB.clips).some((n) => n.startsWith("MUS_")))
     throw Error("Extra music");
+  const removed = [
+    "guard_curious",
+    "guard_spotted",
+    "engines_loop",
+    "shift_bell",
+    "floor_creak",
+    "then_hum_loop",
+    "then_lock",
+    "train_pass",
+    "bulb_buzz_loop",
+    "radio_races_loop"
+  ];
+  if (removed.some(clipName)) throw Error("An alarm or horn was packaged");
   const voices = Object.keys(DB.clips).filter((name) => name.includes("_reaction_"));
   if (voices.length !== 26 || Object.keys(DB.clips).some((name) => name.includes("_line_")))
     throw Error("Voice pack includes old chatter or is missing a speaker");
@@ -42,7 +55,7 @@ async function testMusic() {
   }
   sound.reaction = null;
   const hello = await voice("mags", "Bo?");
-  if (hello?.src.buffer !== await warmRecord("VOX_mags_reaction_02")) throw Error("Question cue");
+  if (hello?.src.buffer !== (await warmRecord("VOX_mags_reaction_02"))) throw Error("Question cue");
   if (await voice("bo")) throw Error("Overlapping reactions");
   sound.reaction.at -= 2;
   if (await voice("mags")) throw Error("Same speaker repeated");
@@ -73,6 +86,25 @@ async function testMusic() {
   enter("hotel.ballroom", 22, 29, true);
   press("c");
   await quiet();
+  ambience(); // Start the new room's ambience before watching for extra cues.
+  const room = sound.bed;
+  const previous = [...sound.buffers.keys()].join();
+  event("Alert", "test");
+  event("Spotted", "test");
+  p.train = 43.99;
+  update(0.02);
+  ambience();
+  if (sound.bed !== room || !trainPassing() || [...sound.buffers.keys()].join() !== previous)
+    throw Error(
+      "Alarm check failed " +
+        JSON.stringify([
+          room,
+          sound.bed,
+          menu?.kind,
+          p.train,
+          [...sound.buffers.keys()].filter((key) => !previous.split(",").includes(key))
+        ])
+    );
   playMoment("waltz", () => {}, 3.25);
   await cue(1, 0, 12.17);
   close();
@@ -153,5 +185,5 @@ async function testMusic() {
   await cue(0);
   back();
   await quiet();
-  return "26 short reactions, voice mute and spacing, four songs, train, silent sneak, reveal and record player";
+  return "26 short reactions, voice mute and spacing, four songs, six-ten, silent patrols and sneak, reveal and record player";
 }
