@@ -29,6 +29,7 @@ function textAt(s, x, y, c = cream, f = 0, align = "left", shadow = false) {
   x = r(x);
   y = r(y);
   for (let char of f ? String(s).toUpperCase() : String(s)) {
+    if (f && char === "•") char = "·";
     let i = a.order.indexOf(char);
     if (i < 0) i = a.order.indexOf("?");
     g.drawImage(im, (i % 16) * a.cell_w, Math.floor(i / 16) * 10, a.cell_w, 10, x, y, a.cell_w, 10);
@@ -127,6 +128,7 @@ function notice(title, lines, back) {
   show({ kind: "notice", title, lines, back });
 }
 function title() {
+  sound.scene = null;
   cleanView = false;
   p = null;
   m = null;
@@ -223,21 +225,21 @@ function journal() {
               ? "Three parcels, then tea at Ma's."
               : "Rent • " + p.marks + " of 120 Marks by Sunday.",
             seen("hotel_01") ? "Mags gave me her camera. It pulls a little to the left." : "",
-            flag("mark") ? "The Accord seal and a chalk mark. Three toes and a heel." : "",
-            flag("demo") ? "Mags went to wake Chief. We were to meet at Ma's." : "",
-            flag("brief") ? "Sterling-Holt bought both buildings. Find three pictures." : "",
+            flag("demo") && !flag("tea") ? script("journal.chief") : "",
+            flag("request") && !flag("repair")
+              ? seen("hooks")
+                ? "Take Mrs Pell her print on Sunday."
+                : "Mrs Pell • Coat hooks, staff side of the vat hall."
+              : "",
             ...(flag("brief")
               ? proof.map(
                   (k, i) =>
                     (seen(k) ? "★ " : "☆ ") +
-                    [
-                      "What it was • Vats from the catwalk",
-                      "Who wants it • Letter in the office",
-                      "What's underneath • Pump room door"
-                    ][i]
+                    ["Van at the Perch", "Sale letter • Office", "Site dates • Office desk"][i]
                 )
               : []),
-            seen("tannery_08") ? "Her chalk says to follow the water." : ""
+            dated() ? "Tomas • Tuesday. Hill Road • Sunday before light." : "",
+            flag("roll") ? "Last March's film • Twelve frames" : ""
           ].filter(Boolean),
           back: journal
         })
@@ -250,7 +252,11 @@ function journal() {
           title: "Satchel",
           lines: [
             p.marks + " Marks • " + p.film + " frames",
-            flag("key") ? "Room 312 key" : "",
+            flag("camera") ? script("gear.camera") : "",
+            p.snacks ? "Rice cake • " + script("con.snack") : "",
+            p.pebbles ? "Pebbles • " + script("con.pebble") : "",
+            flag("film") || flag("reward") ? "Film roll • " + script("con.film_roll") : "",
+            flag("roll") ? "Last March • recovered roll" : "",
             ...Object.keys(p.items)
               .filter((id) => p.items[id] === "take")
               .map((id) => items[id].name),
@@ -308,9 +314,29 @@ function recordPlayer(leave = () => {}, index = 0) {
   const options = [
     ["Sneak music   " + (prefs.sneakMusic ? "On" : "Off"), select(0), false, status],
     [prefs.music ? "Lift needle" : "Drop needle", select(1), false, status],
+    ["Chapter records", () => playSide(() => recordPlayer(leave, 2)), !prefs.music, status],
     ["Back", leave, false, status]
   ];
   show({ kind: "options", title: "Record player", listening: true, options, index, back: leave });
+}
+function playSide(leave, index = 0, audition = null) {
+  const status = audition ? "Now playing • " + audition : "Choose a record";
+  const options = chapterRecords.map((name, i) => [
+    "0" + (i + 1) + "   " + name,
+    () => playSide(leave, i, name),
+    false,
+    status
+  ]);
+  options.push(["Back", leave, false, status]);
+  show({
+    kind: "options",
+    title: "Chapter records",
+    options,
+    index,
+    audition,
+    listening: true,
+    back: leave
+  });
 }
 function option(x, y, w, h, i, isPaper = false) {
   const a = menu.options[i],
@@ -427,12 +453,21 @@ function talkScreen() {
     choice = w.options.length > 1,
     y = (choice ? 92 : 132) + (prefs.flashSafe ? 0 : r(Math.max(0, 3 - elapsedScene() * 24)));
   const name = names[w.who] || w.who;
-  const art = images["portrait_" + w.who] ? w.who : "bo";
+  const art =
+    w.id?.startsWith("rd.pip") && w.who === "pip"
+      ? "pip_under_machine"
+      : w.who === "surveyor"
+        ? "contractor"
+        : images["portrait_" + w.who]
+          ? w.who
+          : "bo";
   const blink = (elapsedScene() + 0.83) % 3.1;
   const frame =
     !prefs.flashSafe && ["bo", "mags"].includes(art) && !w.pose && blink < 0.11
       ? 3
-      : Math.min(4, w.pose);
+      : art === "pip_under_machine"
+        ? 0
+        : Math.min(4, w.pose);
   port(art, 10, y - 4 - (choice ? 4 : 0), frame);
   sprite(choice ? "sheet_choice" : "sheet_talk", 63, y);
   block(67, y - 6, measure(name, 1) + 12, 11, ink);
@@ -501,10 +536,14 @@ function hud() {
     }
   }
   if (tip && tip !== action) tag(tip, 160, action ? 146 : 162, gold);
+  else if (goal && (q || photoReady) && route.length > 3 && goal !== action && measure(goal) < 295)
+    tag(goal, 160, 146, lav);
   const funds = p.day && m.spot === "hubs";
   const counter = funds
     ? flag("receipt")
-      ? "RENT PAID"
+      ? p.paid
+        ? "RENT PAID"
+        : p.arrears + " DUE • 7 DAYS"
       : "RENT  " + p.marks + " / 120"
     : flag("camera")
       ? p.film
@@ -515,6 +554,11 @@ function hud() {
   block(315 - wid, 5, wid, 12, "#100825db");
   block(315 - wid, 5, 2, 12, funds ? pink : gold);
   textAt(counter, 311, 8, paper, 0, "right");
+  if (inSpot() && !p.preview && flag("camera")) {
+    const cash = p.marks + "/120 M";
+    block(310 - measure(cash), 18, measure(cash) + 5, 11, "#100825db");
+    textAt(cash, 311, 19, gold, 0, "right");
+  }
   if (
     p.sneak ||
     p.stamina < 90 ||
@@ -557,8 +601,10 @@ function viewfinder() {
   }
   corners(10, 9, 300, 141);
   if (!first) {
-    tag("Z ×" + a.zoom, 31, 12);
-    hit(0, 0, 58, 30, () => cycleZoom());
+    if (images[a.id + "_x3"] && !["hotel_06", "tannery_06"].includes(a.id)) {
+      tag("Z ×" + a.zoom, 31, 12);
+      hit(0, 0, 58, 30, () => cycleZoom());
+    }
     tag(a.flash ? "Flash" : "F • Off", 285, 12, a.flash ? gold : paper);
     hit(262, 0, 58, 30, () => {
       a.flash = !a.flash;
@@ -580,7 +626,7 @@ function viewfinder() {
   });
   block(0, 164, 320, 16, ink);
   center(
-    first && a.timer > 8 && a.timer < 15
+    first && a.timer >= 5 && a.timer < 8
       ? "Mags • " + script("pro.03.teach")
       : caption[a.id] + "   •   Enter to shoot",
     168,
@@ -598,10 +644,14 @@ function corners(x, y, w, h) {
 function matchView() {
   const a = aim,
     [now, then, hint] = matches[a.id];
-  sprite(now, 0, 0);
+  const skyline = a.id === "frame12";
+  const city = skyline ? photo("ashcombe_13") : null;
+  if (skyline) drawPrint(city, 0, 0, W, H);
+  else sprite(now, 0, 0);
   g.save();
   g.globalAlpha = a.locked ? 1 : 0.52;
-  sprite(then, a.dx, a.dy);
+  if (skyline) drawPrint({ ...city, pic: marchView(city) }, a.dx, a.dy, W, H);
+  else sprite(then, a.dx, a.dy);
   g.restore();
   if (!a.locked) {
     corners(13 + a.dx, 14 + a.dy, 294, 133);
@@ -610,7 +660,7 @@ function matchView() {
         ? "photo_opening_night"
         : a.id === "tannery_01"
           ? "photo_halvorsen"
-          : "letter_photo";
+          : "ashcombe_14";
     block(5, 103, 78, 55, ink);
     block(6, 104, 76, 53, paper);
     sprite(ref, 8, 106, 72, 48);
@@ -625,9 +675,7 @@ function matchView() {
     footer("Arrows to align   •   T to steady the picture", steady);
     hit(0, 0, 320, 161, () => moveAim(mouse.x - 160, mouse.y - 87));
   } else {
-    strip(
-      a.id === "nest_03_look_back" ? "Two lights.   Enter • Shoot" : "In focus   Enter • Keep both"
-    );
+    strip(skyline ? "12 • Last March    Enter • Compare" : "In focus   Enter • Keep both");
     hit(0, 0, 320, 180, finishMatch);
   }
 }
@@ -668,7 +716,7 @@ function photoGrid(w) {
   });
   const status = desk
     ? w.n
-      ? "3 clues • Up to 3 more"
+      ? (w.n === 2 ? "Skyline pair" : "3 clues") + "  •  " + w.selection.length + "/6"
       : "Pick three • " + w.selection.length + "/3"
     : "Developed • " + w.roll.length + " prints";
   textAt(status, 311, 10, paper, 0, "right", true);
@@ -678,7 +726,7 @@ function photoGrid(w) {
       toast?.end > t
         ? toast.text
         : pic
-          ? caption[pic.id] + (w.n && proof.includes(pic.id) ? " • Required" : " • Enter selects")
+          ? caption[pic.id] + (anchors(w.n).includes(pic.id) ? " • Required" : " • Enter selects")
           : "";
     textAt(msg, 9, 152, mint, 0, "left", true);
     if (w.selection.length >= 3) {
@@ -690,7 +738,9 @@ function photoGrid(w) {
     footer(
       p.day === 1
         ? "Blank frames are what I left behind.   ▸"
-        : "Four walls. Two doors. Same seal.   ▸",
+        : p.day === 2
+          ? "Keep the van, the sale letter and the dates.   ▸"
+          : "Two rolls • Last March and last night.   ▸",
       back
     );
 }
@@ -706,14 +756,26 @@ function bigPrint(w) {
   sprite("tape_pink", 66, 16);
   sprite("tape_mint", 224, 15);
   textAt(caption[a.id], x + 8, 145, ink);
-  textAt(a.private ? "By Mags" : "★".repeat(a.stars || 3), x + 215, 145, ink, 0, "right");
+  const forecast = picking ? quoteIssue(p.issues.length, w.selection, a.id) : null;
+  const info = forecast
+    ? forecast.readers + "  +" + forecast.earnings + " M"
+    : a.private
+      ? "By Mags"
+      : a.personal
+        ? "Private"
+        : p.issues.some((issue) => issue.page.includes(a.id))
+          ? "In print"
+          : "Archive";
+  textAt(info, x + 215, 145, ink, 0, "right");
   tag(
     (picking
-      ? "Choose your cover"
+      ? "Cover • " + (p.marks + forecast.earnings) + "/120 Marks"
       : w.pick
         ? "Hang a print"
         : w.then && a.then
-          ? "THEN"
+          ? a.id === "frame12"
+            ? "NOW"
+            : "THEN"
           : "PRINTS") +
       " • " +
       (w.index + 1) +
@@ -764,12 +826,7 @@ function lensScreen(w) {
       glow(xx, yy, 13, gold, 0.72);
       oval(xx, yy, 4, 3, paper);
     }
-  if (w.clue === "pass") {
-    block(2 * x - lx - 21, 2 * y - ly - 14, 42, 25, paper);
-    textAt("SURVEY", 2 * x - lx, 2 * y - ly - 11, ink, 0, "center");
-    textAt("BRAMBLE", 2 * x - lx, 2 * y - ly, ink, 0, "center");
-  }
-  if (w.clue === "plan") sprite("plan_two_crosses", 2 * x - lx - 32, 2 * y - ly - 18, 64, 38);
+  if (w.clue === "plan") sprite("site_dates", 2 * x - lx - 32, 2 * y - ly - 18, 64, 38);
   g.restore();
   g.strokeStyle = w.found ? mint : gold;
   g.lineWidth = 2;
@@ -804,7 +861,14 @@ function printedCover(issue, x, y, width) {
   sprite("tape_pink", 110, 146);
   textAt(caption[a.id], 72, 157, ink, 1, "center");
   block(5, 171, 134, 24, ink);
-  textAt(issue.n ? "FOLLOW THE WATER" : "THE GILDED PERCH", 72, 174, c, 0, "center");
+  textAt(
+    ["THE GILDED PERCH", "TUESDAY • BEFORE LIGHT", "ASHCOMBE"][issue.n],
+    72,
+    174,
+    c,
+    0,
+    "center"
+  );
   textAt("Photographs by Bo Crowman", 72, 184, paper, 0, "center");
   g.restore();
 }
@@ -821,7 +885,7 @@ function spreadScreen(w) {
       wrap(w.line, 165, 53, 124, ink, 12);
       sprite("stamp_you_were_there", 185, 117);
     } else {
-      textAt(issue.n ? "ISSUE ONE" : "ISSUE ZERO", 165, 26, ink, 1);
+      textAt(["ISSUE ZERO", "ISSUE ONE", "ISSUE TWO"][issue.n], 165, 26, ink, 1);
       let y = 48;
       for (const id of issue.page) {
         textAt(caption[id], 165, y, ink);
@@ -840,13 +904,23 @@ function spreadScreen(w) {
       sprite(i % 2 ? "tape_pink" : "tape_yellow", x + 35, y - 3);
     });
   } else {
-    const a = photo(issue.n ? "tannery_01" : "hotel_01");
+    const a = photo(["hotel_01", "tannery_01", "ashcombe_13"][issue.n]);
     heading("THEN AND NOW");
     block(6, 36, 308, 115, paper);
     drawPrint(a, 10, 40, 149, 84, true);
     drawPrint(a, 161, 40, 145, 84);
-    textAt(issue.n ? "Halvorsen & Daughters" : "Opening night • 1931", 18, 133, ink);
-    textAt(issue.n ? "A ladder to a sealed door" : "Thursday • Last night", 169, 133, ink);
+    textAt(
+      ["Opening night • 1931", "Halvorsen & Daughters", "Last March • Frame 12"][issue.n],
+      18,
+      133,
+      ink
+    );
+    textAt(
+      ["Thursday • Last night", "Saturday • Dye floor", "Sunday • Before light"][issue.n],
+      169,
+      133,
+      ink
+    );
   }
   if (w.kind === "wall") footer("Enter • Back to the street", back);
   else {
@@ -878,7 +952,7 @@ function downloadIssue() {
     const issue = menu.issue;
     printedCover(issue, 72, 8, 144);
     sprite("tape_yellow", 124, 3, 40, 12);
-    const a = photo(issue.n ? "tannery_01" : "hotel_01");
+    const a = photo(["hotel_01", "tannery_01", "ashcombe_13"][issue.n]);
     block(6, 216, 276, 76, paper);
     drawPrint(a, 8, 218, 135, 72, true);
     drawPrint(a, 145, 218, 135, 72);
@@ -918,6 +992,12 @@ function render() {
   switch (w.kind) {
     case "title":
       return menuTitle();
+    case "thought":
+      return drawThought(w);
+    case "hill":
+      return drawHillCard();
+    case "dissolve":
+      return skylineReveal();
     case "moment":
       return momentScreen(w);
     case "talk":
@@ -953,37 +1033,18 @@ function render() {
         sprite("tape_yellow", 146, 72 - im.height / 2);
       } else if (im.width > 320) sprite(w.pic, -244, -20);
       else sprite(w.pic, 0, 0);
-      if (w.pic === "letter_photo" && p.hung) {
-        drawPrint(photo(p.hung), 165, 63, 25, 16);
-        block(165, 63, 25, 16, "#77778d70");
-      }
       if (measure(w.line) > 300) {
         block(0, 152, 320, 28, ink);
         wrap(w.line, 9, 157, 302, cream, 10);
       } else footer(w.line + "  ▸");
       break;
     }
-    case "notice":
-    case "letter": {
+    case "notice": {
       shade();
-      const letter = w.kind === "letter";
       sprite("sterling_holt_sheet", 65, 31);
-      if (!letter) {
-        block(65, 31, 188, 12, ink);
-        textAt(w.title, 72, 33, paper, 1);
-        w.lines.forEach((s, i) => textAt(s, 78, 55 + i * 17, ink));
-      } else {
-        let y = 48;
-        for (const id of [
-          "let.head",
-          "let." + w.theme,
-          "let.key",
-          "let.touch",
-          "let.sign",
-          p.hoard ? "let.ps_take" : "let.ps_leave"
-        ])
-          y = wrap(script(id), 74, y, 170, ink, 9) + 3;
-      }
+      block(65, 31, 188, 12, ink);
+      textAt(w.title, 72, 33, paper, 1);
+      w.lines.forEach((s, i) => textAt(s, 78, 55 + i * 17, ink));
       strip("Enter • Continue");
       break;
     }

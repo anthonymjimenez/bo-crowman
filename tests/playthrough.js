@@ -1,6 +1,12 @@
 // Use the packaged game code and the actual foot collider, including hops and patrols.
 function playtest(snap = () => {}) {
   const results = [];
+  let alternate = false;
+  const spring = () => ({ ...structuredClone(saved), preview: true });
+  const replay = (state) => {
+    saved = structuredClone(state);
+    resume();
+  };
   const check = (test, label) => {
     if (!test)
       throw Error(
@@ -21,13 +27,48 @@ function playtest(snap = () => {}) {
   };
   function capture(n) {
     render();
-    snap(n);
+    snap(alternate ? "alt_" + n : n);
   }
   function skip() {
     for (let i = 0; i < 40 && menu; i++) {
       render();
       const kind = menu.kind;
-      if (kind === "encounter" || kind === "talk") activate(0);
+      if (
+        [
+          "think.pawn",
+          "think.mastrap",
+          "think.window",
+          "rd.pip4",
+          "ash.sorry",
+          "ash.roll",
+          "ash.dev",
+          "seed.dates",
+          "ash.mural2",
+          "ash.sale",
+          "mags.row",
+          "seed.mags2",
+          "ask.tomas",
+          "ash.bar",
+          "ma.pocket",
+          "ash.twelve"
+        ].includes(menu.id)
+      )
+        capture(menu.id);
+      if (kind === "hill") capture("hill");
+      if (kind === "wall" && p.day === 3) capture("newReader");
+      if (kind === "still" && menu.pic === "site_dates") capture("schedule");
+      if (
+        kind === "options" &&
+        ["One for Thursday", "Mags by the window", "Dee • Pickers"].includes(menu.title)
+      )
+        activate(alternate ? 1 : 0);
+      else if (kind === "dissolve") {
+        menu.since = t - 0.6;
+        capture("march");
+        menu.since = t - 4.4;
+        capture("gapNow");
+        back();
+      } else if (kind === "encounter" || kind === "talk") activate(0);
       else if (kind === "moment") {
         // Move past the previous shutter flash when skipping dialogue in the same tick.
         t += 0.25;
@@ -42,7 +83,7 @@ function playtest(snap = () => {}) {
         if (!p.preview) capture(menu.scene);
         activate();
       } else if (
-        ["still", "chapter", "compare", "notice", "letter", "wall", "spread", "contact"].includes(
+        ["still", "chapter", "thought", "hill", "notice", "wall", "spread", "contact"].includes(
           kind
         )
       )
@@ -129,6 +170,13 @@ function playtest(snap = () => {}) {
     }
     capture("film" + n);
     skip();
+    if (n === 2) {
+      check(aim?.id === "frame12", "Frame 12 missing");
+      resume();
+      check(aim?.id === "frame12", "Reload lost March");
+      capture("matchMarch");
+      align();
+    }
     visit("desk");
     check(menu.kind === "desk", "Desk");
     capture("desk" + n);
@@ -136,15 +184,20 @@ function playtest(snap = () => {}) {
       activate(0);
       activate(1);
       activate(2);
-    } else {
-      activate(3);
+    } else if (n === 1) {
+      activate(menu.roll.findIndex((a) => a.id === "hooks"));
       press("p");
       shiftIndex(2);
+    } else {
+      for (const id of ["ashcombe_01", "ashcombe_06", "ashcombe_07", "ashcombe_03"])
+        activate(menu.roll.findIndex((a) => a.id === id));
+      press("p");
+      shiftIndex(3);
     }
     check(menu.kind === "cover", "Cover");
     capture("cover" + n);
     activate();
-    check(lastIssue().page.length === 3 + n, "Wrong page count");
+    check(lastIssue().page.length === [3, 5, 6][n], "Wrong page count");
     capture("zine" + n);
     shiftIndex(1);
     render();
@@ -175,6 +228,8 @@ function playtest(snap = () => {}) {
   delete saved.pose;
   delete saved.flags.thursday;
   resume();
+  activate();
+  activate();
   check(menu.options.length === 3, "Interrupted portrait did not resume");
   activate(1);
   skip();
@@ -217,6 +272,7 @@ function playtest(snap = () => {}) {
   check(scoreName() === "Marrowgate", "Leak");
   back();
   press("c");
+  const firstRoll = spring();
   pic(27, 22, "hotel_07");
   pic(16, 9, "hotel_02");
   pic(34, 23, "hotel_05");
@@ -270,10 +326,13 @@ function playtest(snap = () => {}) {
   visit("npc.pip");
   skip();
   capture("shop");
+  const shopping = spring();
   activate(0);
   skip();
   check(flag("brief"), "No brief");
   pass("lt.door", "rookery_row");
+  visit("pell");
+  skip();
   pass("east", "tannery_lane");
   capture("lane");
   visit("npc.tomas");
@@ -289,6 +348,7 @@ function playtest(snap = () => {}) {
   capture("yard");
   if (!p.sneak) press("c");
   pass("y.staff", "tannery.vathall");
+  pic(7, 24, "hooks");
   pass("v.stairs_up", "tannery.catwalks");
   capture("cats");
   const posted = p.marks;
@@ -301,11 +361,12 @@ function playtest(snap = () => {}) {
   pic(21, 12, "tannery_01");
   resume();
   align();
+  pic(33, 26, "tannery_06");
+  check(dated(), "Office lens");
   pass("c.stairs", "tannery.vathall");
-  pass("v.stairs_down", "tannery.basement");
-  pic(20, 3, "tannery_08");
-  pass("b.culvert", "tannery.yard");
-  pass("y.tow", "tannery_lane");
+  pass("v.load", "tannery.yard");
+  pass("y.picker", "tannery_lane");
+  check(flag("hinge"), "Tomas missed the request");
   pass("t.west", "rookery_row");
   pass("home", "nest_loft");
   issue(1);
@@ -326,26 +387,196 @@ function playtest(snap = () => {}) {
   capture("paired");
   visit("rest");
   skip();
+  check(menu?.title?.includes("Hill Road"), "Missing entry choices");
+  activate(0);
+  capture("grounds");
+  const hill = spring();
+  pic(27, 28, "ashcombe_01");
+  press("c");
+  pass("g.fanlight", "ashcombe.hall");
+  capture("grandStairs");
+  pass("h.stair", "ashcombe.corridor");
+  pic(2, 4, "ashcombe_03");
+  pic(23, 6, "ashcombe_08");
+  pass("c.hall", "ashcombe.rechall");
+  capture("rec");
+  pic(26, 8, "ashcombe_06");
+  pass("r.doors", "ashcombe.corridor");
+  pass("c.ward", "ashcombe.ward");
+  pic(5, 4, "ashcombe_07");
+  pass("w.tower", "ashcombe.tower");
+  capture("tower");
+  visit(point(8, 10));
+  capture("clockWorks");
+  visit("ash.item.roll");
+  skip();
+  check(flag("roll"), "No film");
+  pic(8, 15, "ashcombe_13");
+  pass("t.stair", "ashcombe.ward");
+  pass("w.chute", "ashcombe.grounds");
+  pass("outside", "nest_loft");
   capture("sunday");
+  issue(2);
+  check(photo("ashcombe_13").then === "marchSky" && seen("frame12"), "Missing skyline pair");
+  check(lastIssue().theme === "ash1", "Mural reply");
+  pass("n.door", "rookery_row");
   visit("ma");
   skip();
-  check(flag("receipt"), "Rent");
-  visit("home");
+  visit("pell");
+  skip();
+  check(flag("repair"), "Door not repaired");
+  visit("ma");
   render();
   activate();
-  capture("letter");
-  activate();
-  capture("window");
+  capture("receipt");
   skip();
-  press("p");
-  capture("last");
-  align();
+  check(flag("receipt") && p.paid, "Rent " + p.arrears);
+  visit("pawn");
+  capture("shopOpen");
+  skip();
   check(p.finished, "Ending failed");
   capture("done");
-  results.push("Sunday and Saint Bramble's");
+  results.push("Full Ashcombe run, March alignment, reader, hinge, rent and pawnshop");
   check(!("flash" in saved), "Saved a frame clock");
   const safe = saved;
   const final = structuredClone(p);
+  alternate = true;
+  replay(firstRoll);
+  pic(27, 22, "hotel_07");
+  check(
+    photo("hotel_07").personal && !rollFor(0).includes(photo("hotel_07")),
+    "Mags's private print"
+  );
+  const chief = (choice, id) => {
+    enter("hotel.ballroom", 4, 15, true);
+    meetChief();
+    skip();
+    check(menu.title.includes("Chief"), "No permission menu");
+    activate(choice);
+    skip();
+    check(aim?.id === id, "Wrong Chief choice");
+    shoot();
+    skip();
+    check(seen(id), "Lost the portrait");
+  };
+  chief(1, "booth");
+  replay(firstRoll);
+  chief(0, "hotel_12");
+  results.push("Private portrait, Chief's desk and consent");
+  replay(shopping);
+  visit("npc.pip");
+  activate(3);
+  skip();
+  check(seen("topShelf"), "Pip request");
+  activate(2);
+  skip();
+  check(flag("glass"), "No field glasses");
+  pass("lt.door", "rookery_row");
+  visit("pell");
+  skip();
+  pass("east", "tannery_lane");
+  pass("t.hole", "tannery.yard");
+  if (!p.sneak) press("c");
+  visit("npc.dee");
+  skip();
+  check(flag("metDee") && !flag("helped"), "No option to turn down Dee");
+  if (menu) back();
+  pass("y.load", "tannery.vathall");
+  pass("v.stairs_up", "tannery.catwalks");
+  visit("family");
+  skip();
+  pic(34, 24, "tannery_07");
+  pic(21, 12, "tannery_01");
+  align();
+  pic(33, 26, "tannery_06");
+  pass("c.stairs", "tannery.vathall");
+  pass("v.load", "tannery.yard");
+  pass("y.wicket", "tannery_lane");
+  pass("t.west", "rookery_row");
+  pass("home", "nest_loft");
+  visit("film");
+  skip();
+  visit("desk");
+  activate(menu.roll.findIndex((a) => a.id === "tannery_01"));
+  press("p");
+  activate();
+  skip();
+  check(
+    lastIssue().page.every((id) => proof.includes(id)) && lastIssue().page.length === 3,
+    "Evidence lost"
+  );
+  pass("n.door", "rookery_row");
+  visit("wall2");
+  skip();
+  visit("wall4");
+  skip();
+  pass("home", "nest_loft");
+  visit("wall");
+  skip();
+  activate(1);
+  visit("phone");
+  skip();
+  visit("rest");
+  skip();
+  activate(1);
+  if (!p.sneak) press("c");
+  pass("g.chute", "ashcombe.ward");
+  pass("w.tower", "ashcombe.tower");
+  visit("ash.item.roll");
+  skip();
+  visit(point(8, 15));
+  raiseCamera("ashcombe_13");
+  cycleZoom(1);
+  moveAim(9, 4);
+  shoot();
+  skip();
+  pass("t.stair", "ashcombe.ward");
+  pass("w.chute", "ashcombe.grounds");
+  pass("outside", "nest_loft");
+  visit("film");
+  skip();
+  check(aim?.match, "March negative missing");
+  align();
+  check(photo("frame12").pic === "marchSky_x2" && photo("frame12").dx === 9, "Skyline crop");
+  visit("desk");
+  activate(2);
+  press("p");
+  activate();
+  skip();
+  check(p.marks < 120, "A minimal issue with gear always paid");
+  const owed = 120 - p.marks;
+  pass("n.door", "rookery_row");
+  visit("ma");
+  skip();
+  visit("ma");
+  activate();
+  capture("short");
+  skip();
+  check(p.arrears === owed && !p.paid && p.bakery, "Missed shift or lost arrears");
+  visit("pawn");
+  skip();
+  check(p.finished && !p.paid, "Short-rent finale");
+  results.push("Picker and laundry route • short by " + owed + " Marks");
+  replay(hill);
+  pass("g.coal", "ashcombe.basement");
+  pic(23, 6, "ashcombe_09");
+  pass("b.stair", "ashcombe.hall");
+  pass("h.base", "ashcombe.basement");
+  pass("b.coal", "ashcombe.grounds");
+  results.push("All three Hill Road approaches");
+  saved = safe;
+  alternate = false;
+  p = structuredClone(final);
+  p.preview = true;
+  close();
+  for (const [key, [, to, x, y]] of Object.entries(ashLinks)) {
+    enter(to, x, y, true);
+    check(free(x, y), "Blocked doorway " + key);
+    for (const o of m.connections) {
+      const path = pathTo(p, o);
+      check(dist(path.at(-1) || p, o) < 1.85, "Cannot reach " + o.id + " from " + key);
+    }
+  }
   for (const [route, exit] of Object.entries(gateOut)) {
     const [name, room, x, y] = links[route];
     p = structuredClone(final);
@@ -360,22 +591,20 @@ function playtest(snap = () => {}) {
       return dist(q.at(-1) || p, a) < 1.85;
     };
     check(ok(exit), route + " missing exit");
-    check(
-      ok(route === "t.race" ? "y.culvert" : route === "t.wicket" ? "y.staff" : "y.load"),
-      route + " blocked entry"
-    );
-    check(
-      ok(route === "t.gate" ? "y.picker" : "y.lane") || route === "t.race",
-      route + " blocked alternate exit"
-    );
+    check(ok(route === "t.wicket" ? "y.staff" : "y.load"), route + " blocked entry");
+    check(ok(route === "t.wicket" ? "y.picker" : "y.wicket"), route + " blocked alternate exit");
   }
-  results.push("Four tannery routes");
+  results.push("Two tannery routes");
+  close();
   enter("hotel.ballroom", 4, 13, true);
   startEncounter(guards[0]);
   render();
   check(menu.kind === "encounter" && menu.options.length === 6, "Chief standoff");
   endEncounter(menu, "win");
   skip();
+  activate(2);
+  skip();
+  check(flag("noChief") && !seen("hotel_12"), "Camera put away");
   check(guards[0].dismissed, "Chief was not dismissed");
   p.flags["ask.tomas"] = false;
   p.photos = p.photos.filter((a) => a.id !== "lane_01_tomas");
@@ -387,8 +616,12 @@ function playtest(snap = () => {}) {
   p.flags.receipt = false;
   enter("rookery_row", 10, 15, true);
   interact(place("ma"));
+  activate();
   skip();
-  check(flag("receipt") && !p.paid && p.marks === 0, "Short-rent path");
+  check(
+    flag("receipt") && !p.paid && p.marks === 0 && p.arrears === 109 && p.bakery,
+    "Short-rent path"
+  );
   results.push("Standoff, consent and short rent");
   enter("hotel.lobby", 18, 24, true);
   const pipe = marker("l.pipe");
@@ -405,11 +638,13 @@ function playtest(snap = () => {}) {
   enter("rookery_row", walls[p.walls[0].id].x, 15, true);
   close();
   for (const [id, theme] of Object.entries(coverLines)) {
-    if (id.startsWith("hotel")) {
+    if (id.startsWith("hotel") || id === "booth") {
       check(script("ans." + theme) && reactionKinds[theme], "Missing cover reply " + id);
       p.issues[0].theme = theme;
+    } else if (theme.startsWith("ash")) {
+      check(script("ans." + theme), "No Ashcombe reply");
     } else {
-      check(script("let." + theme), "Missing letter");
+      check(script("crowd." + theme), "Missing crowd");
       p.issues[1].theme = theme;
     }
     capture("reaction_" + theme);
@@ -425,6 +660,8 @@ function playtest(snap = () => {}) {
   );
   for (let i = 0; i < 3; i++) {
     takeThursday();
+    activate();
+    activate();
     activate(i);
     skip();
     p = JSON.parse(JSON.stringify(p));
@@ -458,6 +695,6 @@ function playtest(snap = () => {}) {
   drawPrint(frozen, 0, 0, 320, 180);
   resume();
   check(p.finished, "Resume epilogue");
-  spread(p.issues[0], title);
+  spread(p.issues[2], title);
   return results;
 }

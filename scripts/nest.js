@@ -14,23 +14,49 @@ const coverLines = {
   hotel_13: "post",
   tannery_01: "was",
   tannery_07: "wants",
-  tannery_08: "under"
+  tannery_06: "under",
+  booth: "booth",
+  ashcombe_01: "ash10",
+  ashcombe_02: "ash2",
+  ashcombe_03: "ash4",
+  ashcombe_04: "ash2",
+  ashcombe_05: "ash7",
+  ashcombe_06: "ash1",
+  ashcombe_07: "ash5",
+  ashcombe_08: "ash6",
+  ashcombe_09: "ash3",
+  ashcombe_10: "ash3",
+  ashcombe_11: "ash8",
+  ashcombe_12: "ash8",
+  ashcombe_13: "ash9",
+  ashcombe_14: "ash2",
+  frame12: "ash9"
 };
+const anchors = (n) => (n === 1 ? proof : n === 2 ? ["frame12", "ashcombe_13"] : []);
 const rollFor = (n) =>
   p.photos.filter(
-    (a) => !a.private && (n === 0 ? a.day === 0 : a.day !== 0 && a.id !== "nest_03_look_back")
+    (a) =>
+      !a.private &&
+      !a.personal &&
+      (n === 0
+        ? a.day === 0
+        : n === 1
+          ? a.id === "hotel_09" || (a.day > 0 && a.spot !== "ashcombe")
+          : a.spot === "ashcombe")
   );
 function station(id) {
   if (id === "records") return recordPlayer();
   if (id === "album") return album();
   if (id === "film") return develop();
-  if (id === "desk") return booked() || p.day === 3 ? archive() : desk();
+  if (id === "desk") return booked() ? archive() : desk();
   if (id === "phone") {
     if (p.day !== 2 || !flag("answer")) return message("No new messages");
     fx("VOX_phone_clicks");
     p.flags.call = true;
     done();
-    return playMoment("phone", () => say("clk.10 " + (p.flags.shared ? "half.phone" : "clk.11")));
+    return playMoment("phone", () =>
+      say("think.clicks clk.10 " + (p.flags.shared ? "half.phone" : "clk.11"))
+    );
   }
   if (id === "wall") {
     if (!p.photos.length) return;
@@ -50,18 +76,17 @@ function station(id) {
     return album();
   }
   if (id === "window")
-    return p.day === 3 && flag("receipt")
-      ? ending()
-      : still(p.day === 3 ? "nest_01_c" : "nest_01_a", "Marrowgate • From my window", () => {});
+    return still(p.day === 3 ? "nest_01_c" : "nest_01_a", "Marrowgate • From my window", () => {});
   if (id === "rest") {
-    if (p.day === 2 && p.hung && flag("call")) return sunday();
+    if (p.day === 2 && p.hung && flag("call")) return say("seed.torch", leaveForAshcombe);
     message(objective().text);
   }
 }
 function develop() {
-  if (booked() || p.day === 3 || flag("develop" + p.day)) return album();
-  const n = p.day - 1,
-    roll = rollFor(n);
+  if (booked() || flag("develop" + p.day)) return album();
+  const n = p.day - 1;
+  if (n === 2) return developMarch();
+  const roll = n === 0 ? p.photos.filter((a) => a.day === 0 && !a.private) : rollFor(n);
   fx("darkroom_slosh");
   const contact = () =>
     show({
@@ -75,8 +100,8 @@ function develop() {
           done(null, "Zine desk • Right of the darkroom");
         };
         if (n === 0)
-          return say("c1.02.mags", () =>
-            inspect(photo("hotel_07"), "lights", () => say("lup.1 c1.02.want", finish))
+          return say("seed.sleeve c1.02.mags", () =>
+            inspect(photo("hotel_07"), "lights", () => say("lup.1", finish))
           );
         say("c1.20.dev", finish);
       }
@@ -103,7 +128,7 @@ function archive(back = () => {}) {
   optionMenu(
     "Crowbar Quarterly",
     p.issues.map((issue, n) => [
-      "Issue " + (n ? "One" : "Zero") + " • " + caption[issue.cover],
+      "Issue " + ["Zero", "One", "Two"][n] + " • " + caption[issue.cover],
       () => spread(issue, back)
     ]),
     back
@@ -113,18 +138,13 @@ function desk() {
   if (!flag("develop" + p.day)) return say("c1.02.leave");
   const n = p.day - 1;
   const roll = rollFor(n);
-  const choices = n
-    ? [
-        ...proof,
-        ...roll.filter((a) => people.includes(a.id)).map((a) => a.id),
-        ...roll.filter((a) => !people.includes(a.id) && !proof.includes(a.id)).map((a) => a.id)
-      ]
-    : roll.map((a) => a.id);
+  const fixed = anchors(n);
+  const choices = [...fixed, ...roll.filter((a) => !fixed.includes(a.id)).map((a) => a.id)];
   show({
     kind: "desk",
     n,
     roll: choices.map(photo),
-    selection: n ? [...proof] : [],
+    selection: n === 1 ? [...proof, "tannery_01"] : [...fixed],
     back: () => {}
   });
 }
@@ -134,8 +154,8 @@ function choosePrint() {
   if (!a) return finishDesk();
   const s = w.selection,
     i = s.indexOf(a.id);
-  if (w.n && proof.includes(a.id)) {
-    message("The three clues stay together");
+  if (anchors(w.n).includes(a.id)) {
+    message(w.n === 1 ? "Keep the van, letter and dates" : "Keep both halves of the view");
     return;
   }
   if (i >= 0) s.splice(i, 1);
@@ -148,28 +168,55 @@ function finishDesk() {
   const w = menu;
   if (w.selection.length < 3) return message("Choose three prints");
   const cover = w.selection
-    .filter((id) => coverLines[id] && (!w.n || proof.includes(id)))
+    .filter((id) => coverLines[id] && (w.n !== 1 || [...proof, "tannery_01"].includes(id)))
     .map(photo);
   show({ kind: "cover", roll: cover, selection: [...w.selection], back: () => show(w) });
 }
+// Let the player see who would buy a cover and how much rent the issue would pay.
+function quoteIssue(n, selection, cover) {
+  const page = [cover, ...selection.filter((id) => id !== cover)];
+  const quality = page.reduce((v, id) => v + Math.max(0, photo(id).stars - 2), 0);
+  const requests = page.filter((id) =>
+    ["hooks", "topShelf", "tannery_09", "hotel_12", "booth"].includes(id)
+  ).length;
+  const theme = n === 1 && cover === "hotel_09" ? "wants" : coverLines[cover];
+  const readers =
+    n === 0
+      ? photo(cover).person
+        ? "Regulars"
+        : "Hotel staff"
+      : n === 1
+        ? { was: "Dye crew", wants: "Tenants", under: "Night shift" }[theme]
+        : ["ash1", "ash4", "ash5", "ash6", "ash7"].includes(theme)
+          ? "Families"
+          : theme === "ash9"
+            ? "The Row"
+            : "Porters";
+  const coverSales =
+    { Regulars: 2, "Dye crew": 1, Tenants: 2, Families: 3, "The Row": 1 }[readers] || 0;
+  const earnings =
+    [18, 20, 36][n] + quality + requests * 3 + coverSales + (n === 2 ? 2 * (page.length - 3) : 0);
+  return { n, page, cover, earnings, theme, readers };
+}
 function publish() {
-  const w = menu,
-    n = p.issues.length,
-    cover = w.roll[w.index].id;
-  const page = [cover, ...w.selection.filter((id) => id !== cover)];
-  const earnings = (n ? 33 : 26) + page.reduce((v, id) => v + photo(id).stars * 2, 0);
-  const issue = { n, page, cover, earnings, theme: coverLines[cover] };
+  const issue = quoteIssue(p.issues.length, menu.selection, menu.roll[menu.index].id);
+  const { n, earnings } = issue;
   p.issues.push(issue);
   p.marks += earnings;
   event("publish");
   done();
-  spread(issue, () => {
-    if (!n) return say("zine.0.done zine.0.next");
-    say("zine.1.cov_" + issue.theme + " zine.1.string");
-  });
+  spread(
+    issue,
+    () => {
+      if (!n) return say("zine.0.done zine.0.next");
+      if (n === 2) return say("zine.2.done");
+      say("zine.1.cov_" + issue.theme + " zine.1.string");
+    },
+    true
+  );
 }
-function spread(issue, back) {
-  show({ kind: "spread", issue, roll: [0, 1, 2], back });
+function spread(issue, back, fresh = false) {
+  show({ kind: "spread", issue, roll: [0, 1, 2], back, fresh });
 }
 function paste(id) {
   const old = p.walls.find((w) => w.id === id);
@@ -185,7 +232,7 @@ function paste(id) {
         back: () => say("c1.21." + lastIssue().theme)
       });
     }
-    return show({ kind: "wall", issue, line: "Still here. Still dry.", back: () => {} });
+    return show({ kind: "wall", issue, line: script("wall.here"), back: () => {} });
   }
   if (p.day === 1 && p.walls.length >= 5) return message("Save a wall for the next issue");
 
@@ -193,6 +240,7 @@ function paste(id) {
   p.walls.push({ issue: p.issues.length - 1, id, sales });
   p.marks += sales;
   fx("paste_brush");
+  if (p.day === 2 && p.walls.filter((w) => w.issue === 1).length === 1) sceneMusic("The Round");
   done();
   show({
     kind: "wall",
@@ -202,40 +250,8 @@ function paste(id) {
   });
 }
 function teaShop() {
-  if (p.day === 3) {
-    if (flag("receipt")) return say("sun.stairs");
-    const paid = p.marks >= 120;
-    p.paid = paid;
-    return say(
-      "crowd." + lastIssue().theme + " " + (paid ? "sun.paid1" : "sun.short1 sun.short2"),
-      () => {
-        p.marks = Math.max(0, p.marks - 120);
-        p.flags.receipt = true;
-        fx("coins");
-        done();
-        notice(
-          "Receipt",
-          ["Rookery Row • Top floor", "120 Marks • PAID", "Your new owner", "STERLING-HOLT"],
-          () => say((paid ? "sun.bo_paid" : "sun.bo_short") + " sun.stairs")
-        );
-      }
-    );
-  }
-  if (!flag("tea")) {
-    const theme = p.issues[0].theme;
-    return reply("c1.03", "c1.03.hello", () =>
-      say(
-        "ma." +
-          (["ball", "bed", "chief", "door"].includes(theme) ? theme : "any") +
-          " c1.03.gift c1.03.window c1.03.wall",
-        () => {
-          p.snacks += 2;
-          p.flags.tea = true;
-          done(null, "Paste a copy • Look for a bare wall");
-        }
-      )
-    );
-  }
+  if (p.day === 3) return sundayQueue();
+  if (!flag("tea")) return fridayTea();
   return optionMenu("Ma's Tea • " + p.marks + " Marks", [
     [
       "Rice cake • 2 Marks",
@@ -246,14 +262,14 @@ function teaShop() {
       },
       p.marks < 2
     ],
-    ["Ask for a picture", () => say("ask.ma", () => raiseCamera("row_03"))],
+    ["Ask for a picture", () => raiseCamera("row_03")],
     ["Head back out", () => {}]
   ]);
 }
 function pip() {
   if (flag("brief")) return shop();
   if (!flag("tea") || !pasted()) return message("Meet Ma and paste a copy first");
-  still("hotel_09", "I put the picture of the van on Pip's counter.", () =>
+  still("hotel_09", script("pip.van"), () =>
     reply("c1.04", "c1.04.hi", () =>
       say("c1.04.logo c1.04.cam1 c1.04.cam2 c1.04.cam3 c1.04.brief", () => {
         p.flags.brief = true;
@@ -283,6 +299,7 @@ function shop() {
       () => buy("glass", 12, "Patrol paths revealed"),
       flag("glass") || p.marks < 12
     ],
+    ...(flag("liftPip") ? [] : [[script("pip.title"), liftPip]]),
     ["Save it for the rent", () => say("op.06.skip")]
   ]);
 }
@@ -299,9 +316,7 @@ function tomas() {
     p.flags.reward = true;
     p.film += 12;
     done();
-    return still(photo("tannery_09").pic, "Thirty years in the rafters.", () =>
-      say("c1.19.bat c1.19.roll")
-    );
+    return still(photo("tannery_09").pic, script("tom.bat"), () => say("c1.19.bat c1.19.roll"));
   }
   if (!flag("metTomas")) {
     return say("c1.07.hello", () =>
@@ -319,7 +334,7 @@ function tomas() {
   optionMenu("Tomas", [
     ["Ask for a portrait", () => ask("tomas")],
     [
-      "I'll find that ghost",
+      script("tom.ghost"),
       () => {
         p.flags.staff = true;
         done();
@@ -343,59 +358,21 @@ function distractGuards(o) {
     guard.bearing = Math.atan2(o.y - guard.y, o.x - guard.x);
     guard.alert = 0;
   }
-  if (o.id === "valve")
-    return still(trainPassing() ? "pump_train" : "pump_valve", script("pump.valve"), () => {});
   message("They're looking away • Eight seconds");
 }
-function sunday() {
-  p.day = 3;
-  p.stage = "sunday";
-  enter("rookery_row", 14, 15);
-  chapter("Sunday", "Rent day.", "Seven windows have gone dark.", () => {});
-}
-function ending() {
-  p.stage = "ending";
-  save();
-  fx("knock");
-  say("c1.22.knock", () =>
-    show({
-      kind: "letter",
-      theme: lastIssue().theme,
-      back: () =>
-        still("letter_photo", script("let.photo"), () =>
-          say("let.wall let.photo2 let.photo3 let.photo4", () => {
-            message("P • Look back through the window", 6);
-          })
-        )
-    })
-  );
-}
-function lastShot() {
-  const a = { id: "nest_03_look_back", pic: "nest_03_street", stars: 5, day: 3, ready: true };
-  p.photos.push(a);
-  still("nest_03_gone", "By the time I lower the camera, the car is gone.", () =>
-    say("let.mine c1.22.last", () =>
-      inspect(a, "pass", () =>
-        say("next.1", () => {
-          p.finished = true;
-          p.stage = "complete";
-          save();
-          finale();
-        })
-      )
-    )
-  );
-}
 function finale() {
-  still("next_01_bramble", script("next.card"), () =>
-    optionMenu(
-      "End of Chapter One",
+  optionMenu(
+    script("end.card"),
+    [
+      ["Read your issues", () => archive(finale)],
+      ["All photographs", () => album(p.photos, finale)],
+      ["Letters from readers", () => readerBook(finale)],
       [
-        ["Read your issues", () => archive(finale)],
-        ["All photographs", () => album(p.photos, finale)],
-        ["Title screen", title]
+        p.paid ? "Rent paid • " + p.marks + " left" : p.arrears + " short • Bakery at four",
+        () => receipt(finale)
       ],
-      title
-    )
+      ["Title screen", title]
+    ],
+    title
   );
 }

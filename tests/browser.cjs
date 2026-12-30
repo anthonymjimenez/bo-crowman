@@ -8,7 +8,10 @@ async function test() {
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     let errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("pageerror", (e) => {
+      errors.push(e.message);
+      console.error(e.stack?.slice(0, 450));
+    });
     const file = path.resolve(__dirname, "../Play Bo Crowman.html");
     const url = pathToFileURL(file).href;
     page.on("console", (msg) => {
@@ -26,7 +29,7 @@ async function test() {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Escape");
     const y = await page.evaluate(
-      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.2")).y
+      () => JSON.parse(localStorage.getItem("bo-crowman.chapter-one.4")).y
     );
     if (y >= 16) throw Error("Real keyboard or save did not work");
     // Simulate a player who had pinned the sneak record in v0.1.1.

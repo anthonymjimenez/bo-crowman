@@ -1,0 +1,261 @@
+{
+ "id": "ashcombe.rechall",
+ "spot": "ashcombe",
+ "title": "ASHCOMBE  ·  RECREATION HALL",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  30,
+  22
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  -7,
+  -25,
+  1
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "##############dd##############",
+  "#............................#",
+  "#............................#",
+  "W..........................cc#",
+  "W..........................cc#",
+  "#..........................cc#",
+  "W..........................cc#",
+  "W..........................cc#",
+  "#.........www..............cc#",
+  "W.........www..............cc#",
+  "W.........www..............cc#",
+  "#..........................cc#",
+  "W..........................cc#",
+  "W..................XXX.......#",
+  "#..................XXX.......#",
+  "W.............H..............#",
+  "W...XXrrrrrrrrrrrrrrrrrrXX...#",
+  "#...XXrrrrrrrrrrrrrrrrrrXX...#",
+  "W...XXrrrrrrrrrrrrrrrrrrXX...#",
+  "W...XXhrrrrrrrrrrrrrrrrrXX...#",
+  "#...XXrrrrrrrrrrrrrrrrrrXX...#",
+  "##############################"
+ ],
+ "elevation": [
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000011111111111111111111110000",
+  "000011111111111111111111110000",
+  "000011111111111111111111110000",
+  "000011111111111111111111110000",
+  "000011111111111111111111110000",
+  "000000000000000000000000000000"
+ ],
+ "dark": [
+  "000000000000000000000000000000",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 1.8,
+   "y": 4.0,
+   "r": 2.2,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 1.8,
+   "y": 7.0,
+   "r": 2.2,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 1.8,
+   "y": 10.0,
+   "r": 2.2,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 1.8,
+   "y": 13.0,
+   "r": 2.2,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 1.8,
+   "y": 16.0,
+   "r": 2.2,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 1.8,
+   "y": 19.0,
+   "r": 2.2,
+   "kind": "moon",
+   "name": ""
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    19,
+    13,
+    21,
+    14
+   ],
+   "name": "Piano, lid up",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    27,
+    3,
+    28,
+    12
+   ],
+   "name": "Chairs, stacked against the mural wall",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    29,
+    2,
+    29,
+    13
+   ],
+   "name": "The residents' mural",
+   "kind": "counter",
+   "label": null,
+   "show": false
+  }
+ ],
+ "connections": [
+  {
+   "id": "r.doors",
+   "x": 14,
+   "y": 0,
+   "to": "ashcombe.corridor",
+   "kind": "double doors to the corridor",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.6
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "ash.sub.05",
+   "x": 3,
+   "y": 2,
+   "name": "The recreation hall",
+   "short": "A5",
+   "tier": "Notable",
+   "frm": [
+    3,
+    2
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "ash.sub.06",
+   "x": 28,
+   "y": 8,
+   "name": "The mural: the Perch, still standing",
+   "short": "A6",
+   "tier": "Legendary",
+   "frm": [
+    22,
+    8
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "ash.item.01",
+   "x": 20,
+   "y": 12,
+   "name": "Sheet music: Christmas dance, 1961 (Take/Leave)",
+   "short": "I01"
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [],
+ "notes": [
+  "No threat here on purpose: after the corridor the player gets a big, quiet room and the mural. The stage is a hiding place and a vantage."
+ ]
+}

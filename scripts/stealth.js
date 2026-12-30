@@ -1,10 +1,15 @@
 function makeGuards() {
+  if (m.spot === "ashcombe" && flag("returnTrip")) return [];
   const shifted = flag("shift");
   return m.guards
     .filter((g) => (g.phase === "post" ? shifted : !shifted || g.id !== "guard.marlo"))
     .map((g) => {
       const a = g.waypoints[0],
-        profile = DB.guards.find((o) => o.id === g.id);
+        profile = DB.guards.find((o) => o.id === g.id) || {
+          hearing_mult: g.id === "guard.dog" ? 1.25 : 0.85,
+          vision_range: g.cone_tiles,
+          standoff_opponent: "opp.nightwatch"
+        };
       return {
         ...g,
         x: a.x,
@@ -15,6 +20,7 @@ function makeGuards() {
         heard: 0,
         awake: 0,
         sleeping: !!g.sleep,
+        dismissed: g.id === "guard.hoteldog" && flag("metChief"),
         index: 0,
         wait: a.wait_s,
         hears: +profile.hearing_mult,
@@ -50,7 +56,7 @@ function visible(g) {
   );
 }
 function noise(o, r, flash = false) {
-  if (!flash && trainPassing()) return;
+  if (!flash && m.spot !== "ashcombe" && trainPassing()) return;
   if (o === p && flag("socks") && !flash) r *= 0.55;
   for (const g of guards) {
     if (g.grace > 0 || g.alert >= 100 || g.dismissed) continue;

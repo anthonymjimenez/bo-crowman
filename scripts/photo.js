@@ -6,7 +6,10 @@ const protectedShots = [
   "hotel_06",
   "hotel_09",
   ...proof,
-  "nest_03_look_back"
+  "tannery_01",
+  "ashcombe_01",
+  "ashcombe_13",
+  "hooks"
 ];
 const people = ["lane_01_tomas", "lane_02_dee", "row_04_stall"];
 const sitter = { lane_01_tomas: "tomas", lane_02_dee: "dee", row_04_stall: "stall" };
@@ -24,11 +27,15 @@ function scenes() {
     .filter((o) => o.kind === "subject")
     .map((o) => ({ ...o, id: idFor(o) }))
     .filter((o) => caption[o.id]);
+  if (m.spot === "ashcombe") return arr.filter((o) => o.id !== "ashcombe_13" || flag("roll"));
   if (m.id === "tannery_lane") arr.push(walkOn(9, 7, "lane_01_tomas"));
   if (m.id === "tannery.yard") arr.push(walkOn(54, 17, "lane_02_dee"));
   if (m.spot === "hotel") {
     if (!seen("hotel_01")) return arr.filter((o) => o.id === "hotel_01");
-    if (!flag("demo")) return arr.filter((o) => o.id !== "hotel_09");
+    if (!flag("demo"))
+      return arr.filter(
+        (o) => o.id !== "hotel_09" && !(o.id === "hotel_12" && (flag("noChief") || seen("booth")))
+      );
     return arr.filter((o) => o.id === "hotel_09");
   }
   return arr;
@@ -38,14 +45,26 @@ function candidates() {
     .filter(
       (o) =>
         !seen(o.id) &&
+        !(o.id === "ashcombe_12" && flag("lowered")) &&
         (p.film || protectedShots.includes(o.id)) &&
         dist(o, p) < (o.id === "hotel_01" ? 14 : 6.7)
     )
-    .sort((a, b) => dist(a, p) - dist(b, p));
+    .sort((a, b) => {
+      const main =
+        m.id === "tannery.catwalks"
+          ? !seen("tannery_07")
+            ? "tannery_07"
+            : seen("tannery_01")
+              ? "tannery_06"
+              : "tannery_01"
+          : m.id === "ashcombe.tower" && flag("roll") && p.y >= 13
+            ? "ashcombe_13"
+            : "";
+      return (b.id === main) - (a.id === main) || dist(a, p) - dist(b, p);
+    });
 }
 function raiseCamera(fixed) {
   if (!flag("camera")) return message("Mags has the camera");
-  if (p.stage === "ending") return startMatch("nest_03_look_back");
   const list = candidates(),
     id = typeof fixed === "string" ? fixed : fixed?.id || list[0]?.id;
   if (id && id !== "hotel_01" && !seen("hotel_01")) return message("First shot • The ballroom");
@@ -55,13 +74,19 @@ function raiseCamera(fixed) {
     );
   if (seen(id)) return still(photo(id).pic, caption[id], () => {});
   if (sitter[id] && !flag("ask." + sitter[id])) return message("E • Ask first");
+  if (id === "hotel_12" && !flag("chiefOK")) return meetChief();
+  if (id === "row_03" && !flag("ask.ma")) {
+    p.flags["ask.ma"] = true;
+    return say("ask.ma", () => raiseCamera(id));
+  }
+  if (id === "ashcombe_12" && !flag("clockPhoto")) return clockPortrait();
   if (id === "hotel_06" && !flag("mark")) {
-    if (dist(p, marker(hDoor)) < 5) return doorScene();
-    return message("Move closer to the bolt");
+    if (dist(p, marker(rota)) < 5) return shiftBoard();
+    return message("Move closer to the rota");
   }
   if (id === "hotel_04" && !flag("bell")) return message("E • Ring the bell first");
   if (id === "tannery_01" && !flag("family")) return say("vat.need");
-  if (id === "tannery_08" && (!seen("tannery_01") || !seen("tannery_07"))) return say("pump.need");
+  if (id === "tannery_06" && (!seen("tannery_01") || !seen("tannery_07"))) return say("pump.need");
   if (!p.film && !protectedShots.includes(id)) {
     fx("camera_empty");
     return message(
@@ -74,7 +99,7 @@ function raiseCamera(fixed) {
     aim = {
       id,
       timer: 0,
-      zoom: [1, 2, 3].find((z) => !images[id + "_x" + z]) || 1,
+      zoom: id.startsWith("ashcombe_") ? 1 : [1, 2, 3].find((z) => !images[id + "_x" + z]) || 1,
       dx: 0,
       dy: 0,
       flash: false
@@ -84,9 +109,16 @@ function raiseCamera(fixed) {
     toast = null;
     fx("camera_raise");
   };
+  if (id === "hotel_07" && !p.preview && !flag("dance")) {
+    p.flags.dance = true;
+    return say("dance.1 dance.2 dance.3", () => {
+      fx("VOX_mags_clicks_near");
+      playMoment("waltz", () => raiseCamera("hotel_07"), 3.25);
+    });
+  }
   if (id === "hotel_07" && !flag("askedMags")) {
     p.flags.askedMags = true;
-    return say("mag.1 mag.2 mag.3", start);
+    return say("mag.1 mag.2 mag.3 think.window", start);
   }
   start();
 }
@@ -99,14 +131,18 @@ function selectedPic(a) {
   if (a.id === "hotel_01" && a.timer >= 8) return "hotel_01_mags";
   if (a.id === "lane_01_tomas" && a.timer < 2.5) return "lane_01_tomas_stiff";
   if (a.id === "tannery_01" && trainPassing()) return "tannery_01_train";
-  if (a.id === "hotel_06" && a.timer > 4) return "hotel_06_mags";
+  if (a.id === "hotel_06") return a.timer > 4 ? "rotaMags" : "rotaLate";
+  if (a.id === "hooks") return "school_coat_hooks";
+  if (a.id === "booth") return "hotel_04";
+  if (a.id === "tannery_06") return "officeDates";
+  if (a.id.startsWith("ashcombe_") && a.zoom > 1) return a.id + "_x" + a.zoom;
   return images[a.id + "_x" + a.zoom] ? a.id + "_x" + a.zoom : a.id;
 }
 function cycleZoom(step = 1) {
   if (
     !aim ||
     aim.match ||
-    aim.id === "hotel_01" ||
+    ["hotel_01", "hotel_06", "tannery_06"].includes(aim.id) ||
     (!images[aim.id + "_x1"] && !images[aim.id + "_x3"])
   )
     return;
@@ -121,13 +157,14 @@ function cycleSubject() {
   raiseCamera(next);
 }
 function startMatch(id) {
+  if (id === "frame12" && sound.ctx && prefs.music) warmRecord("Frame Twelve").catch(() => {});
   aim = {
     id,
     timer: 0,
     match: true,
     zoom: 1,
     dx: id === "tannery_01" ? -34 : 36,
-    dy: id === "nest_03_look_back" ? 18 : -18,
+    dy: id === "frame12" ? 18 : -18,
     locked: false
   };
   keys.clear();
@@ -137,8 +174,8 @@ function startMatch(id) {
 }
 const matches = {
   hotel_01: ["hotel_01", "hotel_01_then", "Line up the balcony"],
-  tannery_01: ["tannery_01", "tannery_01_then_hatch", "Match the rims of the vats"],
-  nest_03_look_back: ["nest_03_look_back", "nest_03_street", "Line up the windows"]
+  tannery_01: ["tannery_01", "tannery_01_then", "Match the rims of the vats"],
+  frame12: ["ashcombe_13", "marchSky", "Frame 12 • Line up the rail"]
 };
 function moveAim(dx, dy) {
   const a = aim;
@@ -149,7 +186,8 @@ function moveAim(dx, dy) {
   if (a.match && Math.abs(a.dx) <= snap && Math.abs(a.dy) <= snap) {
     a.dx = a.dy = 0;
     a.locked = true;
-    fx("then_lock");
+    if (a.id === "frame12") sceneMusic("Frame Twelve");
+    else fx("then_lock");
     keys.clear();
   }
 }
@@ -177,13 +215,11 @@ function finishMatch() {
   fx("Photo");
   p.flash = t;
   p.cameraDown = t + 0.58;
-  if (a.id === "nest_03_look_back") return lastShot();
+  if (a.id === "frame12") return finishTwelve();
   photo(a.id).then = matches[a.id][1];
   if (a.id === "tannery_01") {
-    p.stage = "friday";
-    p.flags.hatch = true;
-    done();
-    return still("tannery_01_hatch", script("vat.hatch"), () => say("vat.below"));
+    p.stage = "tannery";
+    return done(null, "The dates • On the office desk");
   }
   p.stage = "hotel";
   done();
@@ -208,13 +244,15 @@ function shoot() {
     pic = selectedPic(a);
   const person =
     people.includes(id) ||
+    id === "ashcombe_12" ||
+    pic === "rotaMags" ||
     pic === "hotel_01_mags" ||
     entranceStep(a) != null ||
     ["hotel_07", "hotel_12", "tannery_04", "tannery_06", "tannery_09"].includes(id);
   const score =
     1 +
     Number(Math.abs(a.dx) < 10 && Math.abs(a.dy) < 6) +
-    Number(pic === id || a.id === "hotel_01") +
+    Number(pic === id || a.zoom === 2 || a.id === "hotel_01") +
     Number(!a.flash || light(p) === "dark") +
     Number(person);
   p.photos.push({
@@ -226,6 +264,7 @@ function shoot() {
     flash: a.flash,
     person,
     stars: score,
+    moment: a.timer,
     day: p.day,
     spot: m.spot,
     ready: false
@@ -247,28 +286,40 @@ function shoot() {
       )
     );
   }
+  if (id.startsWith("ashcombe_")) return ashPhoto(id);
   if (id === "hotel_06") return demolition();
   if (id === "hotel_07") {
-    save();
-    return say("mag.4");
+    return say("mag.4", () =>
+      optionMenu(
+        "Mags by the window",
+        [
+          [script("print.one"), () => say("print.ask print.ok", () => done())],
+          [
+            script("print.two"),
+            () => {
+              photo(id).personal = true;
+              say("print.keep print.us", () => done());
+            }
+          ]
+        ],
+        null
+      )
+    );
   }
   if (id === "tannery_01") {
     p.stage = "vats";
     save();
     return startMatch(id);
   }
-  if (id === "tannery_08") {
-    fx("shift_bell");
-    p.flags.shift = true;
-    done();
-    return inspect(photo(id), "bolt", () => playMoment("doors", () => say("lup.3 out.way")));
+  if (id === "tannery_06") {
+    p.stage = "dates";
+    save();
+    return officeLens();
   }
-  done(null, caption[id] + " • " + score + " stars");
+  done(null, caption[id] + " • Kept");
   if (id === "hotel_09") return message("Sterling-Holt • West edge, then Space");
   if (id === "lane_01_tomas") return say("ask.tom2");
   if (id === "tannery_07") return still(pic, script("office.letter"), () => say("desk.reveal"));
-  if (id === "tannery_06")
-    return inspect(photo(id), "plan", () => still("plan_two_crosses", script("lup.4"), () => {}));
   if (!p.day) {
     const lines = {
       hotel_02: "roll.chan",
@@ -278,7 +329,7 @@ function shoot() {
       hotel_08: "pro.03.legend",
       hotel_10: "roll.bed roll.bed2 roll.bed3",
       hotel_11: "roll.chair roll.chair2 roll.chair3",
-      hotel_12: "roll.chief roll.chief2 roll.chief3",
+
       hotel_13: "roll.post roll.post2"
     };
     if (lines[id])
@@ -328,13 +379,38 @@ function drawPrint(a, x, y, w, h, then = false) {
       if (scale >= 0.6) block(xx, yy, Math.max(1, r(scale)), Math.max(1, r(scale)), cream);
     }
   }
+  if (a.id.startsWith("ashcombe_") && !then && (a.pic === a.id || a.pic === a.id + "_x1")) {
+    const layer = {
+      ashcombe_01: "torch",
+      ashcombe_03: "worklamp",
+      ashcombe_07: "moon",
+      ashcombe_13: "city"
+    }[a.id];
+    if (layer) {
+      const elapsed = a.moment ?? a.timer ?? 0;
+      const power = prefs.flashSafe ? 0.32 : 0.31 - 0.28 * Math.cos(elapsed * 1.12);
+      g.save();
+      g.globalCompositeOperation = "screen";
+      g.globalAlpha *= power;
+      g.drawImage(
+        images[a.id + "_" + layer + (layer === "city" ? "_lights" : "_light")],
+        pad - (a.dx || 0),
+        pad * 0.56 - (a.dy || 0),
+        320 - pad * 2,
+        180 - pad * 1.12,
+        r(x),
+        r(y),
+        w,
+        h
+      );
+      g.restore();
+    }
+  }
   if (a.flash) block(x, y, w, h, "#ffe5ac1c");
 }
 const clues = {
   lights: [251, 112, "Window behind Mags"],
-  bolt: [162, 101, "Inspect the bolt"],
-  plan: [231, 124, "On the office desk"],
-  pass: [135, 102, "Check the dashboard"]
+  plan: [231, 124, "On the office desk"]
 };
 function clueCentre(a, clue) {
   const [cx, cy, name] = clues[clue];

@@ -263,6 +263,15 @@ function update(dt) {
   t += dt;
   shake = Math.max(0, shake - dt);
   updateMusic();
+  if (
+    menu?.kind === "thought" &&
+    t - menu.since > (prefs.slow ? 1.7 : 1) * (1.65 + menu.line.length * 0.048)
+  ) {
+    const next = menu.back;
+    close();
+    next();
+    return;
+  }
   if (menu?.kind === "lens") {
     let v = motion();
     if (v.x || v.y) locate(menu.lx + dt * v.x * 110, menu.ly + dt * v.y * 110);
@@ -286,7 +295,7 @@ function update(dt) {
   }
   const trainBefore = trainPassing();
   p.train = (p.train + dt) % 52;
-  if (!trainBefore && trainPassing()) fx("train_pass");
+  if (m.spot !== "ashcombe" && !trainBefore && trainPassing()) fx("train_pass");
   tick += dt;
   p.played += dt;
   advanceBo(dt);
@@ -306,7 +315,14 @@ function update(dt) {
   if (menu) return;
   if (!flight) storyCheck();
   if (menu || aim) return;
-  if (inSpot() && light(p) === "dark" && !p.torch && !p.hidden) {
+  if (
+    inSpot() &&
+    !flag("returnTrip") &&
+    m.id !== "ashcombe.tower" &&
+    light(p) === "dark" &&
+    !p.torch &&
+    !p.hidden
+  ) {
     p.dark += dt;
     if (p.dark > TUNE("nerve.dark.delay")) damage(TUNE("nerve.dark.drain") * dt);
   } else p.dark = 0;

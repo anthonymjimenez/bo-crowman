@@ -492,16 +492,19 @@ function takeThursday() {
       "click",
       () => {
         if (t - (p.flash ?? -1) > 0.9) fx("Photo");
-        say("pose.after" + pose, () => message("Mrs Pell • West, above the fire escape"));
+        say("pose.after" + pose + " seed.mags1 seed.bo1", () =>
+          message("Mrs Pell • West, above the fire escape")
+        );
       },
       1.55
     );
   };
-  talk(
-    "mags",
-    script("rd.p3"),
-    [0, 1, 2].map((i) => [script("pose." + i), choose(i)]),
-    1
+  say("rd.p3 think.thursday", () =>
+    optionMenu(
+      "One for Thursday",
+      [0, 1, 2].map((i) => [script("pose." + i), choose(i)]),
+      null
+    )
   );
 }
 function shareBiscuit() {
@@ -565,31 +568,17 @@ function momentScreen(w) {
   const e = elapsedScene(),
     scene = w.scene;
   if (scene === "develop") darkroomReveal(w);
-  else if (scene === "doors") {
-    grid(320, 180, true);
-    const step = prefs.flashSafe ? 1 : clamp((e - 0.36) * 1.65, 0, 1);
-    const showDoor = (id, x, where) => {
-      block(x, 35, 147, 100, paper);
-      drawPrint(photo(id), x + 3, 38, 141, 80);
-      textAt(where, x + 7, 122, ink);
-      sprite("tape_mint", x + 52, 31);
-    };
-    showDoor("hotel_06", 9, "The Perch • Thursday");
-    fade(step, () => showDoor("tannery_08", 164, "Halvorsen • Friday"));
-    if (step === 1) {
-      center("Three toes and a heel.", 152, paper);
-      textAt("▸", 304, 163, gold);
-    }
-  } else {
+  else if (["radiator", "shelf", "pages", "straighten"].includes(scene)) storyMoment(scene, e);
+  else {
     block(0, 0, 320, 8, black);
     block(0, 165, 320, 15, black);
     if (scene === "click") {
       if (e > 0.7 && e < 0.88 && !prefs.flashSafe) shade("#100918cc");
       corners(42, 28, 236, 113);
     }
-    if (scene === "goodbye" && e > 1.33) center("Two clicks from the stairwell.", 167, paper);
+    if (scene === "goodbye" && e > 1.33) center(script("night.two"), 167, paper);
     if (scene === "phone") {
-      center(e < 1.2 ? "A breath." : "Two small clicks.", 167, paper);
+      center(e < 1.2 ? script("night.breath") : script("night.clicks"), 167, paper);
       if (e >= 1.2) textAt("▸", 303, 167, gold);
     }
     if (scene === "quiet") {

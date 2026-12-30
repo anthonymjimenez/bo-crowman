@@ -17,7 +17,7 @@ const dir = (x, y) => {
 const point = (x, y) => ({ x, y }),
   round = (p) => point(Math.round(p.x), Math.round(p.y));
 const position = (p) => [Math.round(p.x), Math.round(p.y)];
-const saveKey = "bo-crowman.chapter-one.2",
+const saveKey = "bo-crowman.chapter-one.4",
   prefKey = "bo-crowman.prefs.1";
 function read(key) {
   try {
@@ -89,9 +89,11 @@ function event(type, details = "") {
   events.dispatchEvent(new CustomEvent(type, { detail: details }));
 }
 function newGame(preview = false) {
+  sound.scene = null;
+  prepareChapterArt();
   const v = DB.tuning;
   p = {
-    version: 2,
+    version: 4,
     day: 0,
     preview,
     stage: "stall",
@@ -135,9 +137,10 @@ function newGame(preview = false) {
     return;
   }
   enter("rookery_row", 33, 16);
-  chapter("Thursday", "Marrowgate • Three parcels left", "The last run before tea.", () =>
-    message("Arrows to walk • E at the umbrella stall")
-  );
+  chapter("Thursday", "Marrowgate • Three parcels left", script("intro.tea"), () => {
+    sceneMusic("The Round");
+    message("Arrows to walk • E at the umbrella stall");
+  });
 }
 function save() {
   if (!p || p.preview) return false;
@@ -156,6 +159,7 @@ function save() {
   return false;
 }
 function resume() {
+  sound.scene = null;
   p = structuredClone(saved);
   recoverPrint();
   const snapshot = p.guardState;
@@ -165,8 +169,12 @@ function resume() {
   guards = snapshot || guards;
   tick = p.clock || 0;
   if (p.pendingPose) return takeThursday();
+  if (p.pendingArrival) return ashArrival(p.pendingArrival);
   if (p.finished) finale();
-  else if (p.stage === "ending") ending();
+  else if (p.stage === "twelve") startMatch("frame12");
+  else if (p.stage === "dates") officeLens();
+  else if (p.stage === "roll") recoverRoll();
+  else if (p.stage === "rent") rentDay();
   else if (p.stage === "vats") startMatch("tannery_01");
   else if (p.stage === "align") startMatch("hotel_01");
   else message("Film loaded • " + rooms[m.id]);
@@ -250,20 +258,26 @@ function enter(id, x, y, loading = false) {
   if (inSpot() && (was !== m.spot || !p.entry || p.entry.place.split(".")[0] !== m.spot)) {
     p.checkpoint = p.entry = snapSaved();
   }
+  if (m.spot === "ashcombe") {
+    p.checkpoint = snapSaved();
+    if (flag("returnTrip")) p.nerve = Math.max(p.nerve, 55);
+  }
   if (id === "nest_loft") {
     p.sneak = false;
     p.nerve = 100;
     p.stamina = TUNE("stamina.max");
     p.pebbles = TUNE("inventory.pebble_cap");
   }
-  if (id === "tannery_lane" && was === "tannery" && seen("tannery_08")) p.flags.returned = true;
+  if (id === "tannery_lane" && was === "tannery" && dated()) p.flags.returned = true;
   event("Enter", id);
   const first = !flag(id);
   p.flags[id] = true;
+  if (first && (id === "ashcombe.grounds" || id === "ashcombe.tower")) p.pendingArrival = id;
   save();
   if (first) arrival(id);
 }
 const names = {
+  surveyor: "Surveyor",
   bo: "Bo",
   mags: "Mags",
   ma: "Ma",
@@ -281,7 +295,7 @@ const names = {
 };
 const script = (id) => DB.script[id][1];
 function say(ids, next = () => {}) {
-  const list = ids.split(" ");
+  const list = ids.trim().split(/\s+/).filter(Boolean);
   function step() {
     if (!list.length) {
       next();
@@ -289,8 +303,10 @@ function say(ids, next = () => {}) {
     }
     const id = list.shift(),
       [who, line, pose] = DB.script[id];
-    if (who === "–") return chapter("", line, "", step);
+    if (who === "thought") return show({ kind: "thought", line, back: step, id });
+    if (who === "card") return chapter("", line, "", step);
     talk(who, line, null, pose || 0, step);
+    menu.id = id;
     menu.beforeGift = id.startsWith("op.04.") || id === "op.05.give";
   }
   step();
@@ -307,7 +323,7 @@ function reply(id, question, next) {
         say(id + ".r" + i, next);
       }
     ]),
-    1
+    DB.script[question][2] || 1
   );
 }
 function done(stage, tip) {
@@ -323,15 +339,19 @@ function still(pic, line, back) {
   show({ kind: "still", pic, line, back });
 }
 function arrival(id) {
+  if (m.spot === "ashcombe") return ashArrival(id);
   switch (id) {
     case "hotel.lobby":
-      say("op.04.w1 op.04.m1 op.04.w2 op.04.m2 op.04.w3 op.04.scout op.05.give", () => {
-        fx("camera_open");
-        playMoment("handoff", () => say("op.05.give2", () => done()), 1.6);
-      });
+      say(
+        "op.risk op.04.w1 op.04.m1 op.04.w2 op.04.m2 op.04.w3 op.04.scout op.05.give think.handoff",
+        () => {
+          fx("camera_open");
+          playMoment("handoff", () => say("op.05.give2", () => done()), 1.6);
+        }
+      );
       break;
     case "hotel.ballroom":
-      say("pro.03.rain pro.03.raise");
+      say("think.perch pro.03.rain pro.03.raise");
       break;
     case "hotel.subbasement":
       say("pro.07.cold", () => message("L • Torch   Follow the pipes"));
@@ -344,9 +364,6 @@ function arrival(id) {
       break;
     case "tannery.catwalks":
       say("vat.map");
-      break;
-    case "tannery.basement":
-      if (!seen("tannery_08")) say("pump.map");
       break;
   }
 }

@@ -48,9 +48,10 @@ function endEncounter(f, outcome, special) {
     message("A narrow escape");
     return;
   }
-  if (!won && m.spot !== "hubs") bail(true);
+  if (!won && m.spot !== "hubs" && guard.id !== "dee") bail(true);
   talk(f.portrait, response(f, special || outcome), null, won ? 2 : 3, () => {
-    if (won) f.success?.();
+    if (won && guard.id === "guard.hoteldog") meetChief();
+    else if (won) f.success?.();
     save();
   });
 }
@@ -79,7 +80,7 @@ function attempt(f, action, evidence) {
       !!f.opp.weakness_tags &&
       subjects[evidence.id.replace("_", ".sub.")]?.evidence_tag === f.opp.weakness_tags;
     if (accepted) special = "evidence_win";
-    else feedback = "That's a nice photo. What's it got to do with me?";
+    else feedback = script("st.evidence");
   }
   if (action === "offer") {
     if (!evidence) {
@@ -99,7 +100,7 @@ function attempt(f, action, evidence) {
           ]);
       }
       if (!picks.length) {
-        f.line = "Nothing in the satchel to offer.";
+        f.line = script("st.empty");
         return;
       }
       return optionMenu("Make an offer", picks, () => show(f));
@@ -118,18 +119,18 @@ function attempt(f, action, evidence) {
   }
   if (action === "bluff") {
     accepted = Math.random() * 100 < cfg.bluffMin + p.nerve / 2;
-    feedback = accepted ? "Wait. They sent you? Nobody told me." : response(f, "bluff_fail");
+    feedback = accepted ? script("st.bluff") : response(f, "bluff_fail");
   }
   if (action === "distract") {
     if (f.used) return;
     f.used = true;
     skip = true;
-    feedback = "What was that? …You get another turn.";
+    feedback = script("st.distract");
   }
   if (action === "flee") {
     if (Math.random() * 100 < f.flee) return endEncounter(f, "flee");
     accepted = false;
-    feedback = "Nice try. We're still talking.";
+    feedback = script("st.flee");
   }
   let amount = 0;
   if (accepted) {

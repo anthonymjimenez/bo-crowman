@@ -78,3 +78,4 @@ VOX_sleepydog_line_01
 VOX_stall_line_01
 VOX_tomas_line_01
 VOX_tomas_line_02
+VOX_mags_clicks_far

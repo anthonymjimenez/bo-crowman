@@ -1,0 +1,559 @@
+{
+ "id": "ashcombe.ward",
+ "spot": "ashcombe",
+ "title": "ASHCOMBE  ·  THE WARD",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  36,
+  14
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  -20,
+  -44,
+  2
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "##W##W##W##W##W##W##W##W##W##W##W###",
+  "#...............S..................#",
+  "#.cchcchcchcchcchcchcchcchcchcchcch#",
+  "#.cc.cc.cc.cc.cc.cc.cc.cc.cc.cc.cc.#",
+  "#..................................#",
+  "#.......xxxxxxxxxxxxxxxxxxxx.......#",
+  "#.................................S#",
+  "#..................................#",
+  "#.......xxxxxxxxxxxxxxxxxxxx.......#",
+  "#..................................#",
+  "#.cc.cc.cc.cc.cc.cc.cc.cc.cc.cc.cc.#",
+  "#.cc.cc.cc.cc.cc.cc.cc.cc.cc.cc.cc.#",
+  "#v.................................#",
+  "####################################"
+ ],
+ "elevation": [
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000",
+  "000000000000000000000000000000000000"
+ ],
+ "dark": [
+  "000000000000000000000000000000000000",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "011111111111111111111111111111111110",
+  "000000000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 6.0,
+   "y": 1.6,
+   "r": 2.0,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 18.0,
+   "y": 1.6,
+   "r": 2.0,
+   "kind": "moon",
+   "name": ""
+  },
+  {
+   "x": 30.0,
+   "y": 1.6,
+   "r": 2.0,
+   "kind": "moon",
+   "name": ""
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    2,
+    10,
+    3,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    5,
+    2,
+    6,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    5,
+    10,
+    6,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    8,
+    2,
+    9,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    8,
+    10,
+    9,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    11,
+    2,
+    12,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    11,
+    10,
+    12,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    14,
+    2,
+    15,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    14,
+    10,
+    15,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    17,
+    2,
+    18,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    17,
+    10,
+    18,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    20,
+    2,
+    21,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    20,
+    10,
+    21,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    23,
+    2,
+    24,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    23,
+    10,
+    24,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    26,
+    2,
+    27,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    26,
+    10,
+    27,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    29,
+    2,
+    30,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    29,
+    10,
+    30,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    32,
+    2,
+    33,
+    3
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  },
+  {
+   "rect": [
+    32,
+    10,
+    33,
+    11
+   ],
+   "name": "Bed, stripped",
+   "kind": "furn",
+   "label": null,
+   "show": false
+  }
+ ],
+ "connections": [
+  {
+   "id": "w.chute",
+   "x": 1,
+   "y": 12,
+   "to": "ashcombe.grounds",
+   "kind": "laundry chute",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.5
+   ],
+   "oneway": false
+  },
+  {
+   "id": "w.stair",
+   "x": 34,
+   "y": 6,
+   "to": "ashcombe.corridor",
+   "kind": "stair down to the corridor",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    -0.9,
+    -0.8
+   ],
+   "oneway": false
+  },
+  {
+   "id": "w.tower",
+   "x": 16,
+   "y": 1,
+   "to": "ashcombe.tower",
+   "kind": "tower stair",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.6
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "ash.sub.07",
+   "x": 5,
+   "y": 2,
+   "name": "Second bed on the left: made",
+   "short": "A7",
+   "tier": "Notable",
+   "frm": [
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "ash.item.02",
+   "x": 29,
+   "y": 11,
+   "name": "A locker key on a string (Take/Leave)",
+   "short": "I02"
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "B",
+   "note": "up the chute, between the creaking boards, to the tower stair",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 1,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 1,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 14,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 2,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 1,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "A",
+   "note": "from the corridor stair",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 34,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 30,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 24,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 2,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 1,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "No guard; the floor is the threat. Creaking boards (red) run down the middle; the quiet line hugs the beds.",
+  "Every route meets here, at the tower stair."
+ ]
+}

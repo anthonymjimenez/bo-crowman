@@ -1,0 +1,386 @@
+{
+ "id": "ashcombe.hall",
+ "spot": "ashcombe",
+ "title": "ASHCOMBE  ·  ENTRANCE HALL AND SITE OFFICE",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  30,
+  22
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  11,
+  -20,
+  0
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "##########WW######WW##########",
+  "#............................#",
+  "#.h.........SSSSSS.........h.#",
+  "#...........SSSSSS...........#",
+  "#...........SSSSSS......XX...#",
+  "#...........SSSSSS......XX...#",
+  "#...........SSSSSS...........#",
+  "#X...........................#",
+  "#X...........................#",
+  "#X................cc.........#",
+  "#X................cc.........#",
+  "#X...........................#",
+  "#X...................#########",
+  "#....................#......##",
+  "#....................#.cccc.##",
+  "#....................d.cccc.##",
+  "#....................#......##",
+  "#....................#......##",
+  "#...S................#......##",
+  "#....................#########",
+  "#...........H................#",
+  "#############LLLL#############"
+ ],
+ "elevation": [
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000",
+  "000000000000000000000000000000"
+ ],
+ "dark": [
+  "000000000000000000000000000000",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "011111111111111111111100000010",
+  "011111111111111111111100000010",
+  "011111111111111111111100000010",
+  "011111111111111111111100000010",
+  "011111111111111111111100000010",
+  "011111111111111111111100000010",
+  "011111111111111111111111111110",
+  "011111111111111111111111111110",
+  "000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 14.5,
+   "y": 1.5,
+   "r": 2.6,
+   "kind": "moon",
+   "name": "high windows over the landing"
+  },
+  {
+   "x": 24.5,
+   "y": 14.5,
+   "r": 3.2,
+   "kind": "warm",
+   "name": "work lamp (hard white)"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    23,
+    14,
+    26,
+    15
+   ],
+   "name": "Site office desk: site dates, thermos, hard hat",
+   "kind": "counter",
+   "label": "OFFICE",
+   "show": true
+  },
+  {
+   "rect": [
+    1,
+    7,
+    1,
+    12
+   ],
+   "name": "Board of ward names, letters missing",
+   "kind": "counter",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    24,
+    4,
+    25,
+    5
+   ],
+   "name": "Benches, stacked",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    18,
+    9,
+    19,
+    10
+   ],
+   "name": "Wheelchair",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "h.fanlight",
+   "x": 12,
+   "y": 20,
+   "to": "ashcombe.grounds",
+   "kind": "fanlight (back out)",
+   "who": "bo",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.6
+   ],
+   "oneway": false
+  },
+  {
+   "id": "h.stair",
+   "x": 14,
+   "y": 2,
+   "to": "ashcombe.corridor",
+   "kind": "main stair up to the long corridor",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    0.6
+   ],
+   "oneway": false
+  },
+  {
+   "id": "h.base",
+   "x": 4,
+   "y": 18,
+   "to": "ashcombe.basement",
+   "kind": "basement stair",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.6
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "ash.sub.04",
+   "x": 1,
+   "y": 9,
+   "name": "Board of ward names, letters missing",
+   "short": "A4",
+   "tier": "Notable",
+   "frm": [
+    6,
+    9
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "ash.sub.10",
+   "x": 24,
+   "y": 14,
+   "name": "The site dates on the desk (evidence)",
+   "short": "A10",
+   "tier": "Legendary",
+   "frm": [
+    22,
+    15
+   ]
+  },
+  {
+   "kind": "cp",
+   "id": "ash.cp.02",
+   "x": 3,
+   "y": 3,
+   "name": "Coat cupboard by the stair",
+   "short": "CP2"
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [
+  {
+   "id": "guard.surveyor1",
+   "name": "Surveyor (at the desk)",
+   "phase": "pre",
+   "mode": "loop",
+   "waypoints": [
+    {
+     "x": 24,
+     "y": 16,
+     "wait_s": 0,
+     "face": "W"
+    }
+   ],
+   "speed_tiles_s": 0.0,
+   "cycle_s": 40,
+   "cone_tiles": 6.0,
+   "cone_deg": 60,
+   "sleep": {
+    "period_s": 40,
+    "awake_s": 14,
+    "phase_s": 0
+   },
+   "note": "Reads the site dates at his desk. Looks up at the hall through the booth door now and then; the names board side stays dark."
+  }
+ ],
+ "routes": [
+  {
+   "id": "A",
+   "note": "along the dark side, under the board, up the stair",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 12,
+      "y": 20,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 17,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 12,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 14,
+      "y": 2,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "note": "up from the basement",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 4,
+      "y": 18,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 5,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 6,
+      "y": 10,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 6,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 13,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The first lit room inside is Sterling-Holt's: flat white light, a thermos, the site dates. Getting the A10 picture means standing in the booth door while he reads.",
+  "The board (A4) and the names on it are on the dark side: the residents are where the light isn't."
+ ]
+}

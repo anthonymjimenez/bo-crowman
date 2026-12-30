@@ -1,0 +1,466 @@
+﻿Scene,ID,Speaker,Line,Pose,Draft
+01  Umbrella stall,intro.tea,card,The last run before tea.,,A 5
+01  Umbrella stall,op.01.stall,stall,Hang on. Let me look at that.,2,A 5
+01  Umbrella stall,op.01.c1,bo,♥  It's all there.,,A 5
+01  Umbrella stall,op.01.r1,stall,…Right. Three Marks.,,A 5
+01  Umbrella stall,op.01.c2,bo,~  Want me to open it?,,A 5
+01  Umbrella stall,op.01.r2,stall,"No. No, it's fine. Three Marks.",1,A 5
+01  Umbrella stall,op.01.c3,bo,"■  Sign here, please.",,A 5
+01  Umbrella stall,op.01.r3,stall,Three Marks.,2,A 5
+01  Umbrella stall,think.pawn,thought,My camera. Ma pawned it the week I went inside.,,A 7
+02  Thursday picture,rd.m1,mags,Bo.,,A 5
+02  Thursday picture,rd.m2,bo,You're up.,,A 5
+02  Thursday picture,rd.m3,mags,Couldn't sleep. How many left?,1,A 5
+02  Thursday picture,rd.m4,bo,"Two. Mrs Pell, then Pip.",,A 5
+02  Thursday picture,rd.m5,mags,I'll walk with you.,,A 5
+02  Thursday picture,rd.p1,mags,Stop there a second.,,A 5
+02  Thursday picture,rd.p2,bo,"Mags, it's raining.",,A 5
+02  Thursday picture,rd.p3,mags,It's Thursday.,,A 5
+02  Thursday picture,think.thursday,thought,"Every Thursday, one picture. She's never said what for.",,A 7
+02  Thursday picture,pose.0,bo,Look at Mags.,,Original
+02  Thursday picture,pose.after0,mags,Thanks.,1,A 5
+02  Thursday picture,pose.1,bo,Try not to laugh.,,Original
+02  Thursday picture,pose.after1,mags,…Got it.,1,A 5
+02  Thursday picture,pose.2,bo,Hide behind Mrs Pell's seeds.,,Original
+02  Thursday picture,pose.after2,mags,That'll do.,1,A 5
+02  Thursday picture,seed.mags1,mags,You're still thinking about it.,,A 8
+02  Thursday picture,seed.bo1,bo,About what.,,A 8
+03  Mrs Pell,rd.pell1,pell,Door's stuck! Come up the back!,,A 5
+03  Mrs Pell,rd.pell2,pell,Mind the pots.,,A 5
+03  Mrs Pell,rd.pell3,pell,"Two Marks. And take a biscuit, you're soaked.",,A 5
+03  Mrs Pell,half.offer,mags,"Go on, then.",1,A 5
+03  Mrs Pell,half.big,bo,Give her the bigger half.,,Original
+03  Mrs Pell,half.0,mags,That's most of it.,1,A 5
+03  Mrs Pell,half.small,bo,Break it carefully.,,A 5
+03  Mrs Pell,half.1,mags,Ta.,1,A 5
+03  Mrs Pell,half.last,bo,Your turn next week.,,A 5
+04  Laundry window,pip.sign,sign,CLOSED. MACHINE 4.,,A 5
+04  Laundry window,rd.pip1,mags,He'll be round the side.,,A 5
+04  Laundry window,rd.pip2,bo,Window's open.,,A 5
+04  Laundry window,rd.pip3,mags,Go on. You still fit.,,A 5
+04  Laundry window,rd.pip4,pip,"Bo? …Oh, the capacitors. Put them on the side.",,A 5
+04  Laundry window,rd.pip5,pip,Four's eaten a sock. Three Marks in the jar. Mind the floor.,1,A 5
+05  Rent notice,op.02.tab,ma,"Sit down, the pair of you. Mags, that's eleven.",,A 5
+05  Rent notice,op.02.tab2,mags,Sunday.,,A 5
+05  Rent notice,op.02.ma,ma,This came for you.,4,A 5
+05  Rent notice,think.mastrap,thought,Ma's looking at Mags's camera. She's looked at cameras like that since.,,A 7
+05  Rent notice,op.02.bo,bo,A hundred and twenty. I've got twelve.,3,Original
+05  Rent notice,op.02.eat,ma,Eat something.,,A 5
+05  Rent notice,op.02.till,ma,Mine's gone up too. I've got…,,A 8
+05  Rent notice,night.train,card,The train swallows the rest.,,Chapter One
+05  Rent notice,op.02.till2,ma,"…nothing spare. I'm sorry, love.",,A 8
+05  Rent notice,op.02.c1,bo,"♥  It's not your job, Ma.",,A 8
+05  Rent notice,op.02.r1,ma,Eat.,,A 8
+05  Rent notice,op.02.c2,bo,~  There's a button in that till.,,A 8
+05  Rent notice,op.02.r2,ma,That's all that's in it.,1,A 8
+05  Rent notice,op.02.c3,bo,■  I'll sort it.,,A 8
+05  Rent notice,op.02.r3,ma,Like last time?,2,A 8
+06  Mags has a plan,op.03.face,mags,A hundred and eight.,,A 5
+06  Mags has a plan,op.03.c1,bo,♥  That's a lot of parcels.,,A 5
+06  Mags has a plan,op.03.r1,mags,It is.,,A 5
+06  Mags has a plan,op.03.c2,bo,~  Don't suppose you've got it.,,A 5
+06  Mags has a plan,op.03.r2,mags,No.,1,A 5
+06  Mags has a plan,op.03.c3,bo,■  I'll manage.,,A 5
+06  Mags has a plan,op.03.r3,mags,I know.,2,A 5
+06  Mags has a plan,op.03.plan,mags,They're taking the Perch down in the morning.,,A 5
+06  Mags has a plan,op.03.plan2,mags,I'm going tonight. We'd print what we get. Someone would buy it.,,A 5
+06  Mags has a plan,op.zine,bo,A zine? Like the little ones Pip staples up?,,Adaptation
+06  Mags has a plan,op.round,mags,You know everybody's door.,,Adaptation
+06  Mags has a plan,op.03.go,bo,I haven't got a camera.,,A 5
+06  Mags has a plan,op.03.go2,mags,Ten o'clock. Back gate.,,A 5
+07  The Perch,op.risk,thought,"If they catch me again, it's back inside.",,Adaptation
+07  The Perch,op.04.w1,nightwatch,Evening. Waiting for something?,,Original
+07  The Perch,op.04.m1,mags,Waiting for the bus.,,A 6
+07  The Perch,op.04.w2,nightwatch,No bus down here.,,A 6
+07  The Perch,op.04.m2,mags,Is there not.,1,A 6
+07  The Perch,op.04.w3,nightwatch,Other side of that fence is two hundred Marks. Each. Goodnight.,2,A 6
+07  The Perch,op.04.scout,mags,"Gap in the gate, or the pipe. Same as always. In together, out together.",,A 6
+07  The Perch,op.05.give,mags,Here.,,A 6
+07  The Perch,think.handoff,thought,Her camera. She doesn't let anyone carry it.,,A 7
+07  The Perch,op.05.give2,mags,It pulls left a bit. You'll get used to it.,1,A 6
+07  The Perch,hotel.prop.01,bo,By order of Sterling-Holt. Demolition at dawn.,,A 6
+07  The Perch,hotel.prop.02,bo,Every name on the rota crossed off but one.,,A 6
+07  The Perch,hotel.item.01,bo,Brass tag. Room 312.,,A 6
+07  The Perch,hotel.item.02,bo,Open at the last night.,,A 6
+07  The Perch,bell.key,bo,One key left on the hook. 312.,,A 6
+08  Two clicks,clk.1,mags,If we get split up.,,A 6
+08  Two clicks,clk.2,card,"Two small clicks, with her beak",,Original
+08  Two clicks,clk.3,bo,I know.,,A 6
+08  Two clicks,clk.4,mags,Just checking.,1,A 6
+09  The ballroom,think.perch,thought,We found this room the winter I was fifteen. It had more roof then.,,A 7
+09  The ballroom,pro.03.rain,mags,Listen.,,A 6
+09  The ballroom,pro.03.raise,mags,Take the whole room.,,A 6
+09  The ballroom,pro.03.teach,mags,Wait for someone to walk in.,2,A 6
+09  The ballroom,pro.03.with,mags,You got me in it.,1,A 6
+09  The ballroom,pro.03.without,mags,Bit empty.,2,A 6
+09  The ballroom,op.05.ball,bo,Same leak.,,A 6
+09  The ballroom,then.0,mags,I kept this.,,A 6
+09  The ballroom,then.1,mags,Where the rail meets the pillar.,,A 6
+09  The ballroom,then.2,bo,There were people dancing.,,A 6
+09  The ballroom,then.3,mags,There were.,,A 6
+09  The ballroom,roll.1,mags,Five for the hotel. Keep three back.,,A 6
+09  The ballroom,roll.2,mags,It all goes at dawn. What do we keep?,,Original
+10  Waltz and window,dance.1,mags,Come here.,,A 6
+10  Waltz and window,dance.2,bo,Mags.,2,A 6
+10  Waltz and window,dance.3,mags,One turn.,1,A 6
+10  Waltz and window,roll.mags,mags,Take one of me before we go.,,A 6
+10  Waltz and window,mag.1,bo,Your turn.,,A 6
+10  Waltz and window,mag.2,mags,Wait—,3,A 6
+10  Waltz and window,mag.3,mags,No. Go on.,,A 6
+10  Waltz and window,think.window,thought,She saw something out there. She's not going to say what.,,A 7
+10  Waltz and window,mag.4,mags,Put them next to each other.,,A 6
+10  Waltz and window,print.one,bo,Ask if she's happy to be in print.,,Adaptation
+10  Waltz and window,print.ask,bo,All right if I put you in the paper?,,Adaptation
+10  Waltz and window,print.ok,mags,"Yes. Save me the first copy, though.",,Adaptation
+10  Waltz and window,print.two,bo,Keep her portrait between you.,,Adaptation
+10  Waltz and window,print.keep,bo,I'll keep yours for us.,,Adaptation
+10  Waltz and window,print.us,mags,Put it with Thursday's.,,Adaptation
+11  Five frames,roll.chan,mags,Someone had to clean that.,,A 6
+11  Five frames,shiny.01,bo,A teardrop of cut glass.,,A 6
+11  Five frames,hotel.prop.03,bo,A ticket stub. Last dance. Admission for two.,,A 6
+11  Five frames,roll.clock,mags,Twenty past.,,A 6
+11  Five frames,roll.desk,mags,Ring it. You know you want to.,,Original
+11  Five frames,roll.desk2,bo,Nobody's coming.,,A 6
+11  Five frames,roll.desk3,mags,No.,,A 6
+11  Five frames,roll.piano,mags,"Go on, one note. Nobody to complain.",,Original
+11  Five frames,roll.piano2,bo,It's flat.,,Original
+11  Five frames,roll.piano3,mags,It's been rained on.,,A 6
+11  Five frames,pro.03.legend,mags,That one.,,A 6
+11  Five frames,room.lock,bo,Locked. The key's at reception.,,A 6
+11  Five frames,rm.key,bo,312.,,A 6
+11  Five frames,roll.bed,mags,Someone made the bed.,,A 6
+11  Five frames,roll.bed2,bo,On the last day?,,A 6
+11  Five frames,roll.bed3,mags,Looks like it.,,A 6
+11  Five frames,rm.hole,bo,One bulb still working.,,A 6
+11  Five frames,roll.chair,mags,That's the porter's chair.,,A 6
+11  Five frames,roll.chair2,bo,He left his coat.,,Original
+11  Five frames,roll.chair3,mags,He'll want that.,2,A 6
+11  Five frames,rm.ledge,bo,There's a ledge.,,A 6
+11  Five frames,roll.post,mags,The opening. 1931.,,A 6
+11  Five frames,roll.post2,bo,Somebody's circled the roof. In pencil.,,Original
+11  Five frames,shiny.02,bo,A cat's-eye marble.,,A 6
+11  Five frames,wan.4,bo,How do you pick?,,Original
+11  Five frames,wan.5,mags,I don't.,,A 6
+11  Five frames,roll.done,bo,That's the roll.,,Original
+11  Five frames,wan.6,bo,What would you keep?,,Original
+11  Five frames,wan.7,mags,Ask me later.,,A 8
+12  Chief,pro.04.dog,mags,That's Chief.,1,A 6
+12  Chief,pro.04.how,mags,"C for quiet feet. Left wall. If he wakes, give him a rice cake.",,A 6
+12  Chief,hotel.prop.04,bo,A radio on the races. A bowl with his name on it.,,A 6
+12  Chief,roll.chief,mags,Get one of him.,,A 6
+12  Chief,roll.chief2,bo,If he wakes up?,,A 6
+12  Chief,roll.chief3,mags,Say sorry.,,A 6
+12  Chief,chief.side,sleepydog,"Well, now. You're the side door.",,Adaptation
+12  Chief,chief.bo,bo,You used to take your break at four. We came in then.,,Adaptation
+12  Chief,chief.mops,sleepydog,"Didn't get a break on Saturdays, sir. I propped that door, and I'd go and count the mops a while.",,Adaptation
+12  Chief,chief.coat,sleepydog,"It was cold out, and you never had a coat that fit.",,Adaptation
+12  Chief,chief.ask,bo,"Could I take a picture, Chief? For the paper.",,Adaptation
+12  Chief,chief.bed,sleepydog,If you wouldn't mind leaving out the bed.,,Adaptation
+12  Chief,chief.portrait,bo,One of you?,,Adaptation
+12  Chief,chief.button,sleepydog,"Oh. Well, I'd have to do up the top button. It hasn't been done up since the wedding picture.",,Adaptation
+12  Chief,chief.desk,bo,"Just the desk, then.",,Adaptation
+12  Chief,chief.deskok,sleepydog,"By all means, sir.",,Adaptation
+12  Chief,chief.no,bo,Put the camera away.,,Adaptation
+12  Chief,chief.away,sleepydog,"Sit down a minute, then. There's tea in the flask.",,Adaptation
+12  Chief,line.opp.hoteldog.opening.01,sleepydog,"Evening, sir. Checking in?",,A 6
+12  Chief,line.opp.hoteldog.hit_talk.01,sleepydog,"Very good, sir.",,A 6
+12  Chief,line.opp.hoteldog.bluff_fail.01,sleepydog,"You're not a guest, sir.",,A 6
+12  Chief,line.opp.hoteldog.offer_accepted.01,sleepydog,"For me? …Thank you, sir.",,A 6
+12  Chief,line.opp.hoteldog.win.01,sleepydog,"Goodnight, sir.",,A 6
+12  Chief,line.opp.hoteldog.lose.01,sleepydog,"We're full tonight, sir.",,A 6
+13  Last shift,pro.07.cold,mags,Cold air. Follow the pipes.,,A 6
+13  Last shift,hotel.prop.05,bo,Night shift. Chief on duty till six.,,Adaptation
+13  Last shift,pro.07.see,mags,…Huh.,3,A 6
+13  Last shift,pro.07.c1,bo,♥  You all right?,,A 6
+13  Last shift,pro.07.r1,mags,Mm.,,A 6
+13  Last shift,pro.07.c2,bo,~  Is that a three?,,Adaptation
+13  Last shift,pro.07.r2,mags,It was a six.,,Adaptation
+13  Last shift,pro.07.c3,bo,■  Who changed it?,,Adaptation
+13  Last shift,pro.07.r3,mags,Look at the ink.,,Adaptation
+13  Last shift,rota.time,mags,Three in the morning. That's now.,,Adaptation
+13  Last shift,rota.name,bo,Chief's down till six.,,Adaptation
+13  Last shift,pro.07.mark,mags,Pass me the chalk.,,A 6
+13  Last shift,pro.07.shoot,mags,Get both in.,,A 6
+13  Last shift,hotel.prop.06,bo,Her mark. Three toes and a heel.,,A 6
+14  Engines,pro.08.engines,mags,"That's engines. Bo, the lift cables. Go.",3,A 6
+14  Engines,pro.08.ask,mags,Go.,,A 6
+14  Engines,pro.08.c1,bo,♥  You're coming?,,A 6
+14  Engines,pro.08.r1,mags,Right behind you.,,A 6
+14  Engines,pro.08.c2,bo,"~  In together, out together.",,A 6
+14  Engines,pro.08.r2,mags,I know.,1,A 6
+14  Engines,pro.08.c3,bo,■  Mags.,,A 6
+14  Engines,pro.08.r3,mags,Go on.,2,A 6
+14  Engines,pro.08.go,mags,Chief's still in there. Meet you at Ma's.,,A 6
+14  Engines,night.two,card,Two clicks from the stairwell.,,Chapter One
+14  Engines,journal.chief,bo,Mags went back for Chief. Meet at Ma's.,,A 6
+14  Engines,run.kept,bo,Got that one.,,Original
+14  Engines,run.lost,bo,Didn't get that one.,,A 6
+15  Rooftop,pro.09.wait,bo,Mags?,3,Original
+15  Rooftop,pro.09.van,bo,She's still in there.,,A 6
+15  Rooftop,seed.roof,thought,One more building after this. The one I didn't finish.,,A 8
+15  Rooftop,night.roof,card,I wait on the next roof.,,Chapter One
+15  Rooftop,night.wait,card,The hotel goes first.,,Chapter One
+15  Rooftop,fri.late,card,Mags is late.,,Chapter One
+15  Rooftop,fri.meet,card,She said she'd meet me downstairs.,,Chapter One
+16  Darkroom,thurs.crumb,bo,Thursday.,1,A 6
+16  Darkroom,seed.sleeve,thought,One sleeve still empty. Last March.,,A 8
+16  Darkroom,c1.02.mags,bo,And hers.,,A 6
+16  Darkroom,lup.1,thought,She was looking at them.,3,A 6
+16  Darkroom,c1.02.leave,bo,"Develop the film in the darkroom, then lay out the issue at the desk.",,Original
+17  Issue Zero,zine.0.done,bo,Thirty copies. Two dozen for the Lint Trap. Six for walls.,,A 6
+17  Issue Zero,zine.0.next,thought,I'll save her a seat.,,A 6
+18  Ma's on Friday,c1.03.hello,ma,You're covered in dust. Sit.,3,A 6
+18  Ma's on Friday,c1.03.c1,bo,♥  Where were you?,,A 6
+18  Ma's on Friday,c1.03.r1,mags,Out.,,A read-through
+18  Ma's on Friday,c1.03.c2,bo,~  You're here.,,A 6
+18  Ma's on Friday,c1.03.r2,mags,I'm here.,,A read-through
+18  Ma's on Friday,c1.03.c3,bo,■  Mags.,,A 9
+18  Ma's on Friday,c1.03.r3,mags,Morning.,,A read-through
+18  Ma's on Friday,think.seat,thought,She won't say where she went. I won't ask. I never do.,,A 7
+18  Ma's on Friday,friday.bo,bo,I waited on that roof till it got light.,,Adaptation
+18  Ma's on Friday,friday.m,mags,I got him down the laundry stairs. Then he had to go back for his bowl.,,Adaptation
+18  Ma's on Friday,friday.b2,bo,You could've called.,,Adaptation
+18  Ma's on Friday,friday.m2,mags,"I know. I'm sorry, Bo.",,Adaptation
+18  Ma's on Friday,ma.ball,ma,I danced there once.,,A 6
+18  Ma's on Friday,ma.chief,ma,That's Chief. He's on my step.,,A 9
+18  Ma's on Friday,ma.bed,ma,I used to do beds.,,A 6
+18  Ma's on Friday,ma.door,ma,They started at three?,,Adaptation
+18  Ma's on Friday,ma.any,ma,Forty years I've walked past that place.,,A 6
+18  Ma's on Friday,cover.mags,mags,…Is that me?,,A read-through
+18  Ma's on Friday,seed.mags2,mags,"You're going back, aren't you.",,A 8
+18  Ma's on Friday,c1.03.gift,ma,Rice cakes. Two.,,A 6
+18  Ma's on Friday,c1.03.window,ma,I'll put one in the window.,,A 6
+18  Ma's on Friday,c1.03.wall,ma,Put the rest up. Then come home.,,A 6
+18  Ma's on Friday,chief.print,sleepydog,Would you look at that. You can't tell about the button at all.,,Adaptation
+18  Ma's on Friday,chief.thanks,sleepydog,"You kept the bed out. Thank you, sir.",,Adaptation
+18  Ma's on Friday,chief.tea,sleepydog,"Two sugars, sir. I remembered.",,Adaptation
+19  Pip and the van,pip.van,bo,I put the van on Pip's counter.,,A 6
+19  Pip and the van,c1.04.hi,pip,It was two socks.,1,A 6
+19  Pip and the van,c1.04.c1,bo,♥  Can you look at this?,,A 6
+19  Pip and the van,c1.04.r1,pip,Hold it up.,,A 6
+19  Pip and the van,c1.04.c2,bo,~  I brought a photo.,,A 6
+19  Pip and the van,c1.04.r2,pip,Put it on the side.,1,A 6
+19  Pip and the van,c1.04.c3,bo,■  Whose van is this?,,A 6
+19  Pip and the van,c1.04.r3,pip,…Hold it to the light.,2,A 6
+19  Pip and the van,c1.04.logo,pip,Sterling-Holt. That van's been at Halvorsen's all week.,,A 6
+19  Pip and the van,c1.04.cam1,pip,That's Mags's camera.,,A 6
+19  Pip and the van,c1.04.cam2,bo,She gave it me.,,A 6
+19  Pip and the van,c1.04.cam3,pip,…Did she.,,A 6
+19  Pip and the van,c1.04.brief,pip,Halvorsen's. The old tannery. Down the canal.,,A 6
+19  Pip and the van,pip.title,bo,Give Pip a lift,,Adaptation
+19  Pip and the van,pip.high,pip,"While you're here, get me up to the top shelf.",,Adaptation
+19  Pip and the van,pip.height,bo,Which volume?,,Adaptation
+19  Pip and the van,pip.self,pip,I don't want a volume. I want to see the top shelf.,,Adaptation
+19  Pip and the van,pip.want,pip,Get one of me up here. So they know I got up.,,B
+19  Pip and the van,pip.credit,pip,That's good. Leave me up here a minute.,,Adaptation
+19  Pip and the van,op.06.skip,pip,"Go quiet, then.",,A 6
+19  Pip and the van,int.zine_rack,bo,My ballroom spread. Someone's folded the corner.,,A 6
+19  Pip and the van,int.code_poster,bo,Take pictures. Leave the rest. Mind the living. Nobody goes in alone.,,Chapter One
+19  Pip and the van,ask.stall,stall,"…Go on, then.",,A 6
+19  Pip and the van,ask.ma,ma,Now? I've flour on me. …Which side?,,Original
+19  Pip and the van,tel.mags1,bo,It's ringing.,,A 6
+19  Pip and the van,tel.mags2,bo,…Nine. Ten.,,Original
+19  Pip and the van,mags.ask,bo,You coming down the canal with me?,,Ashcombe
+19  Pip and the van,mags.row,mags,Not this one.,,A read-through
+19  Pip and the van,pell.ask,pell,You're going down Halvorsen's? I'd like one of the coat hooks. In the nursery.,,Adaptation
+19  Pip and the van,pell.name,pell,I did their names in my best hand. Even Mr Tomas had a peg.,,Adaptation
+19  Pip and the van,pell.go,bo,I'll look for them.,,Adaptation
+20  Tannery Lane,sat.van,card,The van's back.,,Chapter One
+20  Tannery Lane,lane.arrive,bo,Halvorsen & Daughters. There's a light on upstairs.,,A 6
+20  Tannery Lane,int.vantage,bo,"Two ways in. Tomas's gate, or the Pickers' hole.",,A 9
+20  Tannery Lane,c1.07.hello,tomas,Mind the wet patch.,1,A 6
+20  Tannery Lane,c1.07.ask,tomas,Something lives up in those rafters. I'd like to know what.,,A 6
+20  Tannery Lane,c1.07.c1,bo,♥  I'll look.,,A 6
+20  Tannery Lane,c1.07.r1,tomas,Staff door's off the latch. West of the big gate.,,A 6
+20  Tannery Lane,c1.07.c2,bo,~  Could be anything.,,A 6
+20  Tannery Lane,c1.07.r2,tomas,Could be. Staff door's off the latch.,1,A 6
+20  Tannery Lane,c1.07.c3,bo,■  I'll find my own way.,,A 6
+20  Tannery Lane,c1.07.r3,tomas,Suit yourself.,2,A 6
+20  Tannery Lane,tom.ghost,bo,I'll look for it,,A 6
+20  Tannery Lane,ask.tom1,bo,Can I take one of you?,,Original
+20  Tannery Lane,ask.tomas,tomas,Of me? …Hold on.,1,A 6
+20  Tannery Lane,ask.tom2,tomas,Thirty years. Nobody's asked.,,A 6
+21  Halvorsen's,yard.alone,thought,"So. What do we keep, M… Right.",3,Original
+21  Halvorsen's,dee.price,dee,"I'd give you eighty for that camera. Cash, today.",,Adaptation
+21  Halvorsen's,dee.no,bo,I can't. It's not mine.,,Adaptation
+21  Halvorsen's,dee.week,dee,I'm weekly at the Starlite. The brass buys us till Friday.,,Adaptation
+21  Halvorsen's,dee.food,dee,"It's all going in a skip Monday, and the kids eat Tuesday.",,Adaptation
+21  Halvorsen's,dee.help,bo,You want a hand with that radiator?,,Adaptation
+21  Halvorsen's,dee.step,dee,Would you? I'll give you ten. Backwards. There's a step. Step!,,Adaptation
+21  Halvorsen's,dee.van,thought,Four pillows on the back seat.,,Adaptation
+21  Halvorsen's,dee.full,dee,That's just for when the Starlite's full.,,Adaptation
+21  Halvorsen's,dee.leave,bo,I'll stay out of your way.,,Adaptation
+21  Halvorsen's,dee.bargain,bo,Can we make a deal for the staff door?,,B
+21  Halvorsen's,ask.dee,dee,Not the face. Hands.,,A 6
+21  Halvorsen's,vat.map,bo,"The vats are below me. The lamp's on in the office, down to the right.",,Original
+21  Halvorsen's,pump.mark,bo,Mags.,3,A 6
+21  Halvorsen's,pump.match,card,Three toes and a heel.,,A read-through
+21  Halvorsen's,lup.3,bo,Fresh chalk.,,A 6
+21  Halvorsen's,vat.need,bo,I saw an old print tucked under a mug in the office.,,Original
+21  Halvorsen's,family.caption,bo,Halvorsen & Daughters • The old dye floor,,Original
+21  Halvorsen's,family.turn,bo,I can get this angle from the walkway.,,Original
+21  Halvorsen's,office.letter,bo,"Bought outright, regardless of condition.",,Original
+21  Halvorsen's,desk.reveal,bo,Nobody's checked the building.,,A 6
+21  Halvorsen's,pump.need,bo,I need the letter and the view from the catwalk.,,A 6
+21  Halvorsen's,lup.4,bo,"A schedule. Tuesday, before light.",,A 6
+21  Halvorsen's,seed.dates,thought,"Tuesday for Tomas. Hill Road, Sunday. Tonight, then.",,A 8
+21  Halvorsen's,out.way,bo,Boots at the way I came in. I'll have to leave by another gate.,,Original
+21  Halvorsen's,pell.tomas,tomas,Mrs Pell sent you?,,Adaptation
+21  Halvorsen's,pell.stuck,bo,She can't get out much. Street door's stuck.,,Adaptation
+21  Halvorsen's,pell.hinge,tomas,Which hinge?,,Adaptation
+21  Halvorsen's,tom.bat,bo,Your rafters.,,A 6
+21  Halvorsen's,c1.19.bat,tomas,A bat. …Did it look well?,,A 6
+21  Halvorsen's,c1.19.roll,tomas,Here. A roll of film. Twelve.,,A 6
+22  Objects and notes,tannery.prop.02,bo,"Zero days without an accident. On the back, twenty-five birthdays.",,A 6
+22  Objects and notes,tannery.prop.03,bo,"Bolt cutters, copper wire, half a sandwich.",,A 6
+22  Objects and notes,tannery.prop.04,bo,A Sterling-Holt thermos. Soup.,,A 6
+22  Objects and notes,tannery.prop.07,bo,Survey stakes.,,A 6
+22  Objects and notes,tannery.prop.01,bo,SOLD. Sterling-Holt Holdings. The paint is still wet.,,Chapter One
+22  Objects and notes,tannery.prop.05,bo,"In the dye ledger someone wrote, for the girls, in six shades of blue.",,Chapter One
+22  Objects and notes,tannery.prop.06,bo,"A child's glove, dipped in every dye the factory made.",,Chapter One
+22  Objects and notes,con.snack,bo,Ma's. Still warm.,,A 6
+22  Objects and notes,con.pebble,bo,For throwing.,,A 6
+22  Objects and notes,con.film_roll,bo,Twelve frames.,,A 6
+22  Objects and notes,gear.camera,bo,Mags's camera. Pulls left.,,A 6
+22  Objects and notes,shiny.03,bo,A red bottle cap.,,A 6
+22  Objects and notes,shiny.05,bo,A blue bottle cap.,,A 6
+22  Objects and notes,shiny.06,bo,A gold bottle cap. The rare one.,,A 6
+22  Objects and notes,shiny.07,bo,An old skeleton key.,,A 6
+22  Objects and notes,int.feet,bo,Mind your feet.,,Chapter One
+23  Standoffs,line.opp.nightwatch.opening.01,nightwatch,"You got a reason to be in here, bird?",,Original
+23  Standoffs,line.opp.nightwatch.hit_talk.01,nightwatch,Rules are rules.,,A 6
+23  Standoffs,line.opp.nightwatch.bluff_fail.01,nightwatch,Paperwork? …Thought not.,,A 6
+23  Standoffs,line.opp.nightwatch.evidence_win.01,nightwatch,The contractor's asleep? …Go on. Before I change my mind.,,A 6
+23  Standoffs,line.opp.nightwatch.offer_refused.01,nightwatch,That's going in the report.,,A 6
+23  Standoffs,line.opp.nightwatch.win.01,nightwatch,I didn't see you.,,A 6
+23  Standoffs,line.opp.nightwatch.lose.01,nightwatch,Out. The satchel stays.,,A 6
+23  Standoffs,line.opp.dee.opening.01,dee,Camera kid. Lost?,,A 6
+23  Standoffs,line.opp.dee.hit_talk.01,dee,Doesn't pay rent.,,A 6
+23  Standoffs,line.opp.dee.bluff_fail.01,dee,I've been lied to by better.,,A 6
+23  Standoffs,line.opp.dee.evidence_win.01,dee,"""Regardless of condition."" …Go on.",,A 6
+23  Standoffs,line.opp.dee.offer_accepted.01,dee,Copper's copper. Through you go.,,A 6
+23  Standoffs,line.opp.dee.win.01,dee,Go on. Mind the vats.,,A 6
+23  Standoffs,line.opp.dee.lose.01,dee,Leave it and walk.,,A 6
+23  Standoffs,st.evidence,watch,That's a nice photo. What's it got to do with me?,,Chapter One
+23  Standoffs,st.bluff,watch,Wait. They sent you? Nobody told me.,,Chapter One
+23  Standoffs,st.distract,watch,What was that? …You get another turn.,,Chapter One
+23  Standoffs,st.flee,watch,Nice try. We're still talking.,,Chapter One
+23  Standoffs,st.empty,tip,Nothing in the satchel to offer.,,Chapter One
+24  Issue One,sat.1,card,Two buildings. Same van.,,A 6
+24  Issue One,c1.20.dev,bo,Tuesday goes on the front.,,A 6
+24  Issue One,zine.1.cov_was,bo,The six colours.,,A 6
+24  Issue One,zine.1.cov_wants,bo,Their name on the gate.,,A 6
+24  Issue One,zine.1.cov_under,bo,Somebody still works nights in there.,,A 6
+24  Issue One,zine.1.string,bo,The canal runs past both.,,A 6
+24  Issue One,ans.ball,page,“We got married in that room.”,,Original
+24  Issue One,ans.chan,page,“I cleaned that. Four hundred and six pieces.”,,Original
+24  Issue One,ans.clock,page,“I was late by that clock for nine years.”,,Original
+24  Issue One,ans.desk,page,“I rang it once for a laugh. He gave me a sweet.”,,Original
+24  Issue One,ans.piano,page,“I learned on that piano. Badly.”,,Original
+24  Issue One,ans.mags,bo,“That's the owl from the tea shop.”,,A 6
+24  Issue One,ans.puddle,page,“I can see the balcony. I had my first kiss up there.”,,Original
+24  Issue One,ans.bed,page,“That was my floor. I made that bed.”,,Original
+24  Issue One,ans.chair,page,“That's my dad's coat.”,,Original
+24  Issue One,ans.post,page,“My gran's in the crowd. Second hat from the left.”,,Original
+24  Issue One,ans.chief,page,“He let us in out of the rain. Every time.”,,Original
+24  Issue One,ans.booth,reader,“That's where he used to keep my key.”,,Adaptation
+24  Issue One,ans.door,reader,“Nobody rang to tell us. I was due at six.”,,Adaptation
+24  Issue One,ans.van,page,“Same van was outside ours. Monday.”,,Original
+24  Issue One,wall.here,bo,Still up.,,A 6
+24  Issue One,c1.21.was,bo,Six colours chalked on the wall outside.,,A 6
+24  Issue One,c1.21.wants,bo,Someone's crossed out the sale signs.,,A 6
+24  Issue One,c1.21.under,bo,Lights in the old windows.,,A 6
+25  The phone,wall.1,bo,One for the wall.,,A 6
+25  The phone,night.breath,card,A breath.,,Chapter One
+25  The phone,night.clicks,card,Two small clicks.,,Chapter One
+25  The phone,think.clicks,thought,She rings sometimes. Never says anything.,,A 7
+25  The phone,clk.10,bo,"…Night, Mags.",3,A 6
+25  The phone,half.phone,bo,Your turn. Thursday.,3,A 6
+25  The phone,clk.11,bo,You owe Ma eleven teas.,3,A 6
+25  The phone,seed.torch,thought,Torch. Chalk. Rice cake. Don't tell Ma.,,A 8
+26  Hill Road,ash.card,card,Ashcombe,,A 8
+26  Hill Road,ash.think1,thought,This is where they caught me.,,A 8
+26  Hill Road,ash.sold,bo,Sold. Course it is.,,A 8
+26  Hill Road,ash.think2,thought,Someone's already in.,,A 8
+26  Hill Road,ash.seek,bo,I left a roll in the clock. Last March.,,Adaptation
+26  Hill Road,ash.bar,thought,They never fixed the bar. That's where my coat caught.,,Ashcombe
+26  Hill Road,ash.coil,bo,Dee's left this on her cart. She'll be back.,,Chapter One
+27  The ward,ash.crew1,surveyor,Measure to the end. I don't care how long it is.,,A 8
+27  The ward,ash.crew2,surveyor,Nobody's in here. Nobody's been in here for years.,,A 8
+27  The ward,ash.cards,bo,A name on every door.,,A 8
+27  The ward,ash.bed,thought,Somebody made that one. Same as the Perch.,,A 8
+27  The ward,ash.key,bo,A piece of string through the loop. Still tied in a bow.,,Chapter One
+28  The mural,ash.mural,bo,They painted the whole city.,,A 8
+28  The mural,ash.mural2,thought,The Perch is in it. Still standing.,,A 8
+28  The mural,ash.program,bo,"Christmas dance, 1961. Everyone signed the back.",,Chapter One
+29  Clock tower,ash.m1,mags,You took your time.,,A 8
+29  Clock tower,ash.b1,bo,You knew.,,A 8
+29  Clock tower,ash.m2,mags,I knew where you'd go.,,A 8
+29  Clock tower,ash.why,bo,Last March. When they caught me. Did you see them take me away?,,Adaptation
+29  Clock tower,ash.yes,mags,From the other side of the gate.,,Adaptation
+29  Clock tower,ash.hurt,bo,I kept telling them you were coming back.,,Adaptation
+29  Clock tower,ash.sorry,mags,I went home. I should've come to see you.,,Adaptation
+29  Clock tower,ash.gift,bo,Is that why you gave me this?,,Adaptation
+29  Clock tower,ash.guilt,mags,Partly. I missed seeing what you saw.,,Adaptation
+29  Clock tower,ash.face,bo,One more of you? For the paper?,,Adaptation
+29  Clock tower,ash.yesphoto,mags,All right. Leave the torch in.,,Adaptation
+29  Clock tower,ash.private,bo,Lower the camera.,,Adaptation
+29  Clock tower,ash.roll,thought,Still here. Twelve frames. Last March.,,A 8
+29  Clock tower,ash.m3,mags,"Go on, then. You've got eight left.",,A 8
+29  Clock tower,ash.short,mags,"Go on, then. Take the city.",,Adaptation
+29  Clock tower,ash.early,bo,Before light. We'd better get up to the clock.,,Adaptation
+29  Clock tower,ash.m4,mags,"In together, out together.",,A 8
+29  Clock tower,ash.b2,bo,I know.,,A 8
+29  Clock tower,ash.leave,mags,I'll wait at the gate.,,Adaptation
+29  Clock tower,ash.out,thought,Two clicks. This time I can hear her on the stair.,,Adaptation
+29  Clock tower,ash.gate,mags,There you are.,,Adaptation
+29  Clock tower,ash.home,bo,There you are.,,Adaptation
+30  Frame twelve,sun.day,card,Rent day.,,Chapter One
+30  Frame twelve,sun.day2,card,Rent's due at six.,,A 8
+30  Frame twelve,ash.dev,thought,Same rooms. A year apart.,,A 8
+30  Frame twelve,ash.twelve,thought,One more negative. Right at the end.,,Adaptation
+30  Frame twelve,ash.look,thought,The Perch. That's where it was.,,Adaptation
+31  Issue Two,zine.2.done,bo,Fifty copies. Then fifty more.,,A 8
+31  Issue Two,ash.sale,thought,There's a queue at Ma's. Pip's sold the lot.,,Adaptation
+31  Issue Two,ans.ash1,reader,“My aunt was on the third floor. She painted that mural.”,,A 8
+31  Issue Two,ans.ash2,reader,“I was a porter there. Nine years.”,,A 8
+31  Issue Two,ans.ash3,reader,“They told us it was empty. It wasn't.”,,A 8
+31  Issue Two,ans.ash4,reader,“I pushed that chair for eleven years.”,,A 9
+31  Issue Two,ans.ash5,reader,“Third bed from the window. That was mine.”,,A 9
+31  Issue Two,ans.ash6,reader,“My name's still on a door up there.”,,A 9
+31  Issue Two,ans.ash7,reader,“We had a dance every Christmas. The staff too.”,,A 9
+31  Issue Two,ans.ash8,reader,“It always ran fast. Nobody ever fixed it.”,,A 9
+31  Issue Two,ans.ash9,reader,“You could see the Perch from up there. We used to wave.”,,A 9
+31  Issue Two,ans.ash10,reader,“I walked out of that gate in '64. Thank you for going back in.”,,A 9
+31  Issue Two,dee.sunday,dee,"Pays better than copper, does it?",,A 9
+31  Issue Two,crowd.was,ma,The old dye crew were in this morning. All of them.,1,A 6
+31  Issue Two,crowd.wants,ma,"Tenants' meeting. Here, six. Mrs Pell's chairing.",1,A 9
+31  Issue Two,crowd.under,ma,Someone's watching every chalked door tonight. I'm on at nine.,,A 6
+31  Issue Two,crowd.tomas,ma,Tomas came in. Sat there all morning.,,A read-through
+32  Mrs Pell's door,pell.photo,bo,"There's your writing. Pip's peg, mine. Look at the one on the end.",,Adaptation
+32  Mrs Pell's door,pell.top,tomas,It was the top one.,,Adaptation
+32  Mrs Pell's door,pell.wait,pell,Mr Tomas. I thought you might come by.,,Adaptation
+32  Mrs Pell's door,pell.nine,pell,It has been nine years.,,Adaptation
+32  Mrs Pell's door,pell.sorry,tomas,I know. I'm sorry.,,Adaptation
+32  Mrs Pell's door,pell.read,tomas,Tenants. We are aware… aware of the door.,,Adaptation
+32  Mrs Pell's door,pell.last,pell,Very good. And the last word?,,Adaptation
+32  Mrs Pell's door,pell.word,tomas,Management.,,Adaptation
+32  Mrs Pell's door,pell.chair,pell,That is a hard one. Come up. I'll find the other chair.,,Adaptation
+33  Rent at six,sun.paid1,ma,All of it? …Sit down.,,A 8
+33  Rent at six,sun.bo_paid,bo,Paid. All of it. With pictures.,,A 8
+33  Rent at six,ma.month,ma,"That's one, Bo. There's one every month.",,Adaptation
+33  Rent at six,sun.short1,notice,Arrears. Seven days.,,A 8
+33  Rent at six,sun.bo_short,bo,Short.,,A 8
+33  Rent at six,sun.short2,bo,Seven days.,,A 8
+33  Rent at six,ma.apron,ma,Baker's taking you on at four. Bring home a loaf.,,Adaptation
+33  Rent at six,ma.staples,ma,These staples are all crooked.,,Adaptation
+33  Rent at six,ma.keep,bo,"I don't want to stop doing this, Ma.",,Adaptation
+33  Rent at six,ma.hard,ma,"I know you don't. It's a hard way to live, and I'd know.",,Adaptation
+33  Rent at six,ma.hand,bo,Can I have that back?,,Adaptation
+33  Rent at six,ma.pocket,ma,I haven't finished it.,,Adaptation
+33  Rent at six,ma.paper,thought,She's straightened it twice.,,Adaptation
+33  Rent at six,ma.short,thought,Clean apron on the hook. Alarm set for half past three.,,Adaptation
+33  Rent at six,ma.next,ma,"Keep your change somewhere safe, love.",,Adaptation
+34  The pawnshop,pawn.open,sign,PAWN & LOAN • OPEN,,A 8
+34  The pawnshop,pawn.think,thought,Forty Marks. Next week.,,A 8
+34  The pawnshop,end.card,card,End of Chapter One,,A 8

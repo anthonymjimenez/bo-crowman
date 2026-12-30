@@ -18,10 +18,31 @@ function startSound() {
   }
   if (sound.ctx.state !== "running" && !document.hidden) sound.ctx.resume().catch(() => {});
 }
+// The two roaming records resume in place. Story cues start on a downbeat, once per scene.
+const roaming = new Set(["Marrowgate", "Featherfoot"]);
+const chapterRecords = ["The Press", "Two Cups", "The Round", "Frame Twelve"];
+function warmRecord(name) {
+  if (!sound.buffers.has(name)) sound.buffers.set(name, decodeRecord(name));
+  return sound.buffers.get(name);
+}
+function sceneMusic(name) {
+  if (!sound.ctx || !prefs.music || p?.preview) return;
+  sound.scene = { name, room: m.id };
+}
+function pressMusic() {
+  return (
+    p &&
+    p.day < 3 &&
+    (["desk", "cover"].includes(menu?.kind) || (menu?.kind === "spread" && menu.fresh))
+  );
+}
 function scoreName() {
   // C stays toggled between rooms, even when there is nobody to sneak past.
   const sneaking = prefs.sneakMusic && p?.sneak && !p.sprint && !p.hidden && !menu && !aim && !go;
-  return sneaking && guards.some((guard) => !guard.dismissed) ? "Featherfoot" : "Marrowgate";
+  if (sneaking && guards.some((g) => !g.dismissed)) return "Featherfoot";
+  if (menu?.audition) return menu.audition;
+  if (pressMusic()) return "The Press";
+  return sound.scene?.name || "Marrowgate";
 }
 async function decodeRecord(name) {
   // The data URL is inside the offline file. Decode each record only on first use.
@@ -31,10 +52,9 @@ async function decodeRecord(name) {
 async function cueRecord(name) {
   sound.wanted = name;
   if (sound.current?.name === name) return;
-  if (!sound.buffers.has(name)) sound.buffers.set(name, decodeRecord(name));
   let buffer;
   try {
-    buffer = await sound.buffers.get(name);
+    buffer = await warmRecord(name);
   } catch (err) {
     console.warn("Could not play " + name, err);
     return;
@@ -44,38 +64,64 @@ async function cueRecord(name) {
   const { ctx, current } = sound,
     now = ctx.currentTime,
     end = now + (current ? TUNE("audio.layer_crossfade") : 0.12),
-    offset = sound.offsets.get(name) || 0,
+    offset = roaming.has(name) ? sound.offsets.get(name) || 0 : 0,
     source = ctx.createBufferSource(),
     fader = ctx.createGain();
   source.buffer = buffer;
-  source.loop = true;
+  source.loop = roaming.has(name) || name === "The Press";
+  if (name === "The Press") source.loopEnd = Math.min(12, buffer.duration);
   source.connect(fader).connect(sound.music);
   fader.gain.setValueAtTime(0, now);
-  fader.gain.linearRampToValueAtTime(1, end);
+  const onset = name === "Frame Twelve" || name === "The Press" ? now + 0.022 : end;
+  fader.gain.linearRampToValueAtTime(1, onset);
   source.start(now, offset);
   if (current) {
     // Resume each record in place when the player switches in and out of sneak.
-    sound.offsets.set(current.name, (end - current.started) % current.source.buffer.duration);
+    if (roaming.has(current.name))
+      sound.offsets.set(current.name, (end - current.started) % current.source.buffer.duration);
     const value = current.gain.value;
     current.gain.cancelScheduledValues(now);
     current.gain.setValueAtTime(value, now);
     current.gain.linearRampToValueAtTime(0, end);
     current.source.stop(end);
   }
-  sound.current = { name, source, gain: fader.gain, started: now - offset };
+  sound.current = {
+    name,
+    source,
+    gain: fader.gain,
+    started: now - offset,
+    until: source.loop ? Infinity : now + buffer.duration - 0.34
+  };
+  if (sound.scene?.name === name) sound.scene.until = sound.current.until;
 }
 function updateMusic() {
   if (!sound.ctx) return;
   ambience();
+  const clock = sound.ctx.currentTime;
+  if (
+    sound.scene &&
+    (!prefs.music || !p || sound.scene.room !== m?.id || clock >= sound.scene.until)
+  )
+    sound.scene = null;
+  if (menu?.audition && sound.current?.name === menu.audition && clock >= sound.current.until) {
+    menu.audition = null;
+    menu.options[0][3] = "Side finished • Select a track";
+  }
   const name = scoreName();
   if ((prefs.music || sound.wanted) && name !== sound.wanted) cueRecord(name);
-  const quiet = aim || (menu && menu.kind !== "title" && !menu.listening);
+  const reveal =
+    name === "Frame Twelve" &&
+    (aim?.id === "frame12" ||
+      menu?.kind === "dissolve" ||
+      menu?.id === "ash.look" ||
+      menu?.pic === "pawnOpen" ||
+      p?.finished);
+  const quiet =
+    !reveal && !pressMusic() && (aim || (menu && menu.kind !== "title" && !menu.listening));
   const silence =
-    (p &&
-      (t - p.flash < 0.27 ||
-        p.stage === "ending" ||
-        ["quiet", "develop", "phone", "goodbye"].includes(moment()))) ||
-    aim?.match;
+    !reveal &&
+    ((p && (t - p.flash < 0.27 || ["develop", "phone", "goodbye"].includes(moment()))) ||
+      aim?.match);
   const level =
     (silence ? 0 : prefs.music / 230) * (quiet ? 10 ** (TUNE("audio.duck_db") / 20) : 1);
   if (level !== sound.level) {
@@ -152,7 +198,13 @@ const backgrounds = {
   "tannery.yard": "tannery_yard",
   "tannery.catwalks": "tannery_vathall",
   "tannery.vathall": "tannery_vathall",
-  "tannery.basement": "tannery_pumproom",
+  "ashcombe.grounds": "hotel_ballroom_rain",
+  "ashcombe.basement": "tannery_pumproom",
+  "ashcombe.hall": "hotel_lobby",
+  "ashcombe.corridor": "hotel_upstairs_wind",
+  "ashcombe.rechall": "hotel_ballroom_rain",
+  "ashcombe.ward": "hotel_upstairs_wind",
+  "ashcombe.tower": "hotel_upstairs_wind",
   nest_loft: "nest_night",
   lint_trap: "lint_trap"
 };
@@ -169,6 +221,7 @@ function ambience() {
           : flag("demo") && m.spot === "hotel"
             ? "SFX_engines_loop"
             : "AMB_" + (backgrounds[m.id] || "row_night") + "_loop";
+  if (aim?.id === "frame12" && aim.locked) name = null;
   const music = name?.startsWith("MUS"),
     volume = music ? prefs.music * 0.004 : prefs.effects * 0.003;
   const desired = [name, volume].join("/");

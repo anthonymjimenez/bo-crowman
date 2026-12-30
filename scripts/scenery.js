@@ -427,7 +427,6 @@ function factoryWall(x, y, w) {
 function pumpRoom(hotel) {
   const x = hotel ? 408 : 328,
     w = hotel ? 544 : 640;
-  // The same masons built both doors. The steam pipes are different.
   factoryWall(-48, -94, w + 74);
   bricks(0, -71, w, 91, !hotel);
   for (let a = 4; a < w; a += 79) {
@@ -443,9 +442,7 @@ function pumpRoom(hotel) {
   block(0, 14, w, 2, "#776383");
   pipes(0, -55, w, 6);
   pipes(0, -63, w, 6);
-  g.drawImage(images.pump_still, 318, 18, 166, 136, x - 64, -83, 128, 106);
-  anchored(hotel ? "prop_hotel_iron_door_sealed" : "prop_tannery_accord_door_marked", x, 24);
-  if (!hotel) textAt("FOLLOW THE WATER", x + 39, -9, cream, 0, "left", true);
+  sprite("rotaLate", x - 57, -61, 114, 82);
   for (const a of [x - 39, x + 39]) sconce(a, 0);
   for (let y = 40; y < 360; y += 84) {
     block(17, y, w - 34, 1, "#0101258b");
@@ -666,10 +663,12 @@ function laneStreet() {
   anchored("prop_tannery_lane_tomas_shack", 134, 107);
   festoon(30, -5, 165, 39, ink, true);
   festoon(201, -2, 222, 21, ink);
-  for (let i = 0; i < 4; i++) {
-    const xx = [72, 200, 264, 376][i];
-    block(xx - 7, 42, 14, 13, ink);
-    textAt(["A", "D", "B", "C"][i], xx, 45, gold, 1, "center");
+  for (const [xx, title] of [
+    [200, "STAFF"],
+    [376, "PICKERS"]
+  ]) {
+    block(xx - 23, 42, 46, 13, ink);
+    textAt(title, xx, 45, gold, 0, "center");
     mirrorStreak(xx - 5, 55, 17, 63, gold);
   }
   block(33, 195, 429, 5, "#17142d");
@@ -715,9 +714,6 @@ function decorateRoom() {
       break;
     case "hotel.subbasement":
       pumpRoom(true);
-      break;
-    case "tannery.basement":
-      pumpRoom(false);
       break;
     case "tannery.vathall":
       dyeVats(false);
@@ -932,6 +928,7 @@ const reactionKinds = {
   post: "memories",
   clock: "clock",
   chief: "chief",
+  booth: "chief",
   mags: "tea",
   desk: "bell",
   van: "watch",

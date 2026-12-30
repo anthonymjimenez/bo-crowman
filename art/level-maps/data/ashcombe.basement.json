@@ -1,0 +1,257 @@
+{
+ "id": "ashcombe.basement",
+ "spot": "ashcombe",
+ "title": "ASHCOMBE  ·  BASEMENT AND BOILER HOUSE",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  32,
+  10
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  11,
+  -12,
+  -1
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  "################################",
+  "#...................#..........#",
+  "#...................#..XXXXXX..#",
+  "#...................#..XXXXXX..#",
+  "#.......wwwww.......#..XXXXXX..#",
+  "#.S.....wwwww.......d..XXXXXX.g#",
+  "#.......wwwww.......#..........#",
+  "#...................#.cc.......#",
+  "#...................#..........#",
+  "################################"
+ ],
+ "elevation": [
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000",
+  "00000000000000000000000000000000"
+ ],
+ "dark": [
+  "00000000000000000000000000000000",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "01111111111111111111111111111110",
+  "00000000000000000000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 29.0,
+   "y": 5.0,
+   "r": 2.0,
+   "kind": "moon",
+   "name": "coal chute"
+  },
+  {
+   "x": 22.5,
+   "y": 6.5,
+   "r": 1.6,
+   "kind": "warm",
+   "name": "a Picker's torch left on the cart"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    23,
+    2,
+    28,
+    5
+   ],
+   "name": "Boiler, every pipe cut to a stub",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  },
+  {
+   "rect": [
+    22,
+    7,
+    23,
+    7
+   ],
+   "name": "Dee's handcart, copper coils",
+   "kind": "furn",
+   "label": null,
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "b.coal",
+   "x": 30,
+   "y": 5,
+   "to": "ashcombe.grounds",
+   "kind": "coal chute",
+   "who": "bo",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    -0.9,
+    -0.8
+   ],
+   "oneway": false
+  },
+  {
+   "id": "b.stair",
+   "x": 2,
+   "y": 5,
+   "to": "ashcombe.hall",
+   "kind": "basement stair up to the hall",
+   "who": "all",
+   "dir": "up",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.8
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "subject",
+   "id": "ash.sub.09",
+   "x": 24,
+   "y": 6,
+   "name": "The boiler house, stripped",
+   "short": "A9",
+   "tier": "Common",
+   "frm": [
+    19,
+    5
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "ash.item.03",
+   "x": 22,
+   "y": 7,
+   "name": "Copper coil on Dee's cart (Take/Leave: Dee would know)",
+   "short": "I03"
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "C",
+   "note": "round the water, under the pipes",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 30,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 29,
+      "y": 7,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 25,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 21,
+      "y": 8,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 21,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 19,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 16,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 3,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 4,
+      "y": 4,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 2,
+      "y": 5,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The safest way in, and the slowest: a wade (noise) across the middle or a long way round it."
+ ]
+}

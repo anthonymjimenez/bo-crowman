@@ -49,6 +49,10 @@ function follow() {
 }
 function press(k) {
   if (menu) {
+    if (menu.kind === "dissolve" && k === "t") {
+      menu.since = t;
+      return;
+    }
     if (menu.kind === "title" && k === "m") return recordPlayer(title);
     const f = menu.kind === "encounter",
       grid = menu.kind === "desk";
@@ -95,7 +99,6 @@ function press(k) {
     else if (k === "tab") cycleSubject();
     return;
   }
-  if (p.stage === "ending") return raiseCamera();
   if (k === "x") return follow();
   if (k === "escape") return pause();
   if (k === "tab" || k === "j") return journal();
@@ -205,7 +208,6 @@ function bind() {
       shoot();
       return;
     }
-    if (p.stage === "ending") return raiseCamera();
     const to = point((mouse.x + cam.x - 8) / 16, (mouse.y + cam.y - 10) / 16);
     if (p.hidden || dist(to, p) < 0.65) {
       interact();
@@ -256,6 +258,7 @@ async function boot() {
     })
   );
   ctx.imageSmoothingEnabled = false;
+  prepareChapterArt();
   document.querySelector("#loading").hidden = true;
   title();
   bind();

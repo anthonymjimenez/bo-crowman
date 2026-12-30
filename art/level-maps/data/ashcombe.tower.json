@@ -1,0 +1,278 @@
+{
+ "id": "ashcombe.tower",
+ "spot": "ashcombe",
+ "title": "ASHCOMBE  ·  THE CLOCK ROOM AND GALLERY",
+ "kind": "spot",
+ "version": "v1.0 blockout",
+ "date": "2026-12-28",
+ "size_tiles": [
+  16,
+  17
+ ],
+ "tile_px": 16,
+ "world_offset_tiles": [
+  20,
+  -30,
+  3
+ ],
+ "cell_codes": {
+  "#": "Wall",
+  ".": "Interior floor (L0)",
+  ",": "Exterior ground",
+  "r": "Roof / high ledge",
+  "=": "Catwalk grating (metal, loud)",
+  "^": "Open to floor below (ghosted)",
+  "~": "Deep water (impassable)",
+  "w": "Shallow water - wade (noise 3)",
+  "x": "Unsafe floor - creaks (noise 3)",
+  "o": "Hole / gap (hop 1 tile)",
+  "d": "Door M/L - everyone",
+  "L": "Locked / chained door",
+  "s": "S-size gap - Bo only",
+  "g": "Vent grille - Bo only",
+  "v": "Vent duct - Bo only, hidden",
+  "H": "Climbable (yellow edge)",
+  "S": "Stairs",
+  "X": "Prop / cover - blocks sight",
+  "c": "Low prop - blocks movement, not sight",
+  "h": "Hiding spot (locker / nook)",
+  "f": "Chain-link fence (climbable, see-through)",
+  "G": "Locked gate (climbable rail)",
+  "W": "Window (see-through)",
+  "A": "Sealed Accord door",
+  "V": "Lift shaft",
+  "R": "Railing / parapet (see-through, not climbable)",
+  "_": "Road"
+ },
+ "grid": [
+  ",,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,",
+  ",,####WWWW####,,",
+  ",,#..........#,,",
+  ",,#..........#,,",
+  ",,#..........#,,",
+  ",,W...XXXX...W,,",
+  ",,W...XXXX...W,,",
+  ",,W...XXXX...W,,",
+  ",,W...XXXX...W,,",
+  ",,#..........#,,",
+  ",,#..........#,,",
+  ",,#S.........#,,",
+  ",,####WddW####,,",
+  "RrrrrrrrrrrrrrrR",
+  "RrrrrrrrrrrrrrrR",
+  "RRRRRRRRRRRRRRRR"
+ ],
+ "elevation": [
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000"
+ ],
+ "dark": [
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0001111111111000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000"
+ ],
+ "lights": [
+  {
+   "x": 7.5,
+   "y": 3.0,
+   "r": 2.6,
+   "kind": "moon",
+   "name": "north face"
+  },
+  {
+   "x": 12.0,
+   "y": 7.5,
+   "r": 2.6,
+   "kind": "moon",
+   "name": "east face"
+  },
+  {
+   "x": 11.0,
+   "y": 9.0,
+   "r": 1.4,
+   "kind": "warm",
+   "name": "Mags's torch"
+  }
+ ],
+ "props": [
+  {
+   "rect": [
+    6,
+    6,
+    9,
+    9
+   ],
+   "name": "The clock works",
+   "kind": "furn",
+   "label": "WORKS",
+   "show": true
+  }
+ ],
+ "connections": [
+  {
+   "id": "t.stair",
+   "x": 3,
+   "y": 12,
+   "to": "ashcombe.ward",
+   "kind": "tower stair down",
+   "who": "all",
+   "dir": "down",
+   "note": "",
+   "lab": [
+    0.9,
+    -0.6
+   ],
+   "oneway": false
+  }
+ ],
+ "markers": [
+  {
+   "kind": "mags",
+   "id": "mags.ash",
+   "x": 11,
+   "y": 8,
+   "name": "Mags, by the east face: \"You took your time.\"",
+   "short": "M",
+   "ini": "M"
+  },
+  {
+   "kind": "item",
+   "id": "ash.item.roll",
+   "x": 8,
+   "y": 10,
+   "name": "Bo's roll from last March, in the works (story item)",
+   "short": "R"
+  },
+  {
+   "kind": "subject",
+   "id": "ash.sub.11",
+   "x": 7,
+   "y": 10,
+   "name": "The works: stopped at twenty past",
+   "short": "A11",
+   "tier": "Notable",
+   "frm": [
+    7,
+    11
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "ash.sub.12",
+   "x": 11,
+   "y": 8,
+   "name": "Mags in the clock room (Someone)",
+   "short": "A12",
+   "tier": "Legendary",
+   "frm": [
+    4,
+    10
+   ]
+  },
+  {
+   "kind": "subject",
+   "id": "ash.sub.13",
+   "x": 8,
+   "y": 15,
+   "name": "From the gallery: the city, and the gap",
+   "short": "A13",
+   "tier": "Legendary",
+   "frm": [
+    8,
+    14
+   ]
+  }
+ ],
+ "triggers": [],
+ "gated": [],
+ "guards": [],
+ "routes": [
+  {
+   "id": "A",
+   "note": "to Mags, then out to the gallery",
+   "requires_flag": null,
+   "legs": [
+    [
+     {
+      "x": 3,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 5,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 11,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 10,
+      "y": 9,
+      "mode": null,
+      "hold_s": 0
+     }
+    ],
+    [
+     {
+      "x": 8,
+      "y": 12,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 13,
+      "mode": null,
+      "hold_s": 0
+     },
+     {
+      "x": 8,
+      "y": 14,
+      "mode": null,
+      "hold_s": 0
+     }
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "No threat. The last room is for talking and one picture of the whole city.",
+  "Leaving is any route back down; the two clicks come from above, on the stair."
+ ]
+}

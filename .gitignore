@@ -20,6 +20,10 @@ node_modules/
 /audio/*
 !/audio/Marrowgate.mp3
 !/audio/Featherfoot.mp3
+!/audio/The Press.mp3
+!/audio/Two Cups.mp3
+!/audio/The Round.mp3
+!/audio/Frame Twelve.mp3
 !/audio/new-sound/
 /art/_generator/
 /art/mockups/

@@ -101,8 +101,13 @@ function paintMap() {
     g = ctx;
     return;
   }
+  if (m.spot === "ashcombe") {
+    paintHill();
+    g = ctx;
+    return;
+  }
   if (isHome()) {
-    sprite(p.day === 1 ? "nest_morning" : p.day === 2 ? "nest_dusk" : "nest_night", 0, 0);
+    sprite(p.day !== 2 ? "nest_morning" : p.day === 2 ? "nest_dusk" : "nest_night", 0, 0);
     g = ctx;
     return;
   }
@@ -270,19 +275,6 @@ function paintMap() {
         1,
         i % 3 ? "#7492ce" : "#f3eeec"
       );
-  }
-  if (base) {
-    const hotelDoor = m.id === "hotel.subbasement";
-    anchored(
-      hotelDoor ? "prop_hotel_iron_door_sealed" : "prop_tannery_accord_door_marked",
-      hotelDoor ? 408 : 328,
-      24
-    );
-    if (!hotelDoor) {
-      anchored("prop_tannery_boot_rat_family", 232, 338);
-      anchored("prop_tannery_gas_room_door", 533, 304);
-      textAt("FOLLOW THE WATER", 370, 6, "#c9bdc8");
-    }
   }
   if (m.id === "hotel.upper") {
     for (let i = 0; i < 16; i++) block(-110 + i * 6, 225 + ((i * 13) % 70), 2, 4, "#f9ca67");
@@ -480,7 +472,12 @@ function boSprite(x, y) {
 function guardSprite(a, x, y) {
   const dog = a.id === "guard.hoteldog",
     stoat = a.id === "guard.contractor";
-  const body = a.id === "guard.rufus" ? "nightwatch" : a.id.split(".")[1];
+  const body =
+    a.id === "guard.rufus" || a.id === "guard.dog"
+      ? "nightwatch"
+      : a.id.startsWith("guard.surveyor")
+        ? "marlo"
+        : a.id.split(".")[1];
   let key = dog
     ? "hoteldog_" + (a.sleeping || a.dismissed ? "sleep" : "idle")
     : stoat
@@ -587,7 +584,10 @@ function drawWorld(hud = true) {
     for (let i = 0; i < 46; i++)
       block(350 + ((i * 61) % 80), 106 + ((i * 23 + t * 83) % 205), 1, 3, "#a6bdea80");
   }
-  livingRoom();
+  if (m.spot === "ashcombe") livingHill();
+  else livingRoom();
+  if (m.id === "tannery.vathall") sprite("school_coat_hooks", 78, 348, 51, 28);
+  if (m.id === "tannery.catwalks") chalkFoot(510, 361, paper);
   if (m.id === "tannery.catwalks") actor("critter_bat_hang", 392, 34, undefined, 5);
   if (isHome()) {
     drawRecordPlayer(224, 106);
@@ -711,15 +711,27 @@ function drawWorld(hud = true) {
     });
   }
   const dancing = moment() === "waltz" && companion;
+  if (m.id === "ashcombe.tower")
+    add({ x: 11, y: 8 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
+  if (m.id === "ashcombe.grounds" && seen("ashcombe_13"))
+    add({ x: 29, y: 28 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
   if (dancing) waltz(add);
   else if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
   if (street()) {
+    if (p.day === 1 && !flag("saturday")) {
+      add({ x: 8, y: 14.2 }, (x, y) => actor("mags_idle", x, y));
+      add({ x: 11.7, y: 15.2 }, (x, y) => actor("hoteldog_sleep", x, y));
+    }
+    if (p.day === 3 && !flag("receipt")) {
+      add({ x: 14.9, y: 14.8 }, (x, y) => actor("dee_idle", x, y));
+      if (seen("hooks")) add({ x: 3.9, y: 14.9 }, (x, y) => actor("tomas_mop", x, y));
+    }
     add({ x: 10, y: 14.7 }, (x, y) => actor("ma_idle", x, y));
     add({ x: moment() === "click" ? 39.8 : 38, y: 14.7 }, (x, y) =>
       actor("picker_raccoon_idle", x, y)
     );
     add({ x: 18, y: 14.7 }, (x, y) => actor("critter_pigeon_idle", x, y));
-    if (!p.walls.some((w) => w.id === 4))
+    if (p.day > 0 && p.day < 3 && !p.walls.some((w) => w.id === 4))
       add({ x: 31, y: 15 }, (x, y) => actor("ambient_cat_idle", x, y));
     add({ x: 7, y: 15 }, (x, y) => actor("critter_rat_idle", x, y));
     if (!p.day) add({ x: 25, y: 15.6 }, (x, y) => actor("ambient_courier_idle", x, y));
@@ -761,7 +773,6 @@ function drawWorld(hud = true) {
         );
     }
   }
-  if (m.id === "tannery.basement") actor("critter_rat_idle", 250, 330);
   if (flag("mark") && m.id === "hotel.subbasement") {
     line(438, 24, 438, 10, paper);
     line(438, 17, 433, 11, paper);
@@ -786,6 +797,7 @@ function drawWorld(hud = true) {
   if (hud && !cleanView && !aim && !go) worldLabels();
   g.restore();
   if (
+    m.id === "ashcombe.grounds" ||
     m.id === "rookery_row" ||
     m.id === "tannery_lane" ||
     m.id === "tannery.yard" ||
@@ -811,8 +823,8 @@ function drawWorld(hud = true) {
 function drawRow() {
   const night = p.day === 3 ? "sunday" : "thursday";
   const passing = trainPassing();
-  for (const l of ["1_sky", "2_far", "3_street", "4_signs"])
-    sprite(passing && l === "3_street" ? "train_3_street_lit" : night + "_" + l, 0, 0);
+  for (const l of ["1_sky", "2_far", "3_street", "4_signs"]) sprite(night + "_" + l, 0, 0);
+  if (passing) block(0, 100, 704, 146, "#f1b15a0f");
   sprite("thursday_7_el", 0, 0);
   if (passing) part("train_7_el_with_train", r(704 - 176 * (p.train - 44)), 0, 0, 0, 704, 57);
   sprite("fire_escape", 18, 164);
@@ -820,10 +832,12 @@ function drawRow() {
   sprite("bags", 450, 224);
   sprite("news", 289, 223);
   sprite("phone", 657, 185);
-  if (p.stage === "gap") sprite("sign_closed_sock", 333, 206, 53, 24);
-  if (p.day === 3) {
-    actor("clipboard_a_idle", p.walls.some((w) => w.id === 4) ? 330 : 516, 245);
-    actor("clipboard_b_idle", p.walls.some((w) => w.id === 4) ? 285 : 458, 244);
+  if (p.stage === "gap") sprite("closedFour", 333, 206, 53, 24);
+  if (p.day === 3 && flag("receipt")) printedCover(p.issues[2], 173, 191, 24);
+  if (flag("repair")) {
+    block(37, 201, 22, 40, "#46233e");
+    block(40, 203, 16, 37, "#ffcf82");
+    glow(47, 219, 34, "#ffb04a", 0.46);
   }
   for (const w of p.walls) {
     const at = walls[w.id],

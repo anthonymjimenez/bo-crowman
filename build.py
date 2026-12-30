@@ -5,7 +5,7 @@ import csv
 import base64
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 root = Path(__file__).resolve().parent
 art = root / "art"
 def uri(path, mime="image/png"):
@@ -35,7 +35,7 @@ def pack():
         images[p.stem] = uri(p)
     maps = {}
     for p in sorted((art / "level-maps/data").glob("*.json")):
-        if p.stem in ("verification", "nest"):
+        if p.stem in ("verification", "nest", "tannery.basement"):
             continue
         m = json.loads(p.read_text())
         assert all(len(row) == m["size_tiles"][0] for row in m["grid"])
@@ -48,8 +48,21 @@ def pack():
     tables["maps"] = maps
     tables["png"] = images
     tables["music"] = {track:uri(root / "audio" / (track + ".mp3"), "audio/mpeg")
-                       for track in ("Featherfoot", "Marrowgate")}
-    tables["script"] = json.loads((root / "data/chapter.json").read_text(encoding="utf-8"))
+                       for track in ("Featherfoot", "Marrowgate", "The Press", "Two Cups", "The Round", "Frame Twelve")}
+    lines = records("chapter")
+    dialogue = {}
+    for row in lines:
+        key = row["ID"].strip()
+        if not key or key in dialogue or not row["Line"].strip():
+            raise ValueError(f"Missing or duplicate line in chapter.csv at {key!r}")
+        dialogue[key] = [row["Speaker"], row["Line"], int(row["Pose"] or "0")]
+    tables["script"] = dialogue
+    for row in tables["opponent_lines"]:
+        if row["line_id"] in dialogue:
+            row["text"] = dialogue[row["line_id"]][1]
+    for row in tables["items"] + tables["shinies"]:
+        if row["id"] in dialogue:
+            row["flavour"] = dialogue[row["id"]][1]
     clips = {}
     # Keep alternate takes, syllable banks and unused cues in the source kit.
     used = set((root / "data/clips.txt").read_text().splitlines())
@@ -62,7 +75,7 @@ def pack():
     assert set(clips) == used, used.difference(clips)
     tables["clips"] = clips
     data = json.dumps(tables, separators=(",",":")).replace("<", r"\u003c")
-    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","scenery","thursday","interface","main"]
+    modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","scenery","thursday","ashcombe","artwork","interface","main"]
     src = "\n".join((root / "scripts" / (name+".js")).read_text() for name in modules)
     html = (root / "shell.html").read_text().replace("@@ICON@@",images["icon_32"])
     html = html.replace("@@SRC@@",src).replace("@@DATA@@",data)
