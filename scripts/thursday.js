@@ -473,10 +473,6 @@ function cueMoment() {
     event("Photo");
     p.flash = t;
   }
-  if (w.scene === "goodbye" && !w.calls && dt > 0.62) {
-    w.calls = true;
-    fx("VOX_mags_clicks_far");
-  }
   if (w.seconds && dt >= w.seconds) {
     close();
     w.back();

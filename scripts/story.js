@@ -30,7 +30,8 @@ function objective() {
           : seen("hooks") && !flag("repair")
             ? spot("pell", "Take Mrs Pell her picture")
             : spot("ma", "Pay Ma by six • " + p.marks + "/120");
-    if (flag("returned") && !booked()) return spot("home", "Home • Develop the film");
+    // The issue counter advances only after Bo gets back to the Nest.
+    if (flag("returned") && p.day === 1) return spot("home", "Home • Develop the film");
     if (p.day === 1 && !flag("tea")) return spot("ma", "Mags said she'd meet me at Ma's");
     if (!pasted())
       return {
@@ -520,8 +521,7 @@ function storyCheck() {
     if (p.x < 36) once("memory", () => message(script(seen("hotel_11") ? "run.kept" : "run.lost")));
     if (p.x < 26)
       once("roof", () => {
-        fx("VOX_bo_clicks");
-        say("pro.09.wait pro.09.van seed.roof");
+        signal("roof", () => say("seed.roof pro.09.van"));
       });
   }
 }
@@ -541,7 +541,7 @@ function demolition() {
   done();
   say("pro.08.engines", () =>
     reply("pro.08", "pro.08.ask", () =>
-      say("pro.08.go", () =>
+      say("pro.08.go pro.08.click pro.08.ma", () =>
         playMoment(
           "goodbye",
           () => {
@@ -557,7 +557,6 @@ function demolition() {
 function glideOut() {
   if (!seen("hotel_09")) return message("Get a picture of that van first");
   go = { x: p.x, time: 0 };
-  fx("bo_glide_loop");
   walk = [];
   keys.clear();
 }

@@ -542,7 +542,7 @@ function talkScreen() {
     y = (choice ? 92 : 132) + (prefs.flashSafe ? 0 : r(Math.max(0, 3 - elapsedScene() * 24)));
   if (w.id?.startsWith("pawn.")) shopGlass(w.id);
   const name = names[w.who] || w.who;
-  const art = w.who === "surveyor" ? "contractor" : images["portrait_" + w.who] ? w.who : "bo";
+  const art = w.who === "surveyor" ? "nightwatch" : images["portrait_" + w.who] ? w.who : "bo";
   const blink = (elapsedScene() + 0.83) % 3.1;
   const frame =
     !prefs.flashSafe && ["bo", "mags"].includes(art) && !w.pose && blink < 0.11
@@ -1300,6 +1300,10 @@ function streetKey(X, Y) {
     textAt(name, cx + shift, y, color, 1, "center");
   }
 }
+// The tannery trip starts on Saturday, before the next issue is laid out.
+function calendarDay() {
+  return ["Thursday", "Friday", "Saturday", "Sunday"][p.day === 1 && flag("saturday") ? 2 : p.day];
+}
 function mapScreen() {
   grid(320, 180, true);
   // Draw each boundary once at a whole pixel. No overlapping fractional tiles.
@@ -1312,7 +1316,7 @@ function mapScreen() {
   block(0, 0, 320, 20, ink);
   block(9, 6, 3, 8, gold);
   textAt(rooms[m.id], 17, 6, cream, 1);
-  textAt(["Thursday", "Friday", "Saturday", "Sunday"][p.day], 310, 6, mint, 1, "right");
+  textAt(calendarDay(), 310, 6, mint, 1, "right");
   block(left - 3, top - 3, r(cols * k) + 6, r(rows * k) + 6, black);
   edge(left - 3, top - 3, r(cols * k) + 6, r(rows * k) + 6, "#716683");
   block(left, top, r(cols * k), r(rows * k), "#251d38");

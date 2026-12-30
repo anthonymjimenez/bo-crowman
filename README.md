@@ -2,9 +2,9 @@
 
 # Bo Crowman
 
-**Chapter One · The Whole City · v0.5.3**
+**Chapter One · The Whole City · v0.5.4**
 
-**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.3](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.3) · [Finish an older save](#sound-and-saves)
+**[Play Chapter One](https://anthonymjimenez.github.io/bo-crowman/)** · [Download v0.5.4](https://github.com/anthonymjimenez/bo-crowman/releases/tag/v0.5.4) · [Finish an older save](#sound-and-saves)
 
 Bo has twelve Marks. He needs a hundred and twenty by Sunday. Mags has a camera, the Gilded Perch comes down at dawn, and somebody at Ma's might pay to see a picture of the ballroom one last time.
 
@@ -28,7 +28,7 @@ Explore 20 maps on foot. Follow the last shift at the Perch, choose a way into t
 
 ## Start here
 
-Play online or download [Bo-Crowman-v0.5.3.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.3/Bo-Crowman-v0.5.3.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
+Play online or download [Bo-Crowman-v0.5.4.html](https://github.com/anthonymjimenez/bo-crowman/releases/download/v0.5.4/Bo-Crowman-v0.5.4.html) and open it in Chrome or Firefox on a computer. If you have only the source files, [build the game](#build-and-test) first. Choose **New game** to start the Thursday round. Follow the dots to the umbrella stall on the right. **X** walks toward the objective and **E** starts the conversation.
 
 **First look • Ballroom** puts you beside Mags without affecting a save. Press **P** and give the room a few seconds. Try taking a picture before she walks in, mid-step, or after she stops.
 
@@ -39,7 +39,7 @@ Play online or download [Bo-Crowman-v0.5.3.html](https://github.com/anthonymjime
 | Walk, follow the trail, show or hide it | Arrows or WASD, X, G |
 | Hide or restore the walking interface | V |
 | Talk, use something, confirm | E or Enter |
-| Answer the two clicks | Tap E, Enter or Space twice. You can also click twice. |
+| Call Mags or answer the two clicks | Tap E, Enter or Space twice. You can also click twice. |
 | Turn Bell’s card over | T or click the card |
 | Hop a gap, run, sneak | Space with a direction, hold Shift, C |
 | Look ahead, use the torch | Hold Alt and a direction, L |

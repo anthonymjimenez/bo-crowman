@@ -1,5 +1,7 @@
 // Standoffs are driven by the same rows as the balance sheet.
 function response(f, key) {
+  if (f.opp.id === "opp.nightwatch" && key === "evidence_win" && m.spot === "ashcombe")
+    return script("evidence.hill");
   const row = DB.opponent_lines.find((o) => o.opponent_id === f.opp.id && o.situation === key);
   return (row?.text || "…")
     .replace("[PLACEHOLDER] ", "")
@@ -49,11 +51,17 @@ function endEncounter(f, outcome, special) {
     return;
   }
   if (!won && m.spot !== "hubs" && guard.id !== "dee") bail(true);
-  talk(f.portrait, response(f, special || outcome), null, won ? 2 : 3, () => {
-    if (won && guard.id === "guard.hoteldog") meetChief();
-    else if (won) f.success?.();
-    save();
-  });
+  talk(
+    guard.id.startsWith("guard.surveyor") ? "surveyor" : f.portrait,
+    response(f, special || outcome),
+    null,
+    won ? 2 : 3,
+    () => {
+      if (won && guard.id === "guard.hoteldog") meetChief();
+      else if (won) f.success?.();
+      save();
+    }
+  );
 }
 function attempt(f, action, evidence) {
   const rule = DB.standoff_actions.find((o) => o.action === action);

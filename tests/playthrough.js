@@ -117,6 +117,7 @@ function playtest(snap = () => {}) {
         capture("answer" + menu.place);
         press("e");
         check(menu !== before, "Missed second click");
+        if (before.place === "roof") check(menu?.id === "seed.roof", "Rooftop answer");
         continue;
       }
       if (menu.id === "bell.card" && !alternate) {
@@ -538,6 +539,9 @@ function playtest(snap = () => {}) {
   visit("pell");
   skip();
   pass("east", "tannery_lane");
+  check(calendarDay() === "Saturday", "Tannery date");
+  mapScreen();
+  snap("laneSaturday");
   capture("lane");
   visit("npc.tomas");
   skip();
@@ -572,6 +576,8 @@ function playtest(snap = () => {}) {
   pass("y.picker", "tannery_lane");
   check(flag("hinge"), "Tomas missed the request");
   pass("t.west", "rookery_row");
+  check(focus?.id === "home" && calendarDay() === "Saturday", "Saturday route home");
+  capture("returnFromTannery");
   pass("home", "nest_loft");
   issue(1);
   pass("n.door", "rookery_row");
@@ -580,6 +586,8 @@ function playtest(snap = () => {}) {
   visit("wall4");
   capture("reply");
   check(menu.line === script("ans.ball"), "Wrong reply");
+  back();
+  check(menu.id === "reply.ball", "Bo responded to the wrong issue");
   skip();
   pass("home", "nest_loft");
   visit("wall");
@@ -819,6 +827,14 @@ function playtest(snap = () => {}) {
   }
   results.push("Two tannery routes");
   close();
+  p.flags.returnTrip = false;
+  enter("ashcombe.corridor", 2, 4, true);
+  startEncounter(guards[0]);
+  check(response(menu, "evidence_win") === script("evidence.hill"), "Hill Road evidence");
+  endEncounter(menu, "win", "evidence_win");
+  capture("surveyResult");
+  p.flags.returnTrip = true;
+  close();
   enter("hotel.ballroom", 4, 13, true);
   startEncounter(guards[0]);
   render();
@@ -863,7 +879,10 @@ function playtest(snap = () => {}) {
   close();
   for (const [id, theme] of Object.entries(coverLines)) {
     if (id.startsWith("hotel") || id === "booth") {
-      check(script("ans." + theme) && reactionKinds[theme], "Missing cover reply " + id);
+      check(
+        script("ans." + theme) && script("reply." + theme) && reactionKinds[theme],
+        "Missing cover reply " + id
+      );
       p.issues[0].theme = theme;
     } else if (theme.startsWith("ash")) {
       check(script("ans." + theme), "No Ashcombe reply");

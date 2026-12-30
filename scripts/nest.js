@@ -235,7 +235,7 @@ function paste(id) {
         kind: "wall",
         issue,
         line: script("ans." + issue.theme),
-        back: () => say("c1.21." + lastIssue().theme)
+        back: () => say("reply." + issue.theme)
       });
     }
     return show({ kind: "wall", issue, line: script("wall.here"), back: () => {} });

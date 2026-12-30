@@ -158,6 +158,10 @@ function turnCard(w) {
 // Split Bo's two beak taps at the gap between transients. There is no time limit.
 function signal(place, next) {
   const phone = place === "phone";
+  if (place === "roof") {
+    // This time Bo calls first. Leave space for the answer that never comes.
+    return show({ kind: "signal", place, id: "pro.09.wait", taps: 0, next });
+  }
   const id = phone ? "night.clicks" : place === "lobby" ? "clk.2" : "ash.out";
   if (phone)
     playClip("VOX_phone_clicks", prefs.effects * 0.006, false, {
@@ -202,9 +206,9 @@ function drawSignal(w) {
     const x = 153 + i * 14;
     oval(x, 149, 4, 4, i < w.taps ? mint : lav);
     if (i >= w.taps) oval(x, 149, 3, 3, ink);
-    if (e > offset + i * 0.2 || w.taps) block(x - 3, 141, 7, 2, gold);
+    if (w.place !== "roof" && (e > offset + i * 0.2 || w.taps)) block(x - 3, 141, 7, 2, gold);
   }
-  center(script(w.taps ? "clk.again" : "clk.prompt"), 161, mint);
+  center(script(w.taps ? "clk.again" : w.place === "roof" ? "clk.call" : "clk.prompt"), 161, mint);
   g.restore();
   hit(0, 0, W, H, () => answerSignal(w));
 }
