@@ -33,6 +33,23 @@ async function testMusic() {
   const quiet = async () => until(() => !sound.current && !audible(), "Leaking music");
   if (Object.keys(DB.music).length !== 4 || Object.keys(DB.clips).some((n) => n.startsWith("MUS_")))
     throw Error("Extra music");
+  const voices = Object.keys(DB.clips).filter((name) => name.includes("_reaction_"));
+  if (voices.length !== 26 || Object.keys(DB.clips).some((name) => name.includes("_line_")))
+    throw Error("Voice pack includes old chatter or is missing a speaker");
+  for (const clip of await Promise.all(voices.map(warmRecord))) {
+    if (clip.duration > 0.19 || !clip.getChannelData(0).some((v) => Math.abs(v) > 0.1))
+      throw Error("Missing or overlong dialogue cue");
+  }
+  sound.reaction = null;
+  const hello = await voice("mags", "Bo?");
+  if (hello?.src.buffer !== await warmRecord("VOX_mags_reaction_02")) throw Error("Question cue");
+  if (await voice("bo")) throw Error("Overlapping reactions");
+  sound.reaction.at -= 2;
+  if (await voice("mags")) throw Error("Same speaker repeated");
+  prefs.voices = false;
+  if (await voice("bo")) throw Error("Voice mute ignored");
+  prefs.voices = true;
+  if (!DB.clips.VOX_bo_clicks_01 || !DB.clips.VOX_mags_clicks_near) throw Error("Missing signals");
   const rain = await decodeRecord("AMB_hotel_ballroom_rain_loop");
   if (!rain.duration) throw Error("Missing ambience");
   newGame();
@@ -136,5 +153,5 @@ async function testMusic() {
   await cue(0);
   back();
   await quiet();
-  return "Four supplied songs, phrase offsets, train, silent sneak, room tone, reveal, needle and mute";
+  return "26 short reactions, voice mute and spacing, four songs, train, silent sneak, reveal and record player";
 }

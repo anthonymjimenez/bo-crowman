@@ -56,7 +56,6 @@ function memoryScene(index = 0, replay = false, selection = 0) {
     "mem.present": "darkroom_slosh"
   };
   if (cues[id]) fx(cues[id]);
-  if (who === "mags" || who === "ma" || who === "bo") voice(who);
   const options =
     id === "mem.pick"
       ? contactIDs.map((entry, i) => [
@@ -81,6 +80,7 @@ function memoryScene(index = 0, replay = false, selection = 0) {
     step: index,
     back: options ? null : next
   });
+  if (who === "mags" || who === "ma" || who === "bo") voice(who, line);
 }
 function drawMemory(w) {
   const time = prefs.flashSafe ? 3 : elapsedScene();

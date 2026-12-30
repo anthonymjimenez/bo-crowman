@@ -27,8 +27,8 @@ function startEncounter(guard, success) {
     cfg.standFleeMin +
       cfg.standFleeBonus * m.connections.filter((a) => dist(a, p) < cfg.standFleeRange).length
   );
-  voice(f.portrait);
   show(f);
+  voice(f.portrait, f.line);
 }
 function endEncounter(f, outcome, special) {
   let won = outcome === "win",

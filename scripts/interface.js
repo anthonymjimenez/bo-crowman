@@ -121,7 +121,7 @@ function talk(who, line, choices, pose = 0, after = null) {
     options: choices || [["Continue", done]],
     back: choices ? null : done
   });
-  voice(who);
+  voice(who, line);
 }
 function notice(title, lines, back) {
   fx("paper");

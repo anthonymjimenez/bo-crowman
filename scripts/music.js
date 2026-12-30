@@ -221,11 +221,26 @@ function fx(key) {
 }
 for (const k of ["Photo", "Alert", "Spotted", "Caw", "publish", "demolition"])
   events.addEventListener(k, () => fx(k));
-function voice(key) {
-  const stem = "VOX_" + key + "_line_0",
-    variant = 1 + ((log.length + Math.floor(t * 3)) % 3);
-  if (!prefs.voices && prefs.voices !== undefined) return;
-  playClip(DB.clips[stem + variant] ? stem + variant : stem + 1, prefs.effects * 0.004);
+// One quiet inflection on a change of speaker. Fast reading should never
+// build a queue of sounds, and a page of text isn't a new speaking turn.
+async function voice(key, line = "") {
+  const ctx = sound.ctx;
+  if (!ctx || !prefs.voices || !prefs.effects) return;
+  const name = "VOX_" + key + "_reaction_" + (line.trimEnd().endsWith("?") ? "02" : "01");
+  if (!DB.clips[name]) return;
+  const last = sound.reaction;
+  if (last && ctx.currentTime - last.at < (last.key === key ? 4 : 1.15)) return;
+  const turn = { key, at: ctx.currentTime };
+  sound.reaction = turn;
+  const page = menu;
+  try {
+    await warmRecord(name);
+  } catch {
+    return;
+  }
+  if (turn !== sound.reaction || page !== menu || !prefs.voices || !prefs.effects) return;
+  if (ctx.currentTime - turn.at > 0.22) return;
+  return playClip(name, prefs.effects * 0.0032);
 }
 const backgrounds = {
   "hotel.lobby": "hotel_lobby",
