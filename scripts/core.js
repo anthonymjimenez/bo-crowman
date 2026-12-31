@@ -17,7 +17,8 @@ const dir = (x, y) => {
 const point = (x, y) => ({ x, y }),
   round = (p) => point(Math.round(p.x), Math.round(p.y));
 const position = (p) => [Math.round(p.x), Math.round(p.y)];
-const saveKey = "bo-crowman.chapter-one.5",
+const fridaySample = Boolean(Number("@@FRIDAY@@"));
+const saveKey = "bo-crowman.chapter-one.8",
   prefKey = "bo-crowman.prefs.1";
 function read(key) {
   try {
@@ -92,7 +93,10 @@ function newGame(preview = false) {
   prepareChapterArt();
   const v = DB.tuning;
   p = {
-    version: 5,
+    version: 8,
+    shown: {},
+    pages: [],
+    fund: 80,
     day: 0,
     preview,
     stage: "stall",
@@ -127,6 +131,7 @@ function newGame(preview = false) {
     post: [],
     played: 0
   };
+  preparePlates();
   prints.clear();
   log = [];
   menu = null;
@@ -138,7 +143,7 @@ function newGame(preview = false) {
   enter("rookery_row", 33, 16);
   chapter("Thursday", "Marrowgate   •   Three parcels left", script("intro.tea"), () => {
     sceneMusic("deliveries");
-    message("Arrows to walk • E at the umbrella stall");
+    message("Arrows to walk • E delivers • Any order");
   });
 }
 function save() {
@@ -160,8 +165,7 @@ function save() {
 function resume() {
   sound.scene = null;
   p = structuredClone(saved);
-  // A Thursday save at the old laundry window still has the unpaid parcel.
-  if (!p.day && p.stage === "gap") p.stage = "pip";
+  preparePlates();
   recoverPrint();
   const snapshot = p.guardState;
   delete p.guardState;
@@ -170,18 +174,18 @@ function resume() {
   guards = snapshot || guards;
   tick = p.clock || 0;
   if (p.pendingPose) return takeThursday();
-  if (p.stage === "march") return memoryScene(p.memoryIndex, false, p.contactPick ?? 0);
-  if (p.stage === "lift") return liftChoice();
-  if (p.stage === "proof") return nightProof();
-  if (p.stage === "pressRun") return firstRun();
-  if (p.stage === "signed") return finishOrder();
-  if (p.stage === "rent" && p.wedding) return p.order != null ? afterBell() : foldPaper();
+  if (p.stage === "march") return memoryScene(p.memoryIndex);
+  if (p.stage === "clockTalk") return clockTalk();
+  if (p.stage === "dawn") return atDawn();
+  if (p.stage === "sales") return meeting();
+  if (p.stage === "count") return rentDay();
+  if (p.stage === "portrait") return lastPortrait();
   if (p.pendingArrival) return ashArrival(p.pendingArrival);
+  if (p.openingScene) return openingScene(p.openingScene);
   if (p.finished) finale();
   else if (p.stage === "twelve") startMatch("frame12");
   else if (p.stage === "dates") officeLens();
   else if (p.stage === "roll") recoverRoll();
-  else if (p.stage === "rent") rentDay();
   else if (p.stage === "vats") startMatch("tannery_01");
   else if (p.stage === "align") startMatch("hotel_01");
   else message("Film loaded • " + rooms[m.id]);
@@ -234,7 +238,8 @@ function enter(id, x, y, loading = false) {
     p.torch = false;
   }
   companion =
-    (m.spot === "hotel" && !flag("demo")) || (street() && p.day === 0 && p.stage !== "stall")
+    (m.spot === "hotel" && !flag("demo")) ||
+    (street() && !p.day && (p.stage === "west" || p.pendingPose))
       ? { x: x + 1.8, y, face: point(-1, 0) }
       : null;
   tick = 0;
@@ -279,11 +284,15 @@ function enter(id, x, y, loading = false) {
   event("Enter", id);
   const first = !flag(id);
   p.flags[id] = true;
+  if (first && ["mags_flat", "hotel.lobby", "hotel.ballroom"].includes(id)) p.openingScene = id;
   if (first && (id === "ashcombe.grounds" || id === "ashcombe.tower")) p.pendingArrival = id;
   save();
   if (first) arrival(id);
 }
 const names = {
+  chief: "Chief",
+  customer: "Customer",
+  worker: "Worker",
   kit: "Kit",
   len: "Len",
   officer: "Officer",
@@ -295,7 +304,7 @@ const names = {
   pell: "Mrs Pell",
   nightwatch: "Night Watch",
   pip: "Pip",
-  sleepydog: "Chief",
+  sleepydog: "The porter",
   tomas: "Tomas",
   dee: "Dee",
   ratmum: "Mum",
@@ -308,7 +317,7 @@ const script = (id) =>
     .replace("{gap}", () => String(Math.max(0, 120 - p.marks)))
     .replace("{print}", () => caption[p.clubPrint] || "the hotel");
 function say(ids, next = () => {}) {
-  const list = ids.trim().split(/\s+/).filter(Boolean);
+  const list = Array.isArray(ids) ? ids.slice() : ids.trim().split(/\s+/).filter(Boolean);
   function step() {
     if (!list.length) {
       next();
@@ -363,36 +372,47 @@ function chapter(title, line, sub, back) {
 function still(pic, line, back) {
   show({ kind: "still", pic, line, back });
 }
+// Script numbers refer to the submitted four-day manuscript. Keep the original
+// lines for small discoveries and the existing interactive sequences.
+const wc = (ids, next) =>
+  say(
+    (Array.isArray(ids) ? ids : String(ids).split(/\s+/)).map((id) => "wc." + id),
+    next
+  );
+const answer = (n) => "wc.answer." + String(n).padStart(2, "0");
+function decide(title, options, cancel = null) {
+  optionMenu(
+    title,
+    options.map(([n, fn]) => [
+      script(answer(n)),
+      () => {
+        p.choices.push(answer(n));
+        fn();
+      }
+    ]),
+    cancel
+  );
+}
 function arrival(id) {
-  if (m.id === "union_rooms") {
-    sceneMusic("club");
-    return say("union.intro union.meet");
-  }
+  if (id === "union_rooms") return sceneMusic("club");
   if (m.spot === "ashcombe") return ashArrival(id);
-  switch (id) {
-    case "hotel.lobby":
-      say(
-        "op.04.w1 op.04.bo op.04.w2 op.04.m2 op.04.w3 op.risk op.04.scout op.04.ready op.05.give think.handoff",
-        () => {
-          fx("camera_open");
-          playMoment("handoff", () => say("op.05.give2", () => done()), 1.6);
-        }
-      );
-      break;
-    case "hotel.ballroom":
-      say("think.perch pro.03.rain pro.03.raise");
-      break;
-    case "hotel.subbasement":
-      say("pro.07.cold", () => message("L • Torch   Follow the pipes"));
-      break;
-    case "tannery_lane":
-      say("lane.arrive");
-      break;
-    case "tannery.yard":
-      say("yard.alone");
-      break;
-    case "tannery.catwalks":
-      say("vat.map");
-      break;
-  }
+  if (p.openingScene) return openingScene(id);
+  if (id === "hotel.subbasement") return message("L • Torch   Follow the pipes");
+  if (id === "tannery.catwalks") return message("Look for the office at the far end");
+}
+function openingScene(id) {
+  const finish = (tip) => {
+    delete p.openingScene;
+    done(null, tip);
+  };
+  if (id === "mags_flat") return wc("53 54", () => finish("Side Door • On the bed"));
+  if (id === "hotel.lobby")
+    return wc("104 105 106", () =>
+      say("wc.introduction", () =>
+        wc("108 110 112 113 114 115 116", () =>
+          finish("C • Sneak    L • Torch    X • Follow the trail")
+        )
+      )
+    );
+  if (id === "hotel.ballroom") return wc("124 125", () => finish("P • Frame the ballroom"));
 }

@@ -101,6 +101,11 @@ function paintMap() {
     g = ctx;
     return;
   }
+  if (m.id === "mags_flat") {
+    paintFlat();
+    g = ctx;
+    return;
+  }
   if (m.id === "union_rooms") {
     paintUnion();
     g = ctx;
@@ -112,7 +117,11 @@ function paintMap() {
     return;
   }
   if (isHome()) {
-    sprite(p.day !== 2 ? "nest_morning" : p.day === 2 ? "nest_dusk" : "nest_night", 0, 0);
+    sprite(
+      !p.day ? "nest_night" : p.day === 2 && flag("returned") ? "nest_dusk" : "nest_morning",
+      0,
+      0
+    );
     g = ctx;
     return;
   }
@@ -371,7 +380,8 @@ function paintMap() {
     }
     if (o.kind === "bed" && m.id === "hotel.upper") prop("bed_made", X, Y, true);
     else if (o.kind === "piano") prop("prop_hotel_grand_piano", X + 18, Y - 40, true);
-    else if (o.kind === "desk" && m.id === "tannery.catwalks") prop("prop_" + key, X - 4, Y - 12);
+    else if (o.kind === "desk" && m.id === "tannery.catwalks")
+      prop("prop_" + key, X - 4, Y - 12);
     else if (key && !(m.id === "hotel.upper" && o.kind === "machine"))
       prop("prop_" + key, X, Y, true);
   }
@@ -434,7 +444,9 @@ function actor(sheet, x, y, d = { x: 1, y: 0 }, n = 0, frame = null, lift = 0) {
 function boSprite(x, y) {
   if (performBo(x, y)) return;
   let sheet = p.moving
-    ? { walk: "walk", sneak: "sneak", scurry: "scurry", squeeze: "squeeze", climb: "climb" }[p.mode]
+    ? { walk: "walk", sneak: "sneak", scurry: "scurry", squeeze: "squeeze", climb: "climb" }[
+        p.mode
+      ]
     : p.sneak
       ? "sneak"
       : "idle";
@@ -716,20 +728,40 @@ function drawWorld(hud = true) {
       }
     });
   }
+  if (m.id === "mags_flat") {
+    add({ x: moment() === "handoff" ? p.x - 2.4 : 12, y: 6.45 }, (x, y) =>
+      moment() === "handoff"
+        ? performMags(x, y)
+        : actor("mags_idle", x, y, point(p.x < 12 ? -1 : 1, 0))
+    );
+  }
   const dancing = moment() === "waltz" && companion;
   if (m.id === "ashcombe.tower")
     add({ x: 11, y: 8 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
   if (m.id === "ashcombe.grounds" && seen("ashcombe_13"))
     add({ x: 29, y: 28 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
   if (m.id === "union_rooms" && p.day === 3) {
-    add({ x: 15.5, y: 7.2 }, (x, y) => actor("mags_idle", x, y, point(-1, 0)));
-    if (!flag("pressSlot"))
-      add({ x: 12.8, y: 7.1 }, (x, y) => actor("tomas_mop", x, y, point(1, 0)));
+    if (booked()) {
+      add({ x: 14.7, y: 8.6 }, (x, y) => actor("pip_idle", x, y));
+      add({ x: 17, y: 7.4 }, (x, y) => actor("dee_idle", x, y));
+      add({ x: 11, y: 8.5 }, (x, y) => actor("picker_raccoon_idle", x, y));
+    }
+    if (booked()) add({ x: 12.8, y: 7.1 }, (x, y) => actor("tomas_mop", x, y, point(1, 0)));
   }
   if (dancing) waltz(add);
   else if (!p.hidden && hud && !aim) add(flag("ladder") ? { x: 3, y: 11 } : p, boSprite);
-  if (m.id === "hotel.lobby" && (menu?.who === "nightwatch" || menu?.id === "op.risk")) {
-    const leaving = menu.id === "op.risk";
+  if (
+    m.id === "hotel.lobby" &&
+    (["wc.104", "wc.105", "wc.106", "wc.108", "wc.110"].includes(menu?.id) ||
+      menu?.id === "wc.introduction")
+  ) {
+    const leaving = menu.id === "wc.110";
+    if (menu.id === "wc.108") {
+      const fx = p.x * 16 + 8,
+        fy = p.y * 16 - 21;
+      patch([251, 361, fx + 16, fy - 17, fx + 18, fy + 13], "#ffefb16b");
+      glow(fx, fy, 28, "#ffe7ac", 0.8);
+    }
     const dx = leaving ? (prefs.flashSafe ? 14 : elapsedScene() * 5) : 0;
     add({ x: 14.9 - dx, y: 23.25 }, (x, y) =>
       actor(
@@ -742,18 +774,8 @@ function drawWorld(hud = true) {
     );
   }
   if (street()) {
-    if (!p.day && p.stage === "pip")
+    if (!p.day && !flag("paid.pip"))
       add({ x: 22.5, y: 14.5 }, (x, y) => actor("pip_idle", x, y, point(-1, 0)));
-    if (p.day === 1 && !flag("saturday") && !flag("rowTalk")) {
-      add({ x: 8, y: 14.2 }, (x, y) => actor("mags_idle", x, y));
-      add({ x: 11.7, y: 15.2 }, (x, y) => actor("hoteldog_sleep", x, y));
-    }
-    if (
-      p.day === 1 &&
-      (menu?.id?.startsWith("ink.") || ["mags.row", "mags.ask"].includes(menu?.id))
-    ) {
-      add({ x: p.x - 2.2, y: p.y }, (x, y) => actor("mags_idle", x, y, point(1, 0)));
-    }
     if (p.day === 3 && (flag("queue") || flag("receipt")))
       add({ x: 29.45, y: 15.1 }, (x, y) => actor("mags_idle", x, y));
     if (p.day === 3 && booked() && !flag("receipt")) {
@@ -762,8 +784,13 @@ function drawWorld(hud = true) {
       add({ x: 14.9, y: 14.8 }, (x, y) => actor("dee_idle", x, y));
       if (seen("hooks")) add({ x: 3.9, y: 14.9 }, (x, y) => actor("tomas_mop", x, y));
     }
-    add({ x: 10, y: 14.7 }, (x, y) => actor("ma_idle", x, y));
-    add({ x: moment() === "click" ? 39.8 : 38, y: 14.7 }, (x, y) =>
+    // Leave the customer the counter. Shopkeepers stay put as Bo walks past.
+    const space = (x) =>
+      menu && Math.abs(p.x - x) < 1.6 && p.y < 16.8
+        ? (p.x <= x ? 1 : -1) * (1.7 - Math.abs(p.x - x))
+        : 0;
+    add({ x: 10 + space(10), y: 14.7 }, (x, y) => actor("ma_idle", x, y));
+    add({ x: moment() === "click" ? 39.8 : 38 + space(38), y: 14.7 }, (x, y) =>
       actor("picker_raccoon_idle", x, y)
     );
     add({ x: 18, y: 14.7 }, (x, y) => actor("critter_pigeon_idle", x, y));
@@ -782,7 +809,7 @@ function drawWorld(hud = true) {
     if (menu && !leaving && dist(p, companion) < 1.45)
       mag = { x: p.x + (p.x > 32 ? -2 : 2), y: p.y };
     if (menu?.id?.startsWith("rd.pip")) mag = { x: p.x - 2, y: p.y };
-    if (moment() === "click") mag = { x: p.x - 3.15, y: p.y };
+    if (moment() === "click") mag = { x: p.x + (p.x < 5 ? 3.15 : -3.15), y: p.y };
     add(mag, performMags);
   }
   for (let a of guards) add(a, (x, y) => guardSprite(a, x, y));
@@ -799,6 +826,23 @@ function drawWorld(hud = true) {
     }
   for (let a of list.sort((a, b) => a.y - b.y))
     if (Math.abs(a.x - x0 - 160) < 235 && a.y >= y0 && a.y < y0 + 335) a.draw();
+  if (m.id === "union_rooms" && menu?.id === "wc.368") {
+    const lift = prefs.flashSafe ? 1 : clamp(elapsedScene() * 3, 0, 1);
+    for (const [x, y] of [
+      [184, 150],
+      [213, 129],
+      [244, 151],
+      [280, 131],
+      [366, 121],
+      [p.x * 16 + 8, p.y * 16 + 14]
+    ]) {
+      const top = y - 34 - r(22 * lift);
+      block(x + 10, top + 6, 4, y - top - 22, "#9b5a42");
+      block(x + 5, top, 16, 16, cream);
+      block(x + 5, top, 16, 3, "#902746");
+      for (let i = 0; i < 3; i++) block(x + 7, top + 5 + i * 3, 11 - i, 1, ink);
+    }
+  }
   if (m.id === "tannery_lane") {
     for (const [x, y, c] of [
       [274, 162, gold],
@@ -880,7 +924,7 @@ function drawRow() {
       block(150, 200, 45, 27, gold);
       block(151, 201, 43, 25, ink);
       sprite("marchSky", 153, 203, 39, 21);
-    } else printedCover(p.issues[2], 173, 191, 24);
+    } else printedCover(lastIssue(), 173, 191, 24);
   }
   if (flag("repair")) {
     block(37, 201, 22, 40, "#46233e");
@@ -1123,8 +1167,14 @@ function dressRoom() {
       ["grate", 258, 143]
     );
     for (let i = 0; i < 6; i++)
-      for (let j = 0; j < 5; j++) block(x - 113 + j * 54 + i * 3, 92 + i * 2, 4, 1, "#efaa4755");
-    puddles([x, 89, 40, mint], [141, 129, 38, blue], [318, 217, 62, mint], [464, 244, 33, blue]);
+      for (let j = 0; j < 5; j++)
+        block(x - 113 + j * 54 + i * 3, 92 + i * 2, 4, 1, "#efaa4755");
+    puddles(
+      [x, 89, 40, mint],
+      [141, 129, 38, blue],
+      [318, 217, 62, mint],
+      [464, 244, 33, blue]
+    );
     glow(x, 50, 105, "#71c9cf", 0.4);
     glow(x + 82, 88, 84, paper, 0.28);
     if (m.spot === "tannery") {

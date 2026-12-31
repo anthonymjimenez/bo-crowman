@@ -15,7 +15,7 @@ const path = require('node:path'),
     p.on('request', (r) => {
       if (/^https?:/.test(r.url())) errors.push(r.url());
     });
-    const file = path.resolve(__dirname, '../Play Bo Crowman.html');
+    const file = path.resolve(__dirname, '../Play Bo Crowman v0.7.0.html');
     const key = (k) => p.keyboard.press(k),
       ready = () => p.waitForSelector('#load', { state: 'detached', timeout: 15000 });
     const test = (fn) => p.evaluate(fn);
@@ -180,7 +180,7 @@ const path = require('node:path'),
       await key('ArrowDown');
     }
     const fullSave = await test(() => JSON.stringify(get(1)));
-    await p.goto(pathToFileURL(path.resolve(__dirname, '../Try showing a photo.html')).href);
+    await p.goto(pathToFileURL(path.resolve(__dirname, '../Try showing a photo v0.7.0.html')).href);
     await ready();
     await check(() => topMenu()?.type === 'neighbors');
     await key('Enter');

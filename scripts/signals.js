@@ -14,7 +14,9 @@ async function trainSound(distance) {
     "six_ten",
     prefs.effects * (local ? 0.0055 : 0.0018),
     false,
-    local ? { length: 4.8, in: 0.32, out: 1.15 } : { from: 0.5, length: 3.5, in: 0.8, out: 1.25 }
+    local
+      ? { length: 4.8, in: 0.32, out: 1.15 }
+      : { from: 0.5, length: 3.5, in: 0.8, out: 1.25 }
   );
   if (sound.trainToken !== token) train?.src.stop();
   else sound.train = train;
@@ -22,7 +24,11 @@ async function trainSound(distance) {
 function sixTen(next) {
   p.train = 44;
   trainSound("window");
-  playClip("cups_rattle", prefs.effects * 0.0012, false, { delay: 0.22, length: 2.42, out: 0.42 });
+  playClip("cups_rattle", prefs.effects * 0.0012, false, {
+    delay: 0.22,
+    length: 2.42,
+    out: 0.42
+  });
   const finish = (i) => {
     p.trainChoice = i;
     p.choices.push(i ? "train.hand" : "train.cup");
@@ -43,7 +49,7 @@ function sixTen(next) {
     options: [
       ["train.cup", 0],
       ["train.hand", 1]
-    ].map(([id, i]) => [script(id), () => finish(i)])
+    ].map(([, i]) => [script(answer(i ? 1 : 2)), () => finish(i)])
   });
 }
 function drawPassing(w) {
@@ -57,7 +63,15 @@ function drawPassing(w) {
   clipped(0, 0, 320, 128, () => {
     sprite("street_thursday_empty", -145, -15);
     if (prefs.flashSafe || age < 4.8)
-      part("train_7_el_with_train", prefs.flashSafe ? -120 : 245 - age * 200, -8, 0, 0, 704, 88);
+      part(
+        "train_7_el_with_train",
+        prefs.flashSafe ? -120 : 245 - age * 200,
+        -8,
+        0,
+        0,
+        704,
+        88
+      );
     drizzle(78);
     shade("#2119385c");
     for (const x of [8, 96, 231, 304]) {
@@ -108,7 +122,20 @@ function drawPassing(w) {
       oval(x + 16, y - 11, 7, 7, paper);
       oval(x + 16, y - 11, 5, 4, "#78402e");
       patch(
-        [x - 16, y - 17, x + 16, y - 17, x + 12, y - 1, x + 7, y + 1, x - 8, y + 1, x - 13, y - 1],
+        [
+          x - 16,
+          y - 17,
+          x + 16,
+          y - 17,
+          x + 12,
+          y - 1,
+          x + 7,
+          y + 1,
+          x - 8,
+          y + 1,
+          x - 13,
+          y - 1
+        ],
         paper
       );
       block(x - 13, y - 10, 25, 2, "#b7553e");
@@ -148,11 +175,12 @@ function drawPassing(w) {
   }
 }
 const bellCardVisible = (w) =>
-  w.kind === "thought" && ["call.first", "call.gap", "call.enough", "bell.card"].includes(w.id);
+  w.kind === "thought" &&
+  ["call.first", "call.gap", "call.enough", "bell.card", "wc.bell"].includes(w.id);
 function turnCard(w) {
   if (!bellCardVisible(w)) return;
   w.flipped = !w.flipped;
-  if (w.id === "bell.card") p.flags.cardTurned = true;
+  if (w.id === "bell.card" || w.id === "wc.bell") p.flags.cardTurned = true;
   fx("paper");
 }
 // Split Bo's two beak taps at the gap between transients. There is no time limit.
@@ -208,7 +236,11 @@ function drawSignal(w) {
     if (i >= w.taps) oval(x, 149, 3, 3, ink);
     if (w.place !== "roof" && (e > offset + i * 0.2 || w.taps)) block(x - 3, 141, 7, 2, gold);
   }
-  center(script(w.taps ? "clk.again" : w.place === "roof" ? "clk.call" : "clk.prompt"), 161, mint);
+  center(
+    script(w.taps ? "clk.again" : w.place === "roof" ? "clk.call" : "clk.prompt"),
+    161,
+    mint
+  );
   g.restore();
   hit(0, 0, W, H, () => answerSignal(w));
 }

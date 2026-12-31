@@ -75,8 +75,8 @@ function press(k) {
       menu.full = !menu.full;
       return;
     }
-    if (k === "p" && menu.kind === "album" && !menu.pick && menu.roll[menu.index]?.private)
-      return downloadPortrait();
+    if (k === "g" && menu.kind === "album") return offerPrint(menu);
+    if (k === "p" && menu.kind === "album" && !menu.pick) return downloadPortrait();
     if (k === "t" && menu.kind === "album" && menu.roll[menu.index].then) {
       menu.then = !menu.then;
       return;
@@ -113,6 +113,7 @@ function press(k) {
     else if (k === "tab") cycleSubject();
     return;
   }
+  if (k === "i") return album();
   if (k === "x") return follow();
   if (k === "escape") return pause();
   if (k === "tab" || k === "j") return journal();
@@ -163,7 +164,9 @@ function bind() {
   addEventListener("keydown", (e) => {
     if (e.metaKey || (e.ctrlKey && e.key !== "Control")) return;
     const k = e.key.toLowerCase();
-    if (["tab", " ", "arrowup", "arrowdown", "arrowleft", "arrowright", "alt", "f3"].includes(k))
+    if (
+      ["tab", " ", "arrowup", "arrowdown", "arrowleft", "arrowright", "alt", "f3"].includes(k)
+    )
       e.preventDefault();
     if (e.repeat) return;
     startSound();
@@ -187,7 +190,8 @@ function bind() {
   canvas.addEventListener("pointermove", (e) => {
     const b = cursor(e);
     if (menu?.kind === "lens") locate(mouse.x, mouse.y);
-    if (menu && b?.i != null && menu.index !== b.i && e.pointerType !== "touch") menu.index = b.i;
+    if (menu && b?.i != null && menu.index !== b.i && e.pointerType !== "touch")
+      menu.index = b.i;
     canvas.style.cursor = b ? "pointer" : aim ? "crosshair" : "default";
   });
   canvas.addEventListener(
@@ -276,7 +280,8 @@ async function boot() {
   ctx.imageSmoothingEnabled = false;
   prepareChapterArt();
   document.querySelector("#loading").hidden = true;
-  title();
+  if (fridaySample) fridayPreview();
+  else title();
   bind();
   requestAnimationFrame(frame);
 }

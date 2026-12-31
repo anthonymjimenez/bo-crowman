@@ -5,7 +5,7 @@ const fs = require('node:fs'),
   path = require('node:path'),
   assert = require('node:assert/strict');
 const page = fs
-  .readFileSync(path.join(__dirname, '../Play Bo Crowman.html'), 'utf8')
+  .readFileSync(path.join(__dirname, '../Play Bo Crowman v0.7.0.html'), 'utf8')
   .split('<script>')[1]
   .split('</script>')[0];
 const context = new Proxy(

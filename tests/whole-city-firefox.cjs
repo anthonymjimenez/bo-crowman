@@ -5,7 +5,7 @@ const fs = require('node:fs'),
   path = require('node:path'),
   http = require('node:http');
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'bo-print-'));
-const page = fs.readFileSync(path.join(__dirname, '../Play Bo Crowman.html'), 'utf8').replace(
+const page = fs.readFileSync(path.join(__dirname, '../Play Bo Crowman v0.7.0.html'), 'utf8').replace(
   '</script>',
   () => `
 (async()=>{

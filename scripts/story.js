@@ -1,65 +1,45 @@
 const trainPassing = () => !!p && p.train >= 44;
 const lastIssue = () => p.issues.at(-1);
-const pasted = () => p.walls.some((w) => w.issue === p.issues.length - 1);
-const booked = () => p.issues.length === p.day;
+const hotelDetail = () =>
+  hotelList.some((id) => id !== "hotel_01" && seen(id)) || seen("booth");
+const booked = () => p.issues.length > 0;
 const gateOut = {
   "t.hole": "y.picker",
   "t.wicket": "y.wicket"
 };
 function objective() {
   const at = (x, y, text) => ({ x, y, text }),
-    to = (id, text) => ({ ...marker(id), text }),
-    spot = (id, text) => ({ ...place(id), text });
+    to = (id, text) => ({ ...marker(id), text });
   if (m.id === "union_rooms") return unionGoal();
   if (m.spot === "ashcombe") return ashObjective();
-  if (street()) {
-    if (!p.day)
-      return {
-        stall: spot("stall", "Three parcels • Umbrella stall →"),
-        pell: spot("pell", "Two left • Mrs Pell, far west"),
-        pip: spot("pip", "Last parcel • The Lint Trap"),
-        ma: spot("ma", "Tea at Ma's"),
-        west: spot("west", "West • Gilded Perch")
-      }[p.stage];
-    if (p.day === 3 && !booked()) return spot("union", "East • Union Rooms to print Issue Two");
-    if (p.day === 3)
-      return flag("receipt")
-        ? spot("pawn", "East • Pawn & Loan")
-        : !flag("queue")
-          ? spot("ma", "Ma's • Bring her Issue Two")
-          : seen("hooks") && !flag("repair")
-            ? spot("pell", "Take Mrs Pell her picture")
-            : spot("ma", "Pay Ma by six • " + p.marks + "/120");
-    // The issue counter advances only after Bo gets back to the Nest.
-    if (flag("returned") && p.day === 1) return spot("home", "Home • Develop the film");
-    if (p.day === 1 && !flag("tea")) return spot("ma", "Mags said she'd meet me at Ma's");
-    if (!pasted())
-      return {
-        ...[walls[4], ...walls].find((w) => !p.walls.some((a) => a.id === +w.id.slice(4))),
-        text: "Paste a copy on a bare wall"
-      };
-    if (p.day === 2)
-      return !flag("answer")
-        ? { ...walls[p.walls[0].id], text: "Someone wrote back • Issue Zero" }
-        : spot("home", "Head home • Pick a print");
-    if (!flag("union")) return spot("union", "Show the club • Union Rooms, past Pawn & Loan");
-    if (!flag("brief")) return spot("pip", "The Lint Trap • Show Pip the van");
-    if (!flag("request")) return spot("pell", "A request • Mrs Pell, far west");
-    return spot("east", "Saturday • Tannery Lane");
-  }
+  if (street()) return streetGoal();
+  if (m.id === "mags_flat")
+    return flag("camera")
+      ? to("flat.door", "Downstairs • Walk west with Mags")
+      : flag("plan")
+        ? to("flat.shelf", "Top shelf • Mags's camera")
+        : to("flat.bed", "Side Door • On the bed");
   switch (m.id) {
     case "hotel.lobby":
       if (p.x > 32 && p.y > 7) return to("l.pipe", "E • Climb the drainpipe");
       if (p.y > 21) return at(18, 21, "Through the gate or east to the pipe");
       if (p.y >= 10)
-        return at(15, 8, p.y < 14 ? "Space + ↑ at the cracked boards" : "Follow the carpet north");
-      return to("l.doors", seen("hotel_01") ? "Back to the ballroom" : "Grand doors • Ballroom");
+        return at(
+          15,
+          8,
+          p.y < 14 ? "Space + ↑ at the cracked boards" : "Follow the carpet north"
+        );
+      return to(
+        "l.doors",
+        seen("hotel_01") ? "Back to the ballroom" : "Grand doors • Ballroom"
+      );
     case "hotel.ballroom":
       if (!seen("hotel_01")) return at(24, 18, "P • Look through Mags's camera");
       if (!seen("hotel_07")) return at(27, 22, "P • Mags by the window");
+      if (!hotelDetail()) return at(21, 21, "P • The puddle, or another hotel detail");
       return p.x > 6.6
         ? at(6, 9, p.film ? "Explore or head NW to the stairs" : "Head northwest to the stairs")
-        : to("b.stairs", "C • Keep left past Chief");
+        : to("b.stairs", "C • Keep left past the porter");
     case "hotel.subbasement":
       return flag("demo")
         ? to("s.shaft", "Shift • Run southeast for the lift")
@@ -67,7 +47,7 @@ function objective() {
             25,
             3,
             flag("mark")
-              ? "P • Get the time and Chief's name"
+              ? "P • Photograph the last shift"
               : "Follow the pipes to the shift board"
           );
     case "hotel.upper":
@@ -76,27 +56,12 @@ function objective() {
         ? to("u.glide", "West edge • Space to glide")
         : at(12, 26, "P • The van below the roof");
     case "nest_loft":
-      if (p.day === 3 && flag("develop3"))
-        return to(
-          "n.door",
-          booked() ? "Issue Two • Down to Ma's" : "Downstairs • Print at the Union Rooms"
-        );
-      if (!booked())
-        return flag("develop" + p.day)
-          ? at(9, 8, "Zine desk • Make Issue " + (p.day - 1))
-          : at(3, 8, "Darkroom • Develop the film");
-      if (p.day === 2 && flag("answer"))
-        return !p.hung
-          ? at(21, 8, "One for the wall")
-          : !flag("call")
-            ? at(27, 9, "The phone is ringing")
-            : at(23, 9, "Pack for Hill Road • By the bed");
-      return to("n.door", p.day === 1 && !flag("tea") ? "Downstairs • Meet Mags" : "Rookery Row");
+      return homeGoal();
     case "nest_perch":
       return to("p.loft", "Back downstairs");
     case "lint_trap":
-      return !flag("brief") && flag("union")
-        ? to("npc.pip", "Show Pip the photograph")
+      return p.stage === "wash"
+        ? to("npc.pip", "Pip • By the washers")
         : to("lt.door", "Out to the street");
     case "tannery_lane":
       if (flag("returned"))
@@ -109,17 +74,21 @@ function objective() {
       if (dated())
         return to(
           p.route === "t.hole" ? "y.wicket" : "y.picker",
-          "Use the other exit • Warn Tomas"
+          "Use the other exit • Back to Tomas"
         );
-      if (p.route === "t.hole" && !flag("metDee")) return to("npc.dee", "Dee • By the loading bay");
+      if (p.route === "t.hole" && !flag("metDee"))
+        return to("npc.dee", "Dee • By the loading bay");
       return flag("staff") && p.x < 28
         ? to("y.staff", "Staff door • Watch for the dog")
         : to("y.load", "Inside through the loading bay");
     case "tannery.vathall":
       if (dated())
-        return to(flag("staff") && p.route === "t.hole" ? "v.staff" : "v.load", "Go back outside");
+        return to(
+          flag("staff") && p.route === "t.hole" ? "v.staff" : "v.load",
+          "Go back outside"
+        );
       if (flag("request") && !seen("hooks") && !flag("skipHooks"))
-        return at(7, 24, "P • Mrs Pell's hooks or go upstairs");
+        return at(7, 24, "P • Nursery hooks or go upstairs");
       return to("v.stairs_up", "Upstairs • Catwalks and office");
     case "tannery.catwalks":
       if (!flag("family")) return at(32, 24, "Southeast • Photo under the mug");
@@ -156,19 +125,17 @@ function label(o) {
 }
 function interactive() {
   if (street()) {
-    if (!p.day) return [place(p.stage), place("pawn")];
-    let all = ["ma", "home", "pip", "phone", "stall"].map(place);
-    if (p.day === 3) return ["union", "ma", "pell", "pawn", "pip", "stall", "home"].map(place);
-    if (flag("union") || (flag("tea") && pasted())) all.push(place("union"));
-    if (p.day === 1 && flag("brief")) all.push(place("pell"));
-    if (p.day === 1 && flag("brief") && !flag("returned")) all.push(place("east"));
-    if ((booked() && (flag("tea") || p.day === 2)) || p.day === 3)
-      for (const w of walls) {
-        const n = +w.id.slice(4);
-        if (p.walls.some((a) => a.id === n)) all.push({ ...w, label: "Read the wall" });
-        else if (p.day !== 3) all.push(w);
-      }
-    return all;
+    const ids = !p.day
+      ? [...(routeStops.includes(p.stage) ? parcels() : [p.stage]), "pawn"]
+      : ["ma", "home", "pip", "phone", "stall", "pawn"];
+    if (p.day && !["tea", "wash"].includes(p.stage)) ids.push("pell");
+    if (flag("metKit") || p.stage === "club" || p.day === 3) ids.push("union");
+    if (["tannery", "hill"].includes(p.stage)) ids.push("east");
+    return [...new Set(ids)].map((id) =>
+      id === "east" && p.stage === "hill"
+        ? { ...place("east"), label: "Bus to Hill Road" }
+        : place(id)
+    );
   }
   if (isHome()) return [...homeSpots, ...m.connections];
   const arr = [
@@ -209,7 +176,10 @@ function nearby() {
     .filter((o) => dist(o, p) <= cfg.reach)
     .sort(
       (a, b) =>
-        dist(a, p) - dist(b, p) - (a.id === focus?.id ? 0.38 : 0) + (b.id === focus?.id ? 0.38 : 0)
+        dist(a, p) -
+        dist(b, p) -
+        (a.id === focus?.id ? 0.38 : 0) +
+        (b.id === focus?.id ? 0.38 : 0)
     );
   return a;
 }
@@ -234,6 +204,7 @@ function interact(obj) {
     return message("Move closer • X walks the trail", 1.6);
   }
   if (o.kind === "exit") return travel(o);
+  if (m.id === "mags_flat") return flatAction(o.id);
   if (m.id === "union_rooms") return unionAction(o.id);
   if (o.id === "chief") return meetChief();
   if (o.id === "ash.item.roll") return recoverRoll();
@@ -277,8 +248,7 @@ function interact(obj) {
       (id) => p.items[id] === "take" && !p.sold.includes(id) && Number(items[id].sell_value) > 0
     );
     return optionMenu("Dee • The Pickers", [
-      ...(flag("helped") ? [] : [[script("dee.help"), helpDee]]),
-      ...(!flag("helped") && !flag("deal") ? [[script("dee.bargain"), bargain]] : []),
+      ["Show a picture", () => wc("spare", () => showTo("Dee"))],
       ["Ask for a portrait", () => ask("dee")],
       ...goods.map((id) => [
         "Sell " + items[id].name + " • " + items[id].sell_value,
@@ -293,10 +263,6 @@ function interact(obj) {
     ]);
   }
   if (o.id === "bell") {
-    if (!flag("bellHint") && companion) {
-      p.flags.bellHint = true;
-      return say("roll.desk", () => interact(o));
-    }
     fx("hotel_bell");
     p.flags.bell = true;
     if (!flag("key")) {
@@ -311,7 +277,7 @@ function interact(obj) {
   if (o.id === "piano") {
     if (!flag("piano") && companion) {
       p.flags.piano = true;
-      return say("roll.piano", () => interact(o));
+      return wc(141, () => interact(o));
     }
     fx("hotel_piano");
     fx("pigeons_flap");
@@ -331,23 +297,28 @@ function interact(obj) {
 function travel(o) {
   const [name, to, x, y] = links[o.id],
     id = o.id;
-  if (id === "ur.exit" && needsOrder()) return message(unionGoal().text);
+  if (id === "flat.door" && !flag("camera")) return message(objective().text);
+  if (id === "ur.exit" && p.stage === "sales") return message(unionGoal().text);
   if (id === "g.chute" || id === "g.fanlight" || id === "g.coal") p.ingress = id;
+  if (id === "t.hole" && !flag("metTomas"))
+    return message("Speak to Tomas about the building first");
   if (id === "t.stair" && !seen("ashcombe_13")) return say("ash.early");
   if (id === "v.stairs_up" || id === "v.vat_hop") p.flags.skipHooks = true;
   if (id === "b.stairs") {
     if (!seen("hotel_07")) return say("roll.mags");
+    if (!hotelDetail()) return message("One more detail • Try the puddle under the balcony");
     if (!flag("commit"))
       return optionMenu("Leave the hotel rooms?", [
         [
           "Downstairs • Keep this roll",
           () => {
             p.flags.commit = true;
+            p.hotelSpent = !p.film;
             p.film = 0;
             travel(o);
           }
         ],
-        ["Stay a little longer", () => {}]
+        [script(answer(29)), () => {}]
       ]);
   }
   if (id === "s.shaft" && !flag("demo")) return message("Follow the pipes first");
@@ -355,107 +326,30 @@ function travel(o) {
   if ((id === "u.shaft" || id === "u.window") && flag("demo"))
     return message("The lift is full of dust");
   if (id === "u.glide") return flag("demo") ? glideOut() : message("Mags is waiting inside");
-  if (id === "n.door" && !booked() && !(p.day === 3 && flag("develop3"))) return say("c1.02.leave");
+  if (
+    (id === "n.door" && ["home", "prints", "works", "call", "layout"].includes(p.stage)) ||
+    (id === "n.door" && p.day === 3 && !flag("develop3"))
+  )
+    return message(objective().text);
   if (["t.wicket", "y.staff", "y.wicket", "v.staff"].includes(id) && !flag("staff") && !dated())
     return message("Locked • Talk to Tomas");
   if (gateOut[id]) {
-    if (dated()) return message("Time to get the warning out");
+    if (dated()) return message("West • Back to the Nest");
     p.route = id;
   }
-  if (dated() && id === gateOut[p.route]) return say("out.way");
-  if (to === "tannery_lane" && dated() && !flag("returned")) return meetAtGate();
+  if (dated() && id === gateOut[p.route])
+    return message("Try the other gate • " + objective().text);
+  if (to === "tannery_lane" && dated() && !flag("returned")) {
+    p.stage = "works";
+    enter(to, x, y);
+    return meetAtGate();
+  }
   if (id === "l.pipe" || id === "s.shaft") fx("liftcable_climb");
   enter(to, x, y);
-  if (id === "lt.door" && flag("brief") && !flag("rowTalk")) {
-    p.flags.rowTalk = true;
-    return say(
-      "ink.ask ink.six ink.start ink.bo ink.want ink.pride mags.ask mags.row mags.gone",
-      () => done()
-    );
-  }
   if (id === "t.stair" && !flag("stairClicks")) {
     p.flags.stairClicks = true;
     return signal("ward", () => say("ash.return", () => done()));
   }
-}
-function streetAction(o) {
-  const pay = (n, stage) => {
-    p.marks += n;
-    fx("coins");
-    done(stage, "+" + n + " Marks");
-  };
-  switch (o.id) {
-    case "union":
-      return enter("union_rooms", 4.5, 7);
-    case "pawn":
-      return pawnWindow();
-    case "stall":
-      if (p.day) return ask("stall");
-      return reply("op.01", "op.01.stall", () => {
-        p.pendingPose = true;
-        pay(3, "pell");
-        companion = { x: 36, y: 15, face: point(1, 0) };
-        say(
-          "rd.m1 rd.m2 rd.m3 rd.m4 rd.m5 cuff.ink cuff.ask cuff.read cuff.keep rd.p1 rd.p2",
-          takeThursday
-        );
-      });
-    case "pell":
-      if (p.day === 3) return fixHinge();
-      if (p.day) return requestHooks();
-      return flag("pellHint")
-        ? deliverPell()
-        : say("rd.pell1", () => {
-            p.flags.pellHint = true;
-            message("Space • Climb to Mrs Pell");
-          });
-    case "pip":
-      if (p.day === 3)
-        return booked() ? say("ash.sale") : message("Union Rooms • East of Pawn & Loan");
-      if (p.day) return enter("lint_trap", 5, 10);
-      return say("rd.pip1 rd.pip2", () => pay(3, "ma"));
-    case "ma":
-      if (p.day === 3 && !booked()) return message("Kit is waiting at the Union Rooms • East");
-      if (p.day) return teaShop();
-      return rentNotice();
-    case "west":
-      p.flags.camera = true;
-      p.stage = "hotel";
-      p.film = 5;
-      return enter("hotel.lobby", 18, 24);
-    case "home":
-      if (flag("returned") && p.day === 1) {
-        p.day = 2;
-        p.stage = "saturday";
-      }
-      enter("nest_loft", 28, 7);
-      if (p.day === 2 && !booked())
-        chapter("Saturday", script("sat.1"), "Time for Issue One.", () => {});
-      return;
-    case "phone":
-      fx("VOX_phone_clicks");
-      return say("tel.mags1 tel.mags2");
-    case "east":
-      if (!flag("union")) return message("Take your first issue to the Union Rooms");
-      if (!flag("request")) return requestHooks();
-      if (flag("saturday")) return enter("tannery_lane", 1, 10);
-      p.flags.saturday = true;
-      return chapter("Saturday", "Halvorsen & Daughters", script("sat.van"), () =>
-        enter("tannery_lane", 1, 10)
-      );
-    default:
-      return paste(+o.id.slice(4));
-  }
-}
-function deliverPell() {
-  fx("bo_climb_pipe");
-  p.flags.ladder = true;
-  say("rd.pell2 rd.pell3", () => {
-    p.flags.ladder = false;
-    p.marks += 2;
-    fx("coins");
-    shareBiscuit();
-  });
 }
 function bedroom(id) {
   if (id === "312" && !flag("key")) return say("room.lock");
@@ -477,7 +371,7 @@ function bedroom(id) {
   if (flag(id)) return open();
   p.flags[id] = true;
   fx(id === "312" ? "key_312" : "bo_step_wood");
-  say(id === "312" ? "rm.key" : id === "porter" ? "rm.hole" : "rm.ledge", open);
+  open();
 }
 function storyCheck() {
   const once = (id, fn) => {
@@ -486,7 +380,11 @@ function storyCheck() {
       fn();
     }
   };
-  if (street() && !p.day && Math.abs(p.x - 31) < 1 && !flag("windowSeen")) return pawnWindow();
+  if (onTheWay()) return;
+  if (street() && !p.day && Math.abs(p.x - 31) < 0.7 && !flag("windowSeen")) {
+    p.flags.windowSeen = true;
+    return still("pawnClosed", "Pawn & Loan • 40 Marks", () => done());
+  }
   if (m.id === "tannery.yard" && !flag("metDee") && dist(p, marker("npc.dee")) < 3.2)
     return meetDee();
   if (m.id === "tannery.catwalks" && !flag("chalk") && dist(p, point(33, 24)) < 5)
@@ -499,7 +397,7 @@ function storyCheck() {
     dist(p, point(25, 21)) < 3
   ) {
     return once("dance", () =>
-      say("dance.1 dance.2 dance.3", () => {
+      wc("144 145 146", () => {
         fx("VOX_mags_clicks_near");
         playMoment("waltz", () => message("P • Mags by the window"), 3.25);
       })
@@ -508,32 +406,22 @@ function storyCheck() {
   if (m.id === "hotel.lobby") {
     if (p.y < 18 && p.x < 32 && !flag("clicks"))
       return once("clicks", () =>
-        say("clk.1", () => {
-          signal("lobby", () => say("clk.3 clk.4"));
+        wc("119 120", () => {
+          signal("lobby", () => wc(122));
         })
       );
   }
   if (m.id === "hotel.ballroom" && p.x < 9 && p.y < 16)
-    once("dog", () =>
-      say("pro.04.dog pro.04.how", () => message("C • Sneak   Keep left of the desk"))
-    );
+    once("dog", () => message("C • Sneak   Keep left of the desk"));
   if (m.id === "hotel.subbasement" && dist(p, marker(rota)) < 5 && !flag("mark"))
     return shiftBoard();
-  if (m.id === "hotel.upper" && flag("demo")) {
-    if (p.x < 36) once("memory", () => message(script(seen("hotel_11") ? "run.kept" : "run.lost")));
-    if (p.x < 26)
-      once("roof", () => {
-        signal("roof", () => say("seed.roof pro.09.van"));
-      });
-  }
+  if (m.id === "hotel.upper" && flag("demo") && p.x < 26)
+    once("roof", () => signal("roof", () => message("P • Photograph the van below the roof")));
 }
 function shiftBoard() {
-  reply("pro.07", "pro.07.see", () =>
-    say("rota.time rota.name pro.07.mark pro.07.shoot", () => {
-      p.flags.mark = true;
-      done();
-    })
-  );
+  p.flags.mark = true;
+  done();
+  say("pro.07.mark", () => message("P • The last name on the board"));
 }
 function demolition() {
   p.flags.demo = true;
@@ -541,18 +429,14 @@ function demolition() {
   shake = 0.35;
   fx("plaster_fall");
   done();
-  say("pro.08.engines", () =>
-    reply("pro.08", "pro.08.ask", () =>
-      say("pro.08.go pro.08.click pro.08.ma", () =>
-        playMoment(
-          "goodbye",
-          () => {
-            companion = null;
-            message("Run southeast • Lift cables");
-          },
-          2.35
-        )
-      )
+  say("pro.08.engines wc.escape", () =>
+    playMoment(
+      "goodbye",
+      () => {
+        companion = null;
+        message("Run southeast • Lift cables");
+      },
+      2.35
     )
   );
 }
@@ -563,13 +447,6 @@ function glideOut() {
   keys.clear();
 }
 function morning() {
-  go = null;
   event("demolition");
-  p.day = 1;
-  p.stage = "friday";
-  p.film = 12;
-  enter("nest_loft", 21, 8);
-  chapter("", script("night.roof"), script("night.wait"), () =>
-    chapter("Friday", script("fri.late"), script("fri.meet"), () => {})
-  );
+  atDawn();
 }

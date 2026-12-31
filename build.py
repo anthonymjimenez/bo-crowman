@@ -1,137 +1,46 @@
-"""Build Crowman Tries to Cut It. Python 3, no dependencies or network."""
-
-import base64
-import csv
+"""Build the four-day chapter in the original Marrowgate game."""
 import json
 import sys
-from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZipFile, ZIP_DEFLATED
+import classic_build as base
 
-ROOT = Path(__file__).resolve().parent
-VERSION = "0.7.0"
-MODULES = (
-    "core",
-    "marrowgate",
-    "photos",
-    "chapter",
-    "walk",
-    "scenes",
-    "menus",
-    "controls",
-)
+VERSION = "0.8.0"
+MODULES = """content core music world stealth photo story round readers nest encounter paint scenery thursday
+ashcombe artwork union signals march letterpress interface inserts main""".split()
+root = base.root
 
 
-def uri(path, mime):
-    return (
-        "data:"
-        + mime
-        + ";base64,"
-        + base64.b64encode(path.read_bytes()).decode("ascii")
-    )
-
-
-def pack():
-    art = ROOT / "art" / "whole-city"
-    press = ROOT / "press"
-    catalogue = json.loads((art / "art.json").read_text(encoding="utf8"))
-    pics = {k: uri(art / (k + ".webp"), "image/webp") for k in catalogue}
-    # Keep the hand-drawn pixel layers separate from the design boards in the art book.
-    for pattern in (
-        "key-art/social_320x180.png",
-        "prints/*.png",
-        "characters/*.png",
-        "portraits/*.png",
-        "environments/*/prop_*.png",
-        "environments/lint_trap/tiles_lint_trap.png",
-        "new-art/city/layers/*.png",
-        "new-art/city/street_thursday_empty.png",
-        "new-art/pictures/*.png",
-        "new-art/street-kit/*.png",
-        "new-art/characters/*.png",
-        "new-art/nest/*.png",
-        "new-art/bedrooms/*.png",
-        "new-art/ashcombe/ashcombe_??.png",
-        "new-art/ui-kit/*.png",
-        "new-art/ui-kit/letters/*.png",
-    ):
-        for path in sorted((ROOT / "art").glob(pattern)):
-            k = "city/" + path.stem
-            if k in pics:
-                raise ValueError(f"Duplicate city asset {k}")
-            pics[k] = uri(path, "image/png")
-    script = {}
-    with (ROOT / "data/whole-city.csv").open(newline="", encoding="utf-8-sig") as doc:
-        for row in csv.DictReader(doc):
-            key = row["ID"].strip()
-            if not key or key in script or not row["Line"].strip():
-                raise ValueError("Check line " + key)
-            script[key] = [row["Speaker"], row["Line"], row["Pose"]]
-    songs = {
-        t: uri(ROOT / "audio" / (t + ".mp3"), "audio/mpeg")
-        for t in ("The Press", "Two Cups", "The Round", "Frame Twelve")
-    }
-    ids = set((ROOT / "data/clips.txt").read_text().splitlines())
-    clips = {
-        p.stem: uri(p, "audio/" + p.suffix[1:])
-        for p in sorted((ROOT / "audio/new-sound").rglob("*"))
-        if p.suffix in (".ogg", ".wav")
-        and p.stem in ids
-        and ("reaction" not in p.stem and "caw" not in p.stem)
-    }
-    data = json.dumps(
-        {
-            "pics": pics,
-            "catalogue": catalogue,
-            "script": script,
-            "songs": songs,
-            "clips": clips,
-        },
-        ensure_ascii=False,
-        separators=(",", ":"),
-    ).replace("<", r"\u003c")
-    src = "\n".join(
-        (press / (name + ".js")).read_text(encoding="utf8") for name in MODULES
-    )
-    page = (press / "index.html").read_text(encoding="utf8")
-    page = page.replace("@@ICON@@", uri(ROOT / "art/key-art/icon_32.png", "image/png"))
-    page = page.replace("@@VERSION@@", VERSION)
-    output = (
-        page.replace("@@PREVIEW@@", "false")
-        .replace("@@SRC@@", src)
-        .replace("@@DATA@@", data)
-        .encode()
-    )
-    demo = page.replace("@@PREVIEW@@", "true").replace(
-        "• Chapter One</title>", "• Friday preview</title>"
-    )
-    demo_src = src + "\n" + (press / "preview.js").read_text(encoding="utf8")
-    demo = demo.replace("@@SRC@@", demo_src).replace("@@DATA@@", data)
-    (ROOT / "Try showing a photo.html").write_text(demo, encoding="utf8")
-    (ROOT / "Play Bo Crowman.html").write_bytes(output)
-    site = ROOT / "site"
-    site.mkdir(exist_ok=True)
-    (site / "index.html").write_bytes(output)
+def chapter(tables):
+    people = {"Mrs Pell": "pell", "Seller": "stall", "Bo, camera": "bo",
+              "Chief": "chief", "": "thought"}
+    poses = {"warm": 1, "worried": 2, "tired": 3, "looking away": 3}
+    for row in base.records("whole-city"):
+        key, who = "wc." + row["ID"].strip(), row["Speaker"]
+        if key == "wc." or key in tables["script"] or not row["Line"].strip():
+            raise ValueError("Check line " + key)
+        tables["script"][key] = [people.get(who, who.lower()), row["Line"], poses.get(row["Pose"], 0)]
+    src = "\n".join((root / "scripts" / (name + ".js")).read_text() for name in MODULES)
+    html = (root / "shell.html").read_text().replace("@@ICON@@", tables["png"]["icon_32"])
+    html = html.replace("@@SRC@@",src).replace("@@VERSION@@", VERSION)
+    data = json.dumps(tables, separators=(",", ":")).replace("<", r"\u003c")
+    html = html.replace("@@DATA@@", data)
+    site = root / "site"
+    (site / "friday").mkdir(parents=True, exist_ok=True)
+    for path, friday in (("Play Bo Crowman.html", False), ("Try showing a photo.html", True)):
+        output = html.replace("@@FRIDAY@@", str(int(friday))).encode()
+        (root / path).write_bytes(output)
+        folder = site / "friday" if friday else site
+        (folder / "index.html").write_bytes(output)
+        (folder / "preview.png").write_bytes((base.art / "key-art/social_1920x1080.png").read_bytes())
     (site / ".nojekyll").write_bytes(b"")
-    preview = (ROOT / "media/rookery-v07.png").read_bytes()
-    (site / "preview.png").write_bytes(preview)
-    friday = site / "friday"
-    friday.mkdir(exist_ok=True)
-    (friday / "index.html").write_text(demo, encoding="utf8")
-    (friday / "preview.png").write_bytes(preview)
-    with ZipFile(
-        ROOT / "Bo Crowman - web.zip", "w", compression=ZIP_DEFLATED
-    ) as archive:
-        archive.writestr("index.html", output)
-        archive.write(site / "preview.png", "preview.png")
-    print(
-        f"Bo Crowman v{VERSION} | {len(script)} lines, {len(catalogue)} boards, {len(pics) - len(catalogue)} original pixel assets, {len(songs)} records, {len(clips)} sounds, {len(output) / 1e6:.1f} MB"
-    )
+    with ZipFile(root / "Bo Crowman - web.zip", "w", compression=ZIP_DEFLATED) as archive:
+        for file in ("index.html", "preview.png"):
+            archive.write(site / file, file)
+    print(f"Bo Crowman v{VERSION} • {len(tables['maps'])+1} maps • {len(tables['png'])} images • {len(output)/1e6:.1f} MB")
 
 
 if __name__ == "__main__":
     if "--classic" in sys.argv:
-        import classic_build
-
-        classic_build.pack()
+        base.pack()
     else:
-        pack()
+        base.pack(chapter)

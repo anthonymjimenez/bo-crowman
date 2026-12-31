@@ -23,7 +23,8 @@ function free(x, y, guard = false) {
       (y < 8.2 || x < 8 || (x >= 15 && x < 19) || x > 24)
     );
   if (m.id === "tannery.yard" && y > 35.48) return false;
-  if (c === "L" && flag("staff") && m.id === "tannery.yard" && Math.round(x) === 12) return true;
+  if (c === "L" && flag("staff") && m.id === "tannery.yard" && Math.round(x) === 12)
+    return true;
   if (m.id === "tannery_lane" && y <= 3.45 && x < 3) return false;
   return !"#WAXc o^~RLfG".includes(c);
 }
@@ -80,7 +81,7 @@ function cameraFollow(dt, snap = false) {
     } else if (isHome()) {
       x = clamp(x, 160, 320);
       y = 90;
-    } else if (m.id === "nest_perch") {
+    } else if (m.id === "nest_perch" || m.id === "mags_flat") {
       x = 160;
       y = 90;
     } else if (m.id === "lint_trap") {
@@ -122,8 +123,10 @@ function moveFeet(obj, dx, dy, guard = false) {
 }
 function jump(heading, destination) {
   if (flight || p.hidden || isHome()) return;
-  if (street() && p.stage === "pell" && dist(p, place("pell")) < 3) return deliverPell();
-  if (m.id === "hotel.upper" && flag("demo") && dist(p, marker("u.glide")) < 3) return glideOut();
+  if (street() && !p.day && !flag("paid.pell") && dist(p, place("pell")) < 3)
+    return deliverPell();
+  if (m.id === "hotel.upper" && flag("demo") && dist(p, marker("u.glide")) < 3)
+    return glideOut();
   const a = round(p),
     horiz = Math.abs(heading.x) > Math.abs(heading.y);
   const d = horiz ? point(Math.sign(heading.x), 0) : point(0, Math.sign(heading.y) || -1);
@@ -276,6 +279,7 @@ function update(dt) {
       "call.first",
       "call.enough",
       "bell.card",
+      "wc.bell",
       "union.sunday"
     ].includes(menu.id) &&
     t - menu.since > (prefs.slow ? 1.7 : 1) * (1.65 + menu.line.length * 0.048)

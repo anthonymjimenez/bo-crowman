@@ -18,7 +18,7 @@ function meetChief() {
   if (p.chiefChoice) return raiseCamera(p.chiefChoice);
   const askChief = () =>
     optionMenu(
-      "Chief • The last shift",
+      "Porter • The last shift",
       [
         [script("chief.portrait"), pick("chief.portrait", "hotel_12"), !p.film],
         [script("chief.desk"), pick("chief.desk", "booth"), !p.film],
@@ -30,103 +30,6 @@ function meetChief() {
   say(
     "roll.chief roll.chief2 roll.chief3 chief.side chief.bo chief.mops chief.coat chief.ask chief.bed",
     askChief
-  );
-}
-function fridayTea() {
-  sceneMusic("tea");
-  const theme = p.issues[0].theme;
-  reply("c1.03", "c1.03.hello", () => {
-    const seat = p.choices.includes("c1.03.c1") ? "think.seat " : "";
-    const cover = "ma." + (["ball", "bed", "chief", "door"].includes(theme) ? theme : "any");
-    const chief = seen("hotel_12")
-      ? "chief.print"
-      : seen("booth")
-        ? "chief.thanks"
-        : flag("noChief")
-          ? "chief.tea"
-          : "";
-    say(
-      seat +
-        "friday.bo friday.m friday.b2 friday.m2 " +
-        cover +
-        (theme === "mags" ? " cover.mags" : "") +
-        " seed.mags2 fri.bus fri.answer fri.price fri.sick fri.photo fri.contra fri.tower fri.change fri.no fri.kit",
-      () =>
-        playMoment(
-          "pages",
-          () =>
-            say("c1.03.gift c1.03.window c1.03.wall " + chief, () => {
-              p.snacks += 2;
-              p.flags.tea = true;
-              done(null, "Paste a copy • Look for a bare wall");
-            }),
-          2.6
-        )
-    );
-  });
-}
-function requestHooks() {
-  if (flag("request")) return say("pell.ask");
-  say("pell.ask pell.name pell.go", () => {
-    p.flags.request = true;
-    done(null, "Mrs Pell • Coat hooks near the staff door");
-  });
-}
-function liftPip() {
-  say("pip.high pip.height pip.self pip.want", () =>
-    playMoment(
-      "shelf",
-      () =>
-        still("school_top_shelf", script("pip.credit"), () => {
-          p.flags.liftPip = true;
-          p.photos.push({
-            id: "topShelf",
-            pic: "school_top_shelf",
-            day: 1,
-            spot: "hubs",
-            stars: 4,
-            person: true
-          });
-          done();
-          shop();
-        }),
-      1.6
-    )
-  );
-}
-function meetDee() {
-  say("dee.price dee.no dee.week dee.food", () => {
-    p.flags.metDee = true;
-    done();
-    optionMenu("Dee • Pickers", [
-      [script("dee.help"), helpDee],
-      [script("dee.leave"), () => {}],
-      [script("dee.bargain"), bargain],
-      ["Ask for a portrait", () => ask("dee")]
-    ]);
-  });
-}
-function bargain() {
-  startEncounter({ id: "dee", name: "Dee", opponent: "opp.dee" }, () => {
-    p.flags.deal = true;
-    p.flags.staff = true;
-    done(null, "Dee lifts the latch • Staff door open");
-  });
-}
-function helpDee() {
-  if (flag("helped")) return;
-  say("dee.step", () =>
-    playMoment(
-      "radiator",
-      () =>
-        say("dee.van dee.full", () => {
-          p.flags.helped = true;
-          p.marks += 10;
-          fx("coins");
-          done(null, "+10 Marks • Dee's share");
-        }),
-      2.8
-    )
   );
 }
 function officeLens() {
@@ -143,47 +46,36 @@ function officeLens() {
 // Both orders of the photographs work, including a save made at the old vat match.
 function checkWorks() {
   if (!dated()) return done("tannery", objective().text);
-  done("lift");
-  liftChoice();
-}
-function liftChoice() {
-  const dee = !flag("helped") && !flag("deal") && !flag("metDee");
-  optionMenu(
-    script("lift.title"),
+  done("tannery");
+  decide("Last lift • Tannery Lane", [
+    [31, () => message("Use the other gate when you're ready")],
     [
-      [
-        script("lift.go"),
-        () => {
-          fx("liftcable_climb");
-          meetAtGate();
-        }
-      ],
-      [script(dee ? "lift.dee" : "lift.stay"), () => say("out.way", () => done("tannery"))]
-    ],
-    null
-  );
+      32,
+      () => {
+        fx("liftcable_climb");
+        p.stage = "works";
+        enter("tannery_lane", 11, 7);
+        meetAtGate();
+      }
+    ]
+  ]);
 }
 function meetAtGate() {
-  p.stage = "proof";
   p.sneak = false;
-  enter("tannery_lane", 11, 7);
-  nightProof();
-}
-function nightProof() {
-  const leave = () => {
-    p.flags.proofRead = true;
-    done("tannery", objective().text);
-  };
-  const hooks = () => {
-    if (!seen("hooks") || flag("hinge")) return leave();
-    p.flags.hinge = true;
-    still("school_coat_hooks", caption.hooks, () => say("pell.tomas pell.stuck pell.hinge", leave));
-  };
-  say("works.warn works.night works.promise works.fold works.read", () =>
-    afterSixPage("cut", () =>
-      afterSixPage("lifted", () => say("works.ask works.point works.call", hooks))
-    )
-  );
+  fx("darkroom_slosh");
+  const roll = p.photos.filter((a) => !a.ready);
+  show({
+    kind: "contact",
+    roll,
+    back: () => {
+      for (const a of roll) a.ready = true;
+      p.flags.develop2 = true;
+      done(
+        "works",
+        seen("tannery_09") ? "Show Tomas what lives in the roof" : "Home • The zine desk"
+      );
+    }
+  });
 }
 function leaveForAshcombe() {
   p.sneak = false;
@@ -212,16 +104,22 @@ function ashArrival(id) {
   if (id === "ashcombe.hall" && p.y === 19 && !flag("returnTrip")) return say("ash.bar");
   if (flag("returnTrip")) return;
   if (id === "ashcombe.corridor")
-    return say("ash.crew1 ash.crew2", () =>
-      message("C • Sneak   Recesses hide you   E • Hall halfway", 5)
-    );
+    return wc("277 278", () => message("C • Sneak   Recesses hide you   E • Hall halfway", 5));
   if (id === "ashcombe.tower") {
     fx("VOX_mags_clicks_near");
-    return still("ashcombe_12", "The east face", () =>
-      clockTea(() => {
-        delete p.pendingArrival;
-        done();
-      })
+    const open = (tool) => {
+      p.tool = tool;
+      delete p.pendingArrival;
+      fx("key_312");
+      done(null, "E • Retrieve the roll from the clock");
+    };
+    return signal("ward", () =>
+      wc("283 284", () =>
+        decide("The bottom panel", [
+          [15, () => open("light")],
+          [16, () => open("screwdriver")]
+        ])
+      )
     );
   }
   if (id === "ashcombe.ward")
@@ -238,7 +136,8 @@ function ashObjective() {
   const has = seen("ashcombe_13");
   switch (m.id) {
     case "ashcombe.grounds":
-      if (has) return { x: 27, y: 28, id: "outside", text: "Hill Road • Meet Mags by the gate" };
+      if (has)
+        return { x: 27, y: 28, id: "outside", text: "Hill Road • Meet Mags by the gate" };
       if (p.y >= 25.5 && p.approach && p.approach !== "g.fanlight")
         return {
           x: p.approach === "g.chute" ? 6 : 51,
@@ -260,7 +159,8 @@ function ashObjective() {
         return exit("c.hall", "Double doors • Recreation hall");
       return exit("c.ward", "East • Ward and clock tower");
     case "ashcombe.rechall":
-      if (!seen("ashcombe_06") && p.film) return { x: 26, y: 8, text: "P • The mural, east wall" };
+      if (!seen("ashcombe_06") && p.film)
+        return { x: 26, y: 8, text: "P • The mural, east wall" };
       return exit("r.doors", "Back to the corridor");
     case "ashcombe.ward":
       if (has) return exit("w.chute", "Laundry chute or retrace your steps");
@@ -276,11 +176,30 @@ function recoverRoll() {
   p.stage = "roll";
   save();
   fx("camera_open");
-  still("ashcombe_11", "B.C.  •  Last March", () =>
-    say("ash.roll " + (p.film === 8 ? "ash.m3" : "ash.short"), () => {
+  still("ashcombe_11", "B.C. • Last March", () => wc("287 288", () => memoryScene()));
+}
+function clockTalk() {
+  p.stage = "clockTalk";
+  save();
+  sceneMusic("tower");
+  const takeCity = () =>
+    wc(338, () => {
       p.flags.roll = true;
-      done("ashcombe", "Gallery through the south doors");
-    })
+      done("ashcombe", "Take the same view • South gallery");
+    });
+  const showMags = () =>
+    wc("tellMags noedit agree", () => showTo("Mags", takeCity, { required: true, once: true }));
+  wc("314 315 316 317 318 319 320 321 322 323 324", () =>
+    still("ashcombe_11", "The minute hand moves.", () =>
+      wc(
+        "back back2 back3 back4 back5 back6 back7 326 327 328 329 330 331 332 333 334 335 336",
+        () =>
+          decide("The prints in your bag", [
+            [17, takeCity],
+            [18, showMags]
+          ])
+      )
+    )
   );
 }
 function clockPortrait() {
@@ -304,7 +223,7 @@ function clockPortrait() {
 }
 function ashPhoto(id) {
   const lines = {
-    ashcombe_06: "ash.mural ash.mural2",
+    ashcombe_06: "wc.280",
     ashcombe_07: "ash.bed",
     ashcombe_08: "ash.cards",
     ashcombe_13: "ash.m4 ash.b2"
@@ -319,25 +238,38 @@ function ashPhoto(id) {
 }
 function leaveAshcombe() {
   if (!seen("ashcombe_13")) return say("ash.early");
-  say("ash.gate ash.home union.gate", () => {
+  fx("VOX_phone_clicks");
+  wc("342 343 344", () => {
     p.day = 3;
     p.stage = "sunday";
     enter("nest_loft", 21, 8);
-    chapter("Sunday", script("sun.day"), script("sun.day2"), () => {});
+    chapter(
+      "Sunday",
+      "The Nest   •   Before breakfast",
+      "One roll from last March. One from this morning.",
+      () => {}
+    );
   });
 }
 function developMarch() {
   fx("darkroom_slosh");
   if (!seen("ashcombe_14"))
-    p.photos.push({ id: "ashcombe_14", pic: "ashcombe_14", spot: "ashcombe", day: 3, stars: 4 });
-  for (const a of rollFor(2)) a.ready = true;
+    p.photos.push({
+      id: "ashcombe_14",
+      pic: "ashcombe_14",
+      spot: "ashcombe",
+      day: 3,
+      stars: 4
+    });
+  for (const a of p.photos) a.ready = true;
   show({
     kind: "contact",
     roll: rollFor(2),
     back: () =>
       still("ashcombe_14", "Last March • 9   10   11", () =>
         say("ash.dev ash.twelve", () => {
-          memoryScene(0);
+          done("twelve");
+          startMatch("frame12");
         })
       )
   });
@@ -369,106 +301,4 @@ function finishTwelve() {
         done("sunday", "Take the prints to Kit • Union Rooms");
       })
   });
-}
-function readAtMas() {
-  if (flag("receipt")) return say(p.paid ? "ma.next" : "ma.apron");
-  if (!flag("queue")) {
-    return say("ash.sale dee.sunday", () =>
-      readerNote(lastIssue().theme, () =>
-        say("crowd." + p.issues[1].theme + (seen("hooks") ? " crowd.tomas" : ""), () => {
-          p.flags.queue = true;
-          done(null, seen("hooks") ? "Mrs Pell's copy • West" : "E • Settle up with Ma");
-        })
-      )
-    );
-  }
-  if (seen("hooks") && !flag("repair")) return message("Mrs Pell is waiting for her print");
-  optionMenu("Rent • " + p.marks + " of 120 Marks", [
-    [p.marks >= 120 ? "Pay 120 Marks" : "Pay what you have • Seven days for the rest", rentDay],
-    ["Read the note", () => readerNote(lastIssue().theme, () => {})],
-    ["Back to the street", () => {}]
-  ]);
-}
-// Only the note inside the cover has arrived by teatime. Other letters belong to the epilogue.
-function readerBook(back) {
-  const issue = p.issues[2];
-  const themes = [...new Set(issue.page.map((id) => coverLines[id]))];
-  optionMenu(
-    "Postbag • Issue Two",
-    themes.map((theme) => [
-      (issue.theme === theme ? "Sunday" : "Later") +
-        " • " +
-        caption[issue.page.find((id) => coverLines[id] === theme)],
-      () => readerNote(theme, () => readerBook(back))
-    ]),
-    back
-  );
-}
-function readerNote(theme, back) {
-  const issue = p.issues[2];
-  show({
-    kind: "wall",
-    heading: theme !== issue.theme ? "In the post" : issue.ad ? "For Mr Bell" : "For Bo",
-    issue,
-    line: script("ans." + theme),
-    back
-  });
-}
-function fixHinge() {
-  if (!seen("hooks")) return say("rd.pell1");
-  if (flag("repair")) return say("pell.chair");
-  still("school_coat_hooks", script("pell.photo"), () =>
-    say("pell.top pell.wait pell.nine pell.sorry pell.read pell.last pell.word pell.chair", () => {
-      p.flags.repair = true;
-      done(null, "Mrs Pell's door is open");
-    })
-  );
-}
-function rentDay() {
-  if (!flag("receipt")) {
-    p.paid = p.marks >= 120;
-    p.arrears = Math.max(0, 120 - p.marks);
-    p.bakery = !p.paid;
-    p.marks = Math.max(0, p.marks - 120);
-    p.flags.receipt = true;
-    fx("coins");
-    done("rent");
-  }
-  receipt(weddingOffer);
-}
-function receipt(next) {
-  notice(
-    p.paid ? "Rent received" : script("sun.short1"),
-    [
-      "Rookery Row • Top floor",
-      120 - p.arrears + " of 120 Marks paid",
-      p.paid ? p.marks + " Marks left" : p.arrears + " still due in 7 days",
-      p.paid ? "Next month • 120" : "Bakery • Monday, 4 am"
-    ],
-    next
-  );
-}
-function pawnWindow() {
-  if (p.day === 3 && !flag("receipt"))
-    return message(booked() ? "Pay the rent first" : "Union Rooms • Next door");
-  if (!p.day) {
-    p.flags.windowSeen = true;
-    return still("pawnClosed", "Pawn & Loan   •   40 Marks, unclaimed", () =>
-      say("think.pawn", () => done())
-    );
-  }
-  still("pawnOpen", script("pawn.open"), () =>
-    say(
-      "pawn.think " +
-        ["bell.called", "bell.chips", "bell.wait"][p.wedding - 1] +
-        " pawn.after " +
-        (flag("afterSix") ? "pawn.six pawn.sales " : "") +
-        "pawn.answer pawn.pair pawn.thursday pawn.thursday2",
-      () => {
-        p.finished = true;
-        done("complete");
-        finale();
-      }
-    )
-  );
 }

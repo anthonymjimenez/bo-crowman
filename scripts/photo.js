@@ -3,6 +3,8 @@ const photo = (id) => p.photos.find((a) => a.id === id);
 const protectedShots = [
   "hotel_01",
   "hotel_07",
+  "hotel_08",
+  "lastThursday",
   "hotel_06",
   "hotel_09",
   ...proof,
@@ -13,11 +15,18 @@ const protectedShots = [
 ];
 const people = ["lane_01_tomas", "lane_02_dee", "row_04_stall"];
 const sitter = { lane_01_tomas: "tomas", lane_02_dee: "dee", row_04_stall: "stall" };
+caption.lastThursday = "See you Thursday";
+caption.press = "Kit's press";
+caption.block = "Rookery Row";
 function scenes() {
+  if (p.stage === "portrait") return [walkOn(31, 15, "lastThursday")];
+  if (m.id === "union_rooms" && flag("metKit"))
+    return [walkOn(marker("ur.press").x, marker("ur.press").y, "press")];
   if (!flag("camera")) return [];
   if (street())
     return [
       walkOn(21, 15, "row_01"),
+      walkOn(25, 15, "block"),
       walkOn(16, 15, "row_02"),
       walkOn(10, 15, "row_03"),
       walkOn(38, 15, "row_04_stall")
@@ -34,7 +43,8 @@ function scenes() {
     if (!seen("hotel_01")) return arr.filter((o) => o.id === "hotel_01");
     if (!flag("demo"))
       return arr.filter(
-        (o) => o.id !== "hotel_09" && !(o.id === "hotel_12" && (flag("noChief") || seen("booth")))
+        (o) =>
+          o.id !== "hotel_09" && !(o.id === "hotel_12" && (flag("noChief") || seen("booth")))
       );
     return arr.filter((o) => o.id === "hotel_09");
   }
@@ -70,7 +80,9 @@ function raiseCamera(fixed) {
   if (id && id !== "hotel_01" && !seen("hotel_01")) return message("First shot • The ballroom");
   if (!id)
     return message(
-      !seen("hotel_01") ? "First picture • Through the grand doors" : "Move closer to a gold glint"
+      !seen("hotel_01")
+        ? "First picture • Through the grand doors"
+        : "Move closer to a gold glint"
     );
   if (seen(id)) return still(photo(id).pic, caption[id], () => {});
   if (sitter[id] && !flag("ask." + sitter[id])) return message("E • Ask first");
@@ -111,14 +123,23 @@ function raiseCamera(fixed) {
   };
   if (id === "hotel_07" && !p.preview && !flag("dance")) {
     p.flags.dance = true;
-    return say("dance.1 dance.2 dance.3", () => {
+    return wc("144 145 146", () => {
       fx("VOX_mags_clicks_near");
       playMoment("waltz", () => raiseCamera("hotel_07"), 3.25);
     });
   }
-  if (id === "hotel_07" && !flag("askedMags")) {
-    p.flags.askedMags = true;
-    return say("mag.1 mag.2 mag.3 think.window", start);
+
+  if (id === "hotel_08" && !flag("puddle")) {
+    p.flags.puddle = true;
+    return wc("130 131", start);
+  }
+  if (id === "hotel_01" && !p.preview && !flag("rain")) {
+    p.flags.rain = true;
+    return wc(127, start);
+  }
+  if (id === "tannery_01" && !flag("flashTip")) {
+    p.flags.flashTip = true;
+    return wc(251, start);
   }
   start();
 }
@@ -264,7 +285,8 @@ function shoot() {
     moment: a.timer,
     day: p.day,
     spot: m.spot,
-    ready: false
+    inverted: id === "hotel_08",
+    ready: id === "lastThursday"
   });
   if (!protectedShots.includes(id)) p.film--;
   aim = null;
@@ -277,11 +299,24 @@ function shoot() {
   if (id === "hotel_01") {
     p.stage = "align";
     save();
-    return say((person ? "pro.03.with" : "pro.03.without") + " op.05.ball then.0", () =>
+    return say((person ? "pro.03.with" : "pro.03.without") + " then.0", () =>
       still("photo_opening_night", "Opening night • 1931", () =>
         say("then.1", () => startMatch(id))
       )
     );
+  }
+  if (id === "lastThursday") return closeChapter();
+  if (id === "hotel_08") {
+    done();
+    return wc("133 134 135 136 137 138 139");
+  }
+  if (id === "tannery_09") {
+    done();
+    return wc(255);
+  }
+  if (id === "press" || id === "block") {
+    done(null, "Darkroom • Develop these to show people");
+    return;
   }
   if (id.startsWith("ashcombe_")) return ashPhoto(id);
   if (id === "hotel_06") return demolition();
@@ -317,24 +352,17 @@ function shoot() {
   if (id === "hotel_09") return message("Sterling-Holt • West edge, then Space");
   if (id === "lane_01_tomas") return say("ask.tom2");
   if (id === "tannery_07") return still(pic, script("office.letter"), () => say("desk.reveal"));
-  if (!p.day) {
-    const lines = {
-      hotel_02: "roll.chan",
-      hotel_03: "roll.clock",
-      hotel_04: "roll.desk2 roll.desk3",
-      hotel_05: "roll.piano2 roll.piano3",
-      hotel_08: "pro.03.legend",
-      hotel_10: "roll.bed roll.bed2 roll.bed3",
-      hotel_11: "roll.chair roll.chair2 roll.chair3",
-
-      hotel_13: "roll.post roll.post2"
-    };
-    if (lines[id])
-      say(lines[id] + (p.film === 2 ? " wan.4 wan.5" : !p.film ? " roll.done wan.6 wan.7" : ""));
-  }
 }
 function drawPrint(a, x, y, w, h, then = false) {
   const im = images[then && a.then ? a.then : a.pic];
+  if (a.inverted && !then) {
+    g.save();
+    g.translate(x + w, y + h);
+    g.scale(-1, -1);
+    drawPrint({ ...a, inverted: false }, 0, 0, w, h);
+    g.restore();
+    return;
+  }
   const pad = a.dx || a.dy ? 14 : 0;
   g.drawImage(
     im,

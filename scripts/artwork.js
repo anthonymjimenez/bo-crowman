@@ -100,7 +100,7 @@ function prepareChapterArt() {
     }
   }
   makeClubCast();
-  // Both shift notices share the same paper. Someone changed the start time in pencil.
+  // Match the board downstairs to the one at reception.
   for (const id of ["rotaEarly", "rotaLate", "rotaMags"])
     plate(id, () => {
       const changed = id !== "rotaEarly";
@@ -113,10 +113,10 @@ function prepareChapterArt() {
       stipple(57, 18, 206, 137, 600, ["#67131219", "#fbf0b92c"]);
       textAt("GILDED PERCH", 160, 25, ink, 1, "center");
       textAt("FRIDAY   •   LAST SHIFT", 160, 40, "#813b3f", 0, "center");
-      for (const [i, role] of ["RECEPTION", "PORTER", "LAUNDRY", "NIGHT WATCH"].entries()) {
+      for (const [i, role] of ["RECEPTION", "KITCHEN", "LAUNDRY", "PORTER"].entries()) {
         const y = 56 + i * 14;
         textAt(role, 67, y, ink);
-        textAt(["NELL", "ARTHUR", "BESS", "CHIEF"][i], 158, y, ink);
+        textAt(["NELL", "ARTHUR", "BESS", "SAM"][i], 158, y, ink);
         textAt("6 AM", 222, y, ink);
         block(64, y + 9, 192, 1, "#997160");
         if (i < 3) line(65, y + 5, 251, y + 1, "#922937", 2);
@@ -124,8 +124,7 @@ function prepareChapterArt() {
       textAt("DEMOLITION", 68, 125, ink);
       textAt("6 AM", 157, 125, ink);
       if (changed) {
-        line(153, 131, 182, 123, "#a52428", 2);
-        textAt("3 AM", 213, 122, "#a52428", 1);
+        textAt("SIGNED", 195, 125, "#762932");
         chalkFoot(247, 148, "#782941");
       }
       sprite("tape_yellow", 144, 6);
@@ -222,10 +221,7 @@ function siteNotice() {
     if (i) block(x + 4, row - 8, 216, 1, "#abb9d3");
     textAt(job, x + 10, row, ink, 1);
     textAt(start[i], x + 105, row, ink);
-    if (!i) {
-      block(x + 103, row + 3, 46, 1, "#bf2442");
-      textAt("3 AM", x + 175, row, "#a62139", 1);
-    }
+    if (!i) textAt("DONE", x + 175, row, "#a62139", 1);
   });
 }
 function drawThought(w) {
@@ -278,7 +274,8 @@ function storyMoment(scene, e) {
     const carrying = scene === "radiator";
     const x = carrying ? 86 + r(42 * Math.min(1, e / 2.4)) : 112;
     oval(160, 142, 104, 7, "#0e0922");
-    if (carrying) part("bo_dee_radiator", x - 56, 31, 112 * (Math.floor(e * 6) % 4), 0, 112, 56, 2);
+    if (carrying)
+      part("bo_dee_radiator", x - 56, 31, 112 * (Math.floor(e * 6) % 4), 0, 112, 56, 2);
     else part("bo_lift_pip", x, 31, 0, 0, 48, 56, 2);
     return;
   }
@@ -352,7 +349,8 @@ function ashBed(x, y, made) {
   block(x - 14, y - 34, 28, 2, "#afb0be");
   for (let j = 0; j < 5; j++) block(x - 11 + j * 5, y - 34, 1, 9, "#777389");
   block(x - 13, y - 26, 27, 19, made ? "#c3c7dc" : "#17172c");
-  for (let j = 0; j < 5; j++) block(x - 13, y - 25 + j * 4, 27, 1, made ? "#939ab7" : "#58516d");
+  for (let j = 0; j < 5; j++)
+    block(x - 13, y - 25 + j * 4, 27, 1, made ? "#939ab7" : "#58516d");
   if (made) {
     block(x - 10, y - 29, 21, 7, "#f4ead3");
     block(x - 12, y - 18, 25, 12, "#7385a7");
@@ -396,7 +394,13 @@ function paintHill() {
         n = (i * 51 + j * 101) % 17;
       if (tower && c === ",") continue;
       if (outside && j <= 2 && i >= 5 && i <= 50) continue;
-      let col = outside ? (j > 26 ? "#343148" : "#24283c") : (i + j) % 2 ? "#323350" : "#30324b";
+      let col = outside
+        ? j > 26
+          ? "#343148"
+          : "#24283c"
+        : (i + j) % 2
+          ? "#323350"
+          : "#30324b";
       if (c === "r") col = "#532f42";
       if (c === "w") col = "#2b4860";
       block(x, y, T, T, col);
@@ -600,7 +604,14 @@ function paintHill() {
       oval(x, y, rr, rr, "#81402e");
       oval(x, y, rr - 3, rr - 3, "#362337");
       for (let k = 0; k < 6; k++)
-        line(x, y, x + Math.cos((k * PI) / 3) * rr, y + Math.sin((k * PI) / 3) * rr, "#af6634", 3);
+        line(
+          x,
+          y,
+          x + Math.cos((k * PI) / 3) * rr,
+          y + Math.sin((k * PI) / 3) * rr,
+          "#af6634",
+          3
+        );
       oval(x, y, 4, 4, gold);
     }
     glow(136, 112, 61, "#ff963e", 0.4);

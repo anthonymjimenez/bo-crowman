@@ -2,7 +2,7 @@
 // chapter, a print sleeve or the wall produces exactly the same photograph.
 const firstFrame = "mags_thursday";
 caption[firstFrame] = "Thursday";
-function drawCourier(pose) {
+function drawCourier(pose, stop) {
   const shut = pose === 1,
     box = pose === 2;
   // Painted with hard edges on the same native pixel grid as the walks.
@@ -12,48 +12,69 @@ function drawCourier(pose) {
     mid = "#353262",
     cool = "#757bd0",
     rim = "#ffcf80";
-  // Glazed shop front, umbrellas and pools of reflected signage.
-  wash(0, 0, 320, 180, "#323071", "#b14d69");
-  g.drawImage(images.street_thursday_empty, 382, 102, 313, 174, 0, 0, 320, 180);
-  wash(0, 0, 320, 180, "#120f43a1", "#14072830");
-  for (let i = 0; i < 6; i++) {
-    const x = 210 + i * 23;
-    block(x, 52 + (i % 2) * 9, 19, 84, "#242052");
-    for (let j = 0; j < 5; j++) block(x + 4, 64 + j * 11, 8, 5, j % 3 ? gold : "#a096ee");
-  }
-  // A striped canopy. Cold rain in the distance, warm lights on Bo's left.
-  for (let i = 0; i < 9; i++) {
-    const x = -19 + 45 * i;
-    poly(i % 2 ? "#dd3462" : "#ffe5b2", x + 24, 0, x + 59, 0, x + 45, 22, x, 22);
-    block(x, 21, 45, 9, i % 2 ? "#972343" : "#e78766");
-    oval(x + 22, 28, 22, 6, i % 2 ? "#bd234c" : "#ffbb81");
-  }
-  block(0, 2, 320, 1, "#27183155");
-  festoon(0, 24, 244, 14, d, true);
-  for (let i = 0; i < 92; i++) {
-    let x = 7 + ((i * 71) % 315),
-      y = 37 + ((i * 53) % 140);
-    block(x, y, 1, 3 + (i % 5), i % 3 === 1 ? "#fee0a36d" : "#afdeff4c");
-  }
-  glow(256, 86, 83, "#f89762", 0.71);
-  glow(88, 60, 58, "#ffaa4e", 0.44);
-  for (const [x, y, c] of [
-    [242, 67, gold],
-    [267, 81, "#ff8b73"],
-    [285, 102, "#91aaff"],
-    [252, 111, paper],
-    [18, 96, blue],
-    [58, 72, paper]
-  ]) {
-    glow(x, y, 17, c, 0.82);
-    oval(x, y, 3, 3, c + "ba");
-  }
-  for (let i = 0; i < 3; i++) {
-    const x = 16 + i * 22;
-    block(x, 116, 2, 64, d);
-    oval(x + 2, 119, 10, 13, d);
-    oval(x, 116, 8, 10, [mint, "#ff9053", gold][i]);
-    block(x, 115, 6, 6, d);
+  if (stop === "stall") {
+    // Glazed shop front, umbrellas and pools of reflected signage.
+    wash(0, 0, 320, 180, "#323071", "#b14d69");
+    g.drawImage(images.street_thursday_empty, 382, 102, 313, 174, 0, 0, 320, 180);
+    wash(0, 0, 320, 180, "#120f43a1", "#14072830");
+    for (let i = 0; i < 6; i++) {
+      const x = 210 + i * 23;
+      block(x, 52 + (i % 2) * 9, 19, 84, "#242052");
+      for (let j = 0; j < 5; j++) block(x + 4, 64 + j * 11, 8, 5, j % 3 ? gold : "#a096ee");
+    }
+    // A striped canopy. Cold rain in the distance, warm lights on Bo's left.
+    for (let i = 0; i < 9; i++) {
+      const x = -19 + 45 * i;
+      poly(i % 2 ? "#dd3462" : "#ffe5b2", x + 24, 0, x + 59, 0, x + 45, 22, x, 22);
+      block(x, 21, 45, 9, i % 2 ? "#972343" : "#e78766");
+      oval(x + 22, 28, 22, 6, i % 2 ? "#bd234c" : "#ffbb81");
+    }
+    block(0, 2, 320, 1, "#27183155");
+    festoon(0, 24, 244, 14, d, true);
+    for (let i = 0; i < 92; i++) {
+      let x = 7 + ((i * 71) % 315),
+        y = 37 + ((i * 53) % 140);
+      block(x, y, 1, 3 + (i % 5), i % 3 === 1 ? "#fee0a36d" : "#afdeff4c");
+    }
+    glow(256, 86, 83, "#f89762", 0.71);
+    glow(88, 60, 58, "#ffaa4e", 0.44);
+    for (const [x, y, c] of [
+      [242, 67, gold],
+      [267, 81, "#ff8b73"],
+      [285, 102, "#91aaff"],
+      [252, 111, paper],
+      [18, 96, blue],
+      [58, 72, paper]
+    ]) {
+      glow(x, y, 17, c, 0.82);
+      oval(x, y, 3, 3, c + "ba");
+    }
+    for (let i = 0; i < 3; i++) {
+      const x = 16 + i * 22;
+      block(x, 116, 2, 64, d);
+      oval(x + 2, 119, 10, 13, d);
+      oval(x, 116, 8, 10, [mint, "#ff9053", gold][i]);
+      block(x, 115, 6, 6, d);
+    }
+  } else {
+    const backdrop = {
+      pip: "row_01",
+      pell: "letter_photo_colour",
+      tea: "row_03",
+      works: "tannery_05",
+      shoes: "nest_03_street",
+      bridge: "row_02"
+    }[stop];
+    sprite(backdrop, 0, 0, 320, 180);
+    shade("#10092345");
+    if (stop === "shoes") {
+      block(11, 17, 85, 28, ink);
+      edge(12, 18, 83, 26, pink);
+      textAt("SHOES", 53, 27, gold, 1, "center");
+      anchored("boot", 272, 128);
+    }
+    if (stop === "pell") sprite("fire_escape", -20, 0, 114, 182);
+    glow(56, 91, 66, "#ffa248", 0.44);
   }
   // Olive oilskin, shoulder seam, satchel and collar.
   poly(d, 62, 180, 70, 147, 83, 132, 104, 122, 109, 96, 181, 96, 205, 125, 224, 137, 244, 180);
@@ -177,7 +198,27 @@ function drawCourier(pose) {
     94,
     91
   );
-  poly("#2f2a59", 88, 80, 96, 60, 120, 45, 173, 52, 192, 74, 170, 98, 140, 103, 114, 97, 96, 90);
+  poly(
+    "#2f2a59",
+    88,
+    80,
+    96,
+    60,
+    120,
+    45,
+    173,
+    52,
+    192,
+    74,
+    170,
+    98,
+    140,
+    103,
+    114,
+    97,
+    96,
+    90
+  );
   poly(
     "#121427",
     103,
@@ -434,9 +475,9 @@ function drawCourier(pose) {
   glow(75, 83, 59, "#6667df", 0.24);
   glow(228, 72, 29, "#ffb05d", 0.16);
 }
-function personalImage(pose) {
-  const key = firstFrame + "_" + pose;
-  if (!images[key]) images[key] = painted(320, 180, () => drawCourier(pose));
+function personalImage(pose, stop = p?.portraitStop || "stall") {
+  const key = firstFrame + "_" + stop + "_" + pose;
+  if (!images[key]) images[key] = painted(320, 180, () => drawCourier(pose, stop));
   return key;
 }
 function personalPrint() {
@@ -482,6 +523,7 @@ function takeThursday() {
   const choose = (pose) => () => {
     p.pose = pose;
     delete p.pendingPose;
+    p.stage = parcels()[0] || "ma";
     p.flags.thursday = true;
     p.choices.push("pose." + pose);
     save();
@@ -489,17 +531,18 @@ function takeThursday() {
       "click",
       () => {
         if (t - (p.flash ?? -1) > 0.9) fx("Photo");
-        say("pose.after" + pose + " seed.mags1 seed.bo1", () =>
-          message("Mrs Pell • West, above the fire escape")
-        );
+        wc("26 27 28 29 30", () => {
+          companion = null;
+          done(null, streetGoal().text);
+        });
       },
       1.55
     );
   };
-  say("rd.p3 think.thursday", () =>
+  wc("24", () =>
     optionMenu(
       "One for Thursday",
-      [0, 1, 2].map((i) => [script("pose." + i), choose(i)]),
+      [0, 1, 2].map((i) => [script(answer([3, 5, 4][i])), choose(i)]),
       null
     )
   );
@@ -526,12 +569,7 @@ function shareBiscuit() {
 }
 function revealThursday(next) {
   if (!seen(firstFrame)) p.photos.unshift(personalPrint());
-  playMoment("develop", () =>
-    say("thurs.crumb", () => {
-      save();
-      next();
-    })
-  );
+  playMoment("develop", next);
 }
 function darkroomReveal(w) {
   const age = elapsedScene(),

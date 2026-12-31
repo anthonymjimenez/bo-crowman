@@ -1,30 +1,19 @@
 // These are Bo's memories. The officer stays out of frame. None of the
 // photography here spends the present-day roll or changes the player's money.
 const recollection = [
-  ["gallery", "mem.view mem.viewbo mem.wait mem.train mem.shutter", "mem.clock"],
-  ["clock", "mem.hear mem.roll mem.brass mem.hide mem.stay", "mem.clock"],
+  ["gallery", "wc.292 wc.293 wc.294 wc.295 wc.296 mem.shutter", "mem.clock"],
+  ["clock", "wc.298 wc.299 mem.hide wc.301", "mem.clock"],
   ["gate", "mem.both", "mem.clock"],
-  [
-    "camera",
-    "mem.off1 mem.mine mem.off2 mem.route mem.off3 mem.hand mem.reach mem.grab",
-    "mem.clock"
-  ],
+  ["camera", "wc.303 wc.304 wc.305 wc.306 wc.307 mem.hand mem.reach mem.grab", "mem.clock"],
   ["station", "mem.desk", "mem.station"],
-  ["cell", "mem.count mem.free", "mem.fourteen"],
-  ["ticket", "mem.ma mem.told mem.bothwhy mem.belt", "mem.home"],
-  ["door", "mem.door mem.second", "mem.home"],
-  ["proof", "mem.edit mem.pick mem.answer mem.tea", "mem.home"],
-  ["open", "mem.truth mem.crumb", "mem.home"],
-  ["tray", "mem.present", "mem.front"]
+  ["cell", "mem.count mem.free", "mem.fourteen"]
 ].flatMap(([shot, ids, heading]) => ids.split(" ").map((id) => ({ shot, id, heading })));
 const contactIDs = ["mem.one", "mem.two", "mem.three"];
 function memoryScene(index = 0, replay = false, selection = 0) {
   if (index >= recollection.length) {
     if (replay) return finale();
     delete p.memoryIndex;
-    p.stage = "twelve";
-    save();
-    return startMatch("frame12");
+    return clockTalk();
   }
   const { shot, id, heading } = recollection[index];
   const key = id === "mem.answer" ? contactIDs[selection] : id;
@@ -42,9 +31,9 @@ function memoryScene(index = 0, replay = false, selection = 0) {
       ? "AMB_hotel_ballroom_rain_loop"
       : "AMB_nest_night_loop";
   const cues = {
-    "mem.hear": "Photo",
-    "mem.roll": "camera_open",
-    "mem.stay": "key_312",
+    "wc.298": "Photo",
+    "wc.299": "camera_open",
+    "wc.301": "key_312",
     "mem.both": "bo_step_stone",
     "mem.desk": "UI_stamp",
     "mem.free": "key_312",
@@ -93,7 +82,7 @@ function drawMemory(w) {
     block(160, 75, 1, 13, "#fff6c499");
     tag("12   •   1/60", 265, 12, gold);
   } else if (shot === "clock") {
-    sprite(id === "mem.stay" ? "ashcombe_11" : "ashcombe_12", 0, 0);
+    sprite(id === "wc.301" ? "ashcombe_11" : "ashcombe_12", 0, 0);
     glow(166, 112, 53, "#fab870", 0.25);
     if (id === "mem.hide") {
       sprite("ashcombe_11", 0, 0);
@@ -123,7 +112,8 @@ function drawMemory(w) {
       patrolCar();
     }
     drizzle(46);
-  } else if (shot === "station" || shot === "cell" || shot === "ticket") countyDesk(shot, id, time);
+  } else if (shot === "station" || shot === "cell" || shot === "ticket")
+    countyDesk(shot, id, time);
   else if (shot === "door" || shot === "open") doorLight(shot, id, time);
   else if (shot === "proof") contactProof(w);
   else {
@@ -258,7 +248,10 @@ function policeCamera(w, e) {
     "#111122"
   );
   patch([52, 120, 117 + h, 91 - h * 0.8, 132 + h, 106 - h * 0.8, 71, 147], "#312848");
-  patch([0, 126 - reach / 4, 73, 116 - reach / 4, 94, 133 - reach / 6, 81, 149, 0, 151], "#436132");
+  patch(
+    [0, 126 - reach / 4, 73, 116 - reach / 4, 94, 133 - reach / 6, 81, 149, 0, 151],
+    "#436132"
+  );
   patch([0, 124 - reach / 4, 68, 115 - reach / 4, 42, 128, 0, 140], "#86983b");
   line(69, 116 - reach / 4, 80, 142, "#98a849", 3);
   for (let j = 0; j < 4; j++) {

@@ -15,14 +15,14 @@ def records(name):
     with (root / "data" / (name + ".csv")).open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
-def pack():
+def pack(edition=None):
     images = {}
     for glob in ("characters/*.png", "portraits/*.png", "icons/icon_*.png",
                  "environments/*/*.png", "ui/font/*.png", "ui/components/*.png",
                  "key-art/social_320x180.png", "key-art/logo_outlined_x1.png",
                  "key-art/icon_32.png", "storyboard/panels/17_letter.png"):
         for p in sorted(art.glob(glob)):
-            if "_previews" in p.parts:
+            if "_previews" in p.parts or (edition and "storyboard" in p.parts):
                 continue
             assert p.stem not in images, p
             images[p.stem] = uri(p)
@@ -74,9 +74,11 @@ def pack():
             clips[clip.stem] = uri(clip,"audio/" + clip.suffix[1:])
     assert set(clips) == used, used.difference(clips)
     tables["clips"] = clips
+    if edition:
+        return edition(tables)
     data = json.dumps(tables, separators=(",",":")).replace("<", r"\u003c")
     modules = ["content","core","music","world","stealth","photo","story","nest","encounter","paint","scenery","thursday","ashcombe","artwork","union","signals","march","letterpress","interface","main"]
-    src = "\n".join((root / "scripts" / (name+".js")).read_text() for name in modules)
+    src = "\n".join((root / ("classic" if (root / "classic" / (name+".js")).exists() else "scripts") / (name+".js")).read_text() for name in modules)
     html = (root / "shell.html").read_text().replace("@@ICON@@",images["icon_32"])
     html = html.replace("@@SRC@@",src).replace("@@DATA@@",data)
     html = html.replace("@@VERSION@@", VERSION)
