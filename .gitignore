@@ -54,3 +54,8 @@ node_modules/
 /data/nest_events.csv
 /data/quests.csv
 /data/strings_ui.csv
+
+# Archived playable chapter
+/Play Bo Crowman v0.6.0.html
+/Bo Crowman v0.6.0 - web.zip
+/Try showing a photo.html
